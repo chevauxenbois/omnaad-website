@@ -1,8 +1,8 @@
 # Omnaad Studio website
 
-Single-page site for Omnaad Studio, an ambience design studio for restaurants, cafés and bars in Pune. Content follows the Omnaad founders' guide.
+Site for Omnaad Studio, an experiential design studio in Pune for restaurants, cafés, bars and hotels. The site is built around the five senses (sight, touch, smell, taste, sound), the framework used in Omnaad's client proposals; the rest of the content follows the Omnaad founders' guide.
 
-- `public/` is everything that gets published. The home page (`index.html`) shows short highlights, Apple style, and each "Learn more" opens a detail page: `new-space-plan.html`, `reach-audit.html`, `festive-and-events.html`, `how-we-work.html`, `approach.html`. Shared styles are in `styles.css`; the header, menu, contact section and footer are repeated on every page, so change them on all six.
+- `public/` is everything that gets published. The home page (`index.html`) shows short highlights, Apple style, and each "Learn more" opens a detail page: `five-senses.html`, `new-space-plan.html`, `reach-audit.html`, `festive-and-events.html`, `how-we-work.html`, `approach.html`. Shared styles are in `styles.css`; the header, menu, contact section and footer are repeated on every page, so change them on all seven.
 - Hosting: Cloudflare Workers static assets (free), set up in `wrangler.jsonc`, the same way as the Design Shala and Office Interio sites. Connect this repo in Cloudflare Workers Builds and every push to `main` deploys automatically.
 - Content in [BRACKETS] is placeholder: email, phone, WhatsApp number and Instagram handle in the contact section.
 
@@ -17,3 +17,7 @@ Right under the home headline are three buttons for the three most common reason
 ## Welcome video
 
 There is a slot for a welcome video under the home headline, switched off with an HTML comment in `index.html`. To turn it on, add `welcome.mp4` and a still image `welcome.jpg` to `public/`, then remove the comment markers around the video block.
+
+## Five senses
+
+`five-senses.html` explains how Omnaad designs for each sense, with a wheel diagram (inline SVG, each segment links to its section). Taste is framed as the client's and chef's; Omnaad adds how food and drinks are served, shared and discovered. The home page shows the five senses as a strip of cards right under the headline. Examples on the page (old Pune details) are ideas, not named projects.
