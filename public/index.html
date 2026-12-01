@@ -3,136 +3,72 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Omnaad Studio · Ambience design for restaurants, cafés and bars in Pune</title>
-<meta name="description" content="Omnaad Studio designs the ambience of restaurants, cafés and bars in Pune: new spaces, renovations, festive and event setups.">
-<meta name="theme-color" content="#050506">
-<meta property="og:title" content="Omnaad Studio · Ambience design for restaurants, cafés and bars in Pune">
-<meta property="og:description" content="Omnaad Studio designs the ambience of restaurants, cafés and bars in Pune: new spaces, renovations, festive and event setups.">
+<title>Omnaad Studio</title>
+<meta name="description" content="Omnaad Studio · Experience, ambience and design for restaurants, cafés, bars and hotels. Pune.">
+<meta name="theme-color" content="#FBF8F0">
+<meta property="og:title" content="Omnaad Studio">
+<meta property="og:description" content="Experience · Ambience · Design">
 <meta property="og:type" content="website">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Inter:wght@300;400;500&display=swap">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=EB+Garamond:wght@400;500&display=swap">
+<style>
+/* Omnaad landing · the paper, ink and umber of the Omnaad one-pagers */
+:root{
+  --paper:#FBF8F0; --ink:#1E1A18; --ink-soft:#2A2522; --muted:#7A6F67; --rule:#CFC6BA; --umber:#8A5A3C;
+  --serif-display:"Cormorant Garamond",Garamond,"Times New Roman",serif;
+  --serif-text:"EB Garamond",Garamond,"Times New Roman",serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--paper)}
+body{color:var(--ink);font-family:var(--serif-text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+/* paper grain, as on the printed one-pagers */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.32;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .5  0 0 0 0 .42  0 0 0 .22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+/* a soft pool of warm light behind the mark */
+body::after{content:"";position:fixed;left:50%;top:50%;width:min(1100px,140vw);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;z-index:0;
+  background:radial-gradient(circle,rgba(138,90,60,.07),rgba(138,90,60,0) 62%)}
+
+.page{position:relative;z-index:1;min-height:100vh;min-height:100svh;padding:clamp(16px,3vw,40px);display:flex}
+/* the hairline frame from the sketch */
+.frame{position:relative;flex:1;border:1px solid var(--rule);display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:clamp(64px,10vh,120px) 16px;text-align:center}
+.frame::before{content:"";position:absolute;inset:6px;border:1px solid rgba(207,198,186,.45);pointer-events:none}
+
+h1{font-family:var(--serif-display);font-weight:300;font-size:clamp(68px,13vw,184px);line-height:.9;letter-spacing:.01em;color:var(--ink)}
+.mark{margin-top:clamp(28px,4.5vh,48px);height:clamp(78px,11vh,112px);width:auto;display:block}
+.rule{width:44px;height:1px;background:var(--umber);margin:clamp(30px,5vh,52px) auto 0;opacity:.7}
+.tagline{margin-top:clamp(22px,3.4vh,34px);font-family:var(--serif-text);font-size:clamp(11.5px,1.15vw,14px);letter-spacing:.42em;text-transform:uppercase;color:var(--ink-soft);
+  display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.2em 0;padding-left:.42em}
+.tagline .dot{color:var(--umber);margin:0 .9em 0 .5em;letter-spacing:0}
+
+/* corner details, like a letterhead */
+.corner{position:absolute;font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--muted)}
+.corner.tl{top:clamp(20px,3vw,32px);left:clamp(22px,3vw,36px)}
+.corner.br{bottom:clamp(20px,3vw,32px);right:clamp(22px,3vw,36px)}
+@media (max-width:520px){.corner{font-size:10px;letter-spacing:.28em}.tagline{flex-wrap:nowrap;font-size:10.5px;letter-spacing:.28em;padding-left:.28em}.tagline .dot{margin:0 .55em 0 .25em}.frame{padding-inline:8px}}
+
+/* slow, quiet arrival */
+.in{opacity:0;transform:translateY(10px);animation:rise 1.6s cubic-bezier(.2,.7,.2,1) forwards}
+.d1{animation-delay:.15s}.d2{animation-delay:.55s}.d3{animation-delay:.95s}.d4{animation-delay:1.25s}.d5{animation-delay:1.6s}
+@keyframes rise{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.in{animation:none;opacity:1;transform:none}}
+</style>
 </head>
 <body>
-
-<header class="nav">
-  <div class="wrap">
-    <a href="index.html" class="logo" aria-label="Omnaad Studio home"><img src="logo.svg" alt="Omnaad Studio" width="74" height="34"></a>
-    <nav aria-label="Main"><ul><li><a href="new-space-plan.html">Opening new</a></li><li><a href="reach-audit.html">Improving</a></li><li><a href="festive-and-events.html">Festive & events</a></li><li><a href="how-we-work.html">Do it Differently</a></li><li><a href="approach.html">Approach</a></li></ul></nav>
-    <details class="mnav"><summary>Menu</summary><ul><li><a href="new-space-plan.html">Opening new</a></li><li><a href="reach-audit.html">Improving</a></li><li><a href="festive-and-events.html">Festive & events</a></li><li><a href="how-we-work.html">Do it Differently</a></li><li><a href="approach.html">Approach</a></li></ul></details>
-    <a href="#contact" class="btn primary small"><span class="cta-long">Book a private consultation</span><span class="cta-short">Book</span></a>
-  </div>
-</header>
-
-<main id="top">
-<!-- HERO -->
-<section class="hero">
-  <div class="wrap">
-    <div class="eyebrow">Ambience design · Pune</div>
-    <h1>Designed to be <span class="gold">remembered.</span></h1>
-    <p class="lede">We design the ambience of restaurants, cafés and bars. You bring the food. We build the world it's served in.</p>
-    <!-- WELCOME VIDEO: when the video is ready, put the file in public/ as welcome.mp4 (and a still as welcome.jpg), then remove the two comment markers around the block below.
-    <div class="video"><video src="welcome.mp4" poster="welcome.jpg" controls playsinline preload="none"></video></div>
-    -->
-  </div>
-</section>
-
-<section class="where" id="where">
-  <div class="wrap">
-    <div class="where-panel">
-      <div class="eyebrow">Find your way in</div>
-      <h2>Where are you today?</h2>
-      <p class="lede">Pick the one that sounds most like you. Each opens a page about your situation, with answers to the questions people in it usually ask.</p>
-      <div class="paths" role="list">
-      <a role="listitem" class="path" href="new-space-plan.html"><span class="k">Starting something new</span><b>I'm opening a restaurant, café or bar</b><em>See how we plan it ›</em></a>
-      <a role="listitem" class="path" href="reach-audit.html"><span class="k">Improving what you have</span><b>My place is open, but it's not pulling the crowd</b><em>See how we fix it ›</em></a>
-      <a role="listitem" class="path" href="festive-and-events.html"><span class="k">A season or a night</span><b>I need a festive setup or an event</b><em>See what we set up ›</em></a>
-    </div>
-    </div>
-  </div>
-</section>
-
-<section class="tiles" aria-label="What we offer">
-  <div class="row">
-    <div class="tile">
-      <div class="eyebrow">For running venues</div>
-      <h2>Reach audit</h2>
-      <p class="tagline">See your space the way your guests do.</p>
-      <div class="links"><a class="more" href="reach-audit.html">Learn more</a><a class="more" href="#contact">Book</a></div>
-      <div class="art"><div class="score" style="margin:0;grid-template-columns:repeat(3,minmax(0,110px));gap:10px;text-align:left" aria-hidden="true">
-        <div><b style="font-size:15px">Shareable</b><div class="dots"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div></div>
-        <div><b style="font-size:15px">Unique</b><div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div></div>
-        <div><b style="font-size:15px">Mood</b><div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div></div>
-      </div></div>
-    </div>
-    <div class="tile cool">
-      <div class="eyebrow">For a season or a night</div>
-      <h2>Festive &amp; events</h2>
-      <p class="tagline">Ganeshotsav to New Year's Eve. Set up, taken down, used again.</p>
-      <div class="links"><a class="more" href="festive-and-events.html">Learn more</a><a class="more" href="#contact">Book</a></div>
-      <div class="art"><div class="arches" aria-hidden="true"><i></i><i></i><i></i></div></div>
-    </div>
-  </div>
-  <div class="row">
-    <div class="tile">
-      <div class="eyebrow">Do it Differently</div>
-      <h2>Seven steps. One team.</h2>
-      <p class="tagline">From the first conversation to a place that's always happening.</p>
-      <div class="links"><a class="more" href="how-we-work.html">Learn more</a></div>
-      <div class="art"><div class="mini"><span>Discovery</span><span>Market study</span><span>Design brief</span><span>Placemaking</span><span>Collaborations</span><span>Launch</span><span>Operations</span><span class="loop">↺ Every quarter</span></div></div>
-    </div>
-    <div class="tile warm">
-      <div class="eyebrow">Our approach</div>
-      <h2>Every great restaurant tells a story.</h2>
-      <p class="tagline">We imagine your space as a character, then build its world.</p>
-      <div class="links"><a class="more" href="approach.html">Learn more</a></div>
-      <div class="art"><div class="chips"><span>Koregaon Park</span><span>Baner</span><span>Viman Nagar</span><span>FC Road</span><span>Camp</span><span>Hinjewadi</span></div></div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="eyebrow">Why Omnaad</div>
-    <h2>Great food gets people in once. <span class="gold">The experience</span> brings them back.</h2>
-    <div class="highlights">
-      <div class="hl"><div class="big">You + us</div><p>You own the food and drinks. We own the ambience, and never take over your kitchen.</p></div>
-      <div class="hl"><div class="big">7 steps</div><p>One team from market study to opening night, accountable at every stage.</p></div>
-      <div class="hl"><div class="big">4 seasons</div><p>Something new every quarter, timed to Pune's festival year.</p></div>
-      <div class="hl"><div class="big">3 crafts</div><p>Strategy and design psychology, architecture and interiors, and a network of collaborators.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="contact" class="contact">
-  <div class="wrap">
-    <div class="eyebrow">Let's begin</div>
-    <h2>You bring the food. We'll make it <span class="gold">unforgettable.</span></h2>
-    <p class="lede">It starts with one conversation about your idea, your guest and your space.</p>
-    <div class="actions">
-      <a href="mailto:[EMAIL]?subject=Private%20consultation" class="btn primary">Book a private consultation</a>
-      <a href="https://wa.me/[WHATSAPP_NUMBER]" class="btn ghost">Message us on WhatsApp</a>
-    </div>
-    <div class="channels">
-      <a href="mailto:[EMAIL]">[EMAIL]</a>
-      <a href="tel:[PHONE]">[PHONE]</a>
-      <a href="https://instagram.com/[INSTAGRAM]">@[INSTAGRAM]</a>
-    </div>
-  </div>
-</section>
-
+<main class="page">
+  <section class="frame" aria-label="Omnaad Studio">
+    <span class="corner tl in d5">Studio</span>
+    <h1 class="in d1">Omnaad</h1>
+    <img class="mark in d2" src="symbol.svg" alt="Omnaad Studio symbol" width="127" height="174">
+    <div class="rule in d3" aria-hidden="true"></div>
+    <p class="tagline in d4"><span>Experience</span><span class="dot" aria-hidden="true">·</span><span>Ambience</span><span class="dot" aria-hidden="true">·</span><span>Design</span></p>
+    <span class="corner br in d5">Pune</span>
+  </section>
 </main>
-
-<footer>
-  <div class="wrap">
-    <a href="index.html"><img src="logo.svg" alt="Omnaad Studio" width="62" height="28"></a>
-    <span>Ambience design for restaurants, cafés and bars · Pune</span>
-    <span>© 2026 Omnaad Studio</span>
-  </div>
-</footer>
-
 </body>
 </html>
