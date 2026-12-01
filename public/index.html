@@ -39,8 +39,8 @@ body::after{content:"";position:fixed;left:50%;top:50%;width:min(1100px,140vw);a
   padding:clamp(64px,10vh,120px) 16px;text-align:center}
 .frame::before{content:"";position:absolute;inset:6px;border:1px solid rgba(207,198,186,.45);pointer-events:none}
 
-h1{font-family:var(--serif-display);font-weight:300;font-size:clamp(68px,13vw,184px);line-height:.9;letter-spacing:.01em;color:var(--ink)}
-.mark{margin-top:clamp(28px,4.5vh,48px);height:clamp(78px,11vh,112px);width:auto;display:block}
+h1{position:absolute;top:clamp(26px,4.5vh,44px);left:0;right:0;font-family:var(--serif-display);font-weight:500;font-size:clamp(14px,1.35vw,17px);letter-spacing:.42em;padding-left:.42em;color:var(--ink);line-height:1}
+.mark{height:clamp(150px,26vh,240px);width:auto;display:block}
 .rule{width:44px;height:1px;background:var(--umber);margin:clamp(30px,5vh,52px) auto 0;opacity:.7}
 .tagline{margin-top:clamp(22px,3.4vh,34px);font-family:var(--serif-text);font-size:clamp(11.5px,1.15vw,14px);letter-spacing:.42em;text-transform:uppercase;color:var(--ink-soft);
   display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.2em 0;padding-left:.42em}
@@ -48,7 +48,6 @@ h1{font-family:var(--serif-display);font-weight:300;font-size:clamp(68px,13vw,18
 
 /* corner details, like a letterhead */
 .corner{position:absolute;font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--muted)}
-.corner.tl{top:clamp(20px,3vw,32px);left:clamp(22px,3vw,36px)}
 .corner.br{bottom:clamp(20px,3vw,32px);right:clamp(22px,3vw,36px)}
 @media (max-width:520px){.corner{font-size:10px;letter-spacing:.28em}.tagline{flex-wrap:nowrap;font-size:10.5px;letter-spacing:.28em;padding-left:.28em}.tagline .dot{margin:0 .55em 0 .25em}.frame{padding-inline:8px}}
 
@@ -62,8 +61,7 @@ h1{font-family:var(--serif-display);font-weight:300;font-size:clamp(68px,13vw,18
 <body>
 <main class="page">
   <section class="frame" aria-label="Omnaad Studio">
-    <span class="corner tl in d5">Studio</span>
-    <h1 class="in d1">Omnaad</h1>
+    <h1 class="in d1">OMNAAD STUDIO</h1>
     <img class="mark in d2" src="symbol.svg" alt="Omnaad Studio symbol" width="127" height="174">
     <div class="rule in d3" aria-hidden="true"></div>
     <p class="tagline in d4"><span>Experience</span><span class="dot" aria-hidden="true">·</span><span>Ambience</span><span class="dot" aria-hidden="true">·</span><span>Design</span></p>
