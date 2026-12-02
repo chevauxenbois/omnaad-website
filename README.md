@@ -10,6 +10,6 @@ One static page, `public/index.html`, for Omnaad Studio, an experiential design 
 
 ## Design inspiration
 
-Section III on the home page has six tiles: Restaurant, Café, Hotel, Boutique Offices, Retail and Objects. Each opens `inspiration.html?c=<key>`, a masonry wall of images with a full-screen viewer, so visitors stay on the site.
+Section III on the home page has six tiles: Restaurant, Café, Hotel, Boutique Offices, Retail and Objects. Every tile opens the same endless gallery, `inspiration.html?c=<key>`. The clicked category comes first and the other five follow, each starting with a quiet chapter heading. Clicking an image opens a full-screen viewer.
 
-Images come from **Are.na**. Make one public channel per category, then paste each channel's slug (the last part of its link) into `public/inspiration/config.js`. New blocks added to a channel appear on the site automatically. Until a slug is set, the page reads `public/inspiration/<key>.json` if it exists (`[{"src":"…","title":"…","source":"…"}]`). If neither exists, it shows "This wall is being curated."
+The images are Anish's Cosmos collections, sorted into `public/inspiration/<key>.json` (`[{"src","title","source"}]`) and loaded from cdn.cosmos.so. The master lists are in project files under `omnaad-website/inspiration-images/`.
