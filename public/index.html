@@ -1,138 +1,321 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Omnaad Studio · Ambience design for restaurants, cafés and bars in Pune</title>
-<meta name="description" content="Omnaad Studio designs the ambience of restaurants, cafés and bars in Pune: new spaces, renovations, festive and event setups.">
-<meta name="theme-color" content="#050506">
-<meta property="og:title" content="Omnaad Studio · Ambience design for restaurants, cafés and bars in Pune">
-<meta property="og:description" content="Omnaad Studio designs the ambience of restaurants, cafés and bars in Pune: new spaces, renovations, festive and event setups.">
+<title>Omnaad Studio</title>
+<meta name="description" content="Omnaad Studio · Experience, ambience and design for restaurants, cafés, bars and hotels. Pune.">
+<meta name="theme-color" content="#FBF8F0">
+<meta property="og:title" content="Omnaad Studio">
+<meta property="og:description" content="Experience · Ambience · Design">
 <meta property="og:type" content="website">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Inter:wght@300;400;500&display=swap">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=EB+Garamond:wght@400;500&display=swap">
+<style>
+/* Omnaad landing · the paper, ink and umber of the Omnaad one-pagers */
+:root{
+  --paper:#FBF8F0; --ink:#1E1A18; --ink-soft:#2A2522; --muted:#7A6F67; --rule:#CFC6BA; --umber:#8A5A3C;
+  --serif-display:"Cormorant Garamond",Garamond,"Times New Roman",serif;
+  --serif-text:"EB Garamond",Garamond,"Times New Roman",serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--paper)}
+body{color:var(--ink);font-family:var(--serif-text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+/* paper grain, as on the printed one-pagers */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.32;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .5  0 0 0 0 .42  0 0 0 .22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+/* a soft pool of warm light behind the mark */
+body::after{content:"";position:fixed;left:50%;top:50%;width:min(1100px,140vw);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;z-index:0;
+  background:radial-gradient(circle,rgba(138,90,60,.07),rgba(138,90,60,0) 62%)}
+
+.page{position:relative;z-index:1;min-height:100vh;min-height:100svh;padding:clamp(16px,3vw,40px);display:flex}
+/* the hairline frame from the sketch */
+.frame{position:relative;flex:1;border:1px solid var(--rule);display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:clamp(96px,13vh,140px) 20px clamp(72px,10vh,110px);text-align:center}
+.frame::before{content:"";position:absolute;inset:6px;border:1px solid rgba(207,198,186,.45);pointer-events:none}
+
+h1{position:absolute;top:clamp(26px,4.5vh,44px);left:0;right:0;font-family:var(--serif-display);font-weight:500;font-size:clamp(14px,1.35vw,17px);letter-spacing:.42em;padding-left:.42em;color:var(--ink);line-height:1}
+.mark{height:clamp(88px,13vh,118px);width:auto;display:block}
+.rule{width:36px;height:1px;background:var(--umber);margin:clamp(26px,4vh,40px) auto 0;opacity:.7}
+.tagline{margin-top:clamp(20px,3vh,28px);font-family:var(--serif-text);font-size:clamp(11.5px,1.15vw,14px);letter-spacing:.42em;text-transform:uppercase;color:var(--ink-soft);
+  display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.2em 0;padding-left:.42em}
+.tagline .dot{color:var(--umber);margin:0 .9em 0 .5em;letter-spacing:0}
+
+/* corner details, like a letterhead */
+.corner{position:absolute;font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--muted)}
+.corner.br{bottom:clamp(20px,3vw,32px);right:clamp(22px,3vw,36px)}
+@media (max-width:520px){.corner{font-size:10px;letter-spacing:.28em}.tagline{flex-wrap:nowrap;font-size:10.5px;letter-spacing:.28em;padding-left:.28em}.tagline .dot{margin:0 .55em 0 .25em}.frame{padding-inline:8px}}
+
+/* founder's note */
+.note{margin-top:clamp(44px,7vh,76px);max-width:640px;display:flex;flex-direction:column;align-items:center}
+.note .label{font-size:11px;letter-spacing:.36em;padding-left:.36em;text-transform:uppercase;color:var(--umber)}
+.note blockquote{margin-top:16px;font-family:var(--serif-display);font-style:italic;font-weight:400;font-size:clamp(21px,2vw,27px);line-height:1.38;color:var(--ink-soft);text-wrap:balance}
+.d6{animation-delay:1.9s}
+
+/* phone: a portrait card, name and city as head and foot, the mark and the note balanced between */
+.lockup{display:flex;flex-direction:column;align-items:center}
+@media (max-width:600px){
+  .frame{justify-content:space-evenly;padding:clamp(84px,13vh,112px) 18px clamp(72px,11vh,96px)}
+  h1{font-size:13px;letter-spacing:.44em;padding-left:.44em}
+  .mark{height:clamp(80px,12vh,100px)}
+  .note{margin-top:0;max-width:330px}
+  .note .label{font-size:10px}
+  .note blockquote{margin-top:14px;font-size:clamp(20px,5.6vw,23px);line-height:1.42}
+  .corner.br{right:0;left:0;text-align:center;padding-left:.28em}
+}
+@media (max-width:600px) and (max-height:700px){
+  .frame{padding-top:78px;padding-bottom:64px}
+  .mark{height:76px}
+  .note blockquote{font-size:19px}
+}
+
+/* ---------- the pages below the landing ---------- */
+.sheet{position:relative;z-index:1;padding:clamp(96px,13vw,168px) clamp(20px,5vw,40px)}
+.sheet+.sheet{border-top:1px solid var(--rule)}
+.inner{max-width:1080px;margin:0 auto}
+.head{text-align:center;display:flex;flex-direction:column;align-items:center}
+.num{font-family:var(--serif-display);font-size:15px;letter-spacing:.3em;padding-left:.3em;color:var(--umber)}
+.num::after{content:"";display:block;width:28px;height:1px;background:var(--umber);opacity:.6;margin:18px auto 0}
+.sheet h2{margin-top:22px;font-family:var(--serif-display);font-weight:400;font-size:clamp(36px,4.6vw,58px);line-height:1.08;letter-spacing:-.005em;color:var(--ink);max-width:24ch;text-wrap:balance}
+.sheet h2 em{font-style:italic;color:var(--umber)}
+.intro{margin-top:22px;font-size:clamp(17px,1.5vw,19.5px);line-height:1.6;color:#4A423C;max-width:56ch;text-wrap:pretty}
+.cap{font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--umber)}
+.sheet h3{font-family:var(--serif-display);font-weight:500;font-size:clamp(23px,2.1vw,27px);line-height:1.2;color:var(--ink)}
+.sheet p.t{font-size:17px;line-height:1.6;color:#4A423C}
+
+/* senses */
+.senses{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:clamp(56px,7vw,88px);border-top:1px solid var(--rule)}
+.sense{padding:30px 22px 6px;text-align:left}
+.sense+.sense{border-left:1px solid var(--rule)}
+.sense .ix{font-family:var(--serif-display);font-style:italic;font-size:15px;color:var(--muted)}
+.sense h3{margin-top:10px;font-size:clamp(26px,2.4vw,31px);font-weight:400}
+.sense p{margin-top:12px;font-size:16px;line-height:1.55;color:#4A423C}
+@media (max-width:980px){.senses{grid-template-columns:1fr;border-top:0}.sense{display:grid;grid-template-columns:42px 120px 1fr;gap:0 18px;align-items:baseline;padding:24px 0;border-top:1px solid var(--rule)}.sense+.sense{border-left:0}.sense h3,.sense p{margin-top:0}}
+@media (max-width:600px){.sense{grid-template-columns:34px 1fr}.sense p{grid-column:2;margin-top:8px}}
+.pledge{margin:clamp(56px,7vw,88px) auto 0;max-width:40ch;text-align:center;font-family:var(--serif-display);font-style:italic;font-size:clamp(22px,2.2vw,28px);line-height:1.4;color:var(--ink-soft);text-wrap:balance}
+.pledge small{display:block;margin-top:16px;font-family:var(--serif-text);font-style:normal;font-size:15.5px;line-height:1.6;color:var(--muted)}
+
+/* what we design */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:clamp(56px,7vw,88px);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.two>div{padding:clamp(32px,4vw,52px) clamp(0px,4vw,52px) clamp(32px,4vw,52px) 0}
+.two>div+div{border-left:1px solid var(--rule);padding-left:clamp(28px,4vw,52px);padding-right:0}
+.two .lead{margin-top:10px;font-family:var(--serif-display);font-style:italic;font-size:21px;color:var(--muted)}
+.two dl{margin-top:26px;display:grid;gap:22px}
+.two dt{font-family:var(--serif-display);font-weight:500;font-size:24px;color:var(--ink)}
+.two dd{margin-top:6px;font-size:16.5px;line-height:1.6;color:#4A423C}
+@media (max-width:760px){.two{grid-template-columns:1fr}.two>div{padding:34px 0}.two>div+div{border-left:0;border-top:1px solid var(--rule);padding-left:0}}
+.for{margin-top:34px;text-align:center;font-size:12px;letter-spacing:.32em;padding-left:.32em;text-transform:uppercase;color:var(--muted)}
+.for b{font-weight:400;color:var(--umber);margin:0 .5em}
+
+/* how we work: the phase line from the one-pagers */
+.phases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(64px,8vw,96px)}
+.ph{border-top:1px solid var(--ink-soft);padding:24px 26px 0 0;position:relative;text-align:left}
+.ph::before{content:"";position:absolute;left:0;top:-6px;width:11px;height:11px;border-radius:50%;background:var(--paper);border:1px solid var(--ink-soft)}
+.ph:first-child::before{background:var(--umber);border-color:var(--umber)}
+.ph .cap{color:var(--muted)}
+.ph h3{margin-top:8px}
+.ph p{margin-top:10px;font-size:16px;line-height:1.55;color:#4A423C}
+.ph .get{margin-top:14px;font-size:14.5px;font-style:italic;color:var(--umber)}
+@media (max-width:900px){.phases{grid-template-columns:1fr;border-left:1px solid var(--ink-soft);margin-left:6px}.ph{border-top:0;padding:0 0 40px 30px}.ph::before{left:-6px;top:6px}.ph:last-child{padding-bottom:0}}
+.after{margin:clamp(48px,6vw,72px) auto 0;max-width:62ch;text-align:center;font-size:16.5px;line-height:1.6;color:var(--muted)}
+.after b{font-weight:500;color:var(--ink-soft)}
+
+/* studio */
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,56px);margin-top:clamp(56px,7vw,88px)}
+.three>div{border-top:1px solid var(--ink-soft);padding-top:24px;text-align:left}
+.three h3{margin-top:10px}
+.three p{margin-top:12px;font-size:16.5px;line-height:1.6;color:#4A423C}
+@media (max-width:820px){.three{grid-template-columns:1fr}}
+
+/* contact */
+.contact .mark{height:64px;margin:0 auto}
+.contact h2{margin-top:30px}
+.actions{margin-top:40px;display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.btn{display:inline-block;padding:15px 30px;border:1px solid var(--ink-soft);font-family:var(--serif-text);font-size:13px;letter-spacing:.26em;text-transform:uppercase;text-decoration:none;color:var(--ink);transition:background .3s,color .3s}
+.btn.fill{background:var(--ink-soft);color:var(--paper)}
+.btn:hover{background:var(--umber);border-color:var(--umber);color:var(--paper)}
+.btn:focus-visible{outline:1px solid var(--umber);outline-offset:4px}
+.reach{margin-top:34px;font-size:16px;color:var(--muted);line-height:1.8}
+.reach a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid var(--rule)}
+.reach a:hover{border-color:var(--umber)}
+footer{position:relative;z-index:1;border-top:1px solid var(--rule);padding:28px clamp(20px,5vw,40px) calc(28px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:11.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+
+@media (max-width:600px){.btn{font-size:12px;letter-spacing:.18em;padding:15px 22px}footer{flex-direction:column;align-items:center;text-align:center}.for{letter-spacing:.24em;font-size:11px}}
+
+/* design inspiration tiles: frosted glass over soft drifting colour */
+#inspiration{overflow:hidden;overflow:clip}
+.insps{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.4vw,20px);margin-top:clamp(56px,7vw,88px)}
+.insps .glow{position:absolute;z-index:-1;border-radius:50%;filter:blur(60px);opacity:.75;pointer-events:none;animation:drift 18s ease-in-out infinite alternate}
+.insps .g1{width:46%;aspect-ratio:1;left:-4%;top:-12%;background:radial-gradient(circle,#C9A27E,rgba(201,162,126,0) 70%)}
+.insps .g2{width:40%;aspect-ratio:1;right:2%;top:18%;background:radial-gradient(circle,#B23A3A,rgba(178,58,58,0) 68%);opacity:.38;animation-duration:22s}
+.insps .g3{width:52%;aspect-ratio:1;left:28%;bottom:-22%;background:radial-gradient(circle,#8A5A3C,rgba(138,90,60,0) 70%);opacity:.55;animation-duration:26s}
+@keyframes drift{to{transform:translate(6%,8%) scale(1.08)}}
+.insp{position:relative;display:flex;flex-direction:column;text-align:left;text-decoration:none;color:inherit;padding:clamp(28px,3.2vw,42px);min-height:clamp(230px,22vw,290px);border-radius:20px;overflow:hidden;
+  background:linear-gradient(145deg,rgba(255,253,248,.62),rgba(251,248,240,.34));
+  -webkit-backdrop-filter:blur(22px) saturate(140%);backdrop-filter:blur(22px) saturate(140%);
+  border:1px solid rgba(255,255,255,.7);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(138,90,60,.08),0 18px 40px -22px rgba(42,37,34,.35);
+  transition:transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .6s,background .6s}
+.insp::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(120deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 38%)}
+.insp .ix{font-family:var(--serif-display);font-style:italic;font-size:15px;color:var(--muted)}
+.insp h3{margin-top:clamp(36px,4vw,56px);font-size:clamp(30px,3vw,40px);font-weight:400;line-height:1.05}
+.insp p{margin-top:12px;font-size:16px;line-height:1.5;color:#4A423C;max-width:30ch}
+.insp .go{margin-top:auto;padding-top:22px;font-size:11.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--umber)}
+.insp .go::after{content:" \2192";letter-spacing:0;display:inline-block;transition:transform .4s}
+.insp:hover{transform:translateY(-4px);background:linear-gradient(145deg,rgba(255,253,248,.5),rgba(251,248,240,.22));box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 26px 50px -24px rgba(42,37,34,.45)}
+.insp:hover .go::after{transform:translateX(5px)}
+.insp:focus-visible{outline:1px solid var(--umber);outline-offset:3px}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.insp{background:rgba(251,248,240,.86)}}
+@media (prefers-reduced-motion:reduce){.insps .glow{animation:none}.insp{transition:none}}
+@media (max-width:900px){.insps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.insps{grid-template-columns:1fr}.insp{min-height:0}.insp h3{margin-top:14px}.insps .glow{filter:blur(44px)}.insps .g1{width:95%;left:-20%;top:2%}.insps .g2{width:90%;right:-25%;top:38%}.insps .g3{width:100%;left:-10%;bottom:4%}}
+
+/* quiet reveal as each page arrives */
+.js .rv{opacity:0;transform:translateY(14px);transition:opacity 1.2s cubic-bezier(.2,.7,.2,1),transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.js .rv.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}}
+
+/* slow, quiet arrival */
+.in{opacity:0;transform:translateY(10px);animation:rise 1.6s cubic-bezier(.2,.7,.2,1) forwards}
+.d1{animation-delay:.15s}.d2{animation-delay:.55s}.d3{animation-delay:.95s}.d4{animation-delay:1.25s}.d5{animation-delay:1.6s}
+@keyframes rise{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.in{animation:none;opacity:1;transform:none}}
+</style>
 </head>
 <body>
-
-<header class="nav">
-  <div class="wrap">
-    <a href="index.html" class="logo" aria-label="Omnaad Studio home"><img src="logo.svg" alt="Omnaad Studio" width="74" height="34"></a>
-    <nav aria-label="Main"><ul><li><a href="new-space-plan.html">Opening new</a></li><li><a href="reach-audit.html">Improving</a></li><li><a href="festive-and-events.html">Festive & events</a></li><li><a href="how-we-work.html">Do it Differently</a></li><li><a href="approach.html">Approach</a></li></ul></nav>
-    <details class="mnav"><summary>Menu</summary><ul><li><a href="new-space-plan.html">Opening new</a></li><li><a href="reach-audit.html">Improving</a></li><li><a href="festive-and-events.html">Festive & events</a></li><li><a href="how-we-work.html">Do it Differently</a></li><li><a href="approach.html">Approach</a></li></ul></details>
-    <a href="#contact" class="btn primary small"><span class="cta-long">Book a private consultation</span><span class="cta-short">Book</span></a>
-  </div>
-</header>
-
-<main id="top">
-<!-- HERO -->
-<section class="hero">
-  <div class="wrap">
-    <div class="eyebrow">Ambience design · Pune</div>
-    <h1>Designed to be <span class="gold">remembered.</span></h1>
-    <p class="lede">We design the ambience of restaurants, cafés and bars. You bring the food. We build the world it's served in.</p>
-    <!-- WELCOME VIDEO: when the video is ready, put the file in public/ as welcome.mp4 (and a still as welcome.jpg), then remove the two comment markers around the block below.
-    <div class="video"><video src="welcome.mp4" poster="welcome.jpg" controls playsinline preload="none"></video></div>
-    -->
-  </div>
-</section>
-
-<section class="where" id="where">
-  <div class="wrap">
-    <div class="where-panel">
-      <div class="eyebrow">Find your way in</div>
-      <h2>Where are you today?</h2>
-      <p class="lede">Pick the one that sounds most like you. Each opens a page about your situation, with answers to the questions people in it usually ask.</p>
-      <div class="paths" role="list">
-      <a role="listitem" class="path" href="new-space-plan.html"><span class="k">Starting something new</span><b>I'm opening a restaurant, café or bar</b><em>See how we plan it ›</em></a>
-      <a role="listitem" class="path" href="reach-audit.html"><span class="k">Improving what you have</span><b>My place is open, but it's not pulling the crowd</b><em>See how we fix it ›</em></a>
-      <a role="listitem" class="path" href="festive-and-events.html"><span class="k">A season or a night</span><b>I need a festive setup or an event</b><em>See what we set up ›</em></a>
+<main>
+<div class="page">
+  <section class="frame" aria-label="Omnaad Studio">
+    <h1 class="in d1">OMNAAD STUDIO</h1>
+    <div class="lockup">
+    <img class="mark in d2" src="symbol.svg" alt="Omnaad Studio symbol" width="127" height="174">
+    <div class="rule in d3" aria-hidden="true"></div>
+    <p class="tagline in d4"><span>Experience</span><span class="dot" aria-hidden="true">·</span><span>Ambience</span><span class="dot" aria-hidden="true">·</span><span>Design</span></p>
     </div>
+    <div class="note in d6">
+      <span class="label">Founder&rsquo;s Note</span>
+      <blockquote>&ldquo;Our practice is rooted in experiential design. We believe every space is a journey, one meant to be felt through all five senses.&rdquo;</blockquote>
+    </div>
+    <span class="corner br in d5">Pune</span>
+  </section>
+</div>
+
+<section class="sheet" id="senses" aria-labelledby="h-senses">
+  <div class="inner">
+    <div class="head rv">
+      <span class="num">II</span>
+      <h2 id="h-senses">Every space, felt through <em>five senses.</em></h2>
+      <p class="intro">Before anything is drawn, we build a framework for the design that reaches every sense, so the space feels alive rather than merely looking good.</p>
+    </div>
+    <div class="senses rv">
+      <div class="sense"><span class="ix">i.</span><h3>Sight</h3><p>Visits to the places that inspire the project, interviews with the people who carry its memory, and photographs and paintings that become its visual base.</p></div>
+      <div class="sense"><span class="ix">ii.</span><h3>Touch</h3><p>The textiles, materials and textures guests hold, sit on, lean against and brush past.</p></div>
+      <div class="sense"><span class="ix">iii.</span><h3>Smell</h3><p>A smellscape that quietly places guests in a time or a place, and a space planned to carry it.</p></div>
+      <div class="sense"><span class="ix">iv.</span><h3>Taste</h3><p>Taste belongs to you and your chef. We add how things are served, shared and discovered, so every visit has its small surprises.</p></div>
+      <div class="sense"><span class="ix">v.</span><h3>Sound</h3><p>The sound of an era or a moment, relived and rebuilt, so the space stays in memory long after the evening ends.</p></div>
     </div>
   </div>
 </section>
 
-<section class="tiles" aria-label="What we offer">
-  <div class="row">
-    <div class="tile">
-      <div class="eyebrow">For running venues</div>
-      <h2>Reach audit</h2>
-      <p class="tagline">See your space the way your guests do.</p>
-      <div class="links"><a class="more" href="reach-audit.html">Learn more</a><a class="more" href="#contact">Book</a></div>
-      <div class="art"><div class="score" style="margin:0;grid-template-columns:repeat(3,minmax(0,110px));gap:10px;text-align:left" aria-hidden="true">
-        <div><b style="font-size:15px">Shareable</b><div class="dots"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div></div>
-        <div><b style="font-size:15px">Unique</b><div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div></div>
-        <div><b style="font-size:15px">Mood</b><div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div></div>
-      </div></div>
+<section class="sheet" id="inspiration" aria-labelledby="h-insp">
+  <div class="inner">
+    <div class="head rv">
+      <span class="num">III</span>
+      <h2 id="h-insp">Design <em>inspiration.</em></h2>
+      <p class="intro">The rooms, objects and details we keep returning to. A curated wall for each kind of space, to help you see what we see.</p>
     </div>
-    <div class="tile cool">
-      <div class="eyebrow">For a season or a night</div>
-      <h2>Festive &amp; events</h2>
-      <p class="tagline">Ganeshotsav to New Year's Eve. Set up, taken down, used again.</p>
-      <div class="links"><a class="more" href="festive-and-events.html">Learn more</a><a class="more" href="#contact">Book</a></div>
-      <div class="art"><div class="arches" aria-hidden="true"><i></i><i></i><i></i></div></div>
-    </div>
-  </div>
-  <div class="row">
-    <div class="tile">
-      <div class="eyebrow">Do it Differently</div>
-      <h2>Seven steps. One team.</h2>
-      <p class="tagline">From the first conversation to a place that's always happening.</p>
-      <div class="links"><a class="more" href="how-we-work.html">Learn more</a></div>
-      <div class="art"><div class="mini"><span>Discovery</span><span>Market study</span><span>Design brief</span><span>Placemaking</span><span>Collaborations</span><span>Launch</span><span>Operations</span><span class="loop">↺ Every quarter</span></div></div>
-    </div>
-    <div class="tile warm">
-      <div class="eyebrow">Our approach</div>
-      <h2>Every great restaurant tells a story.</h2>
-      <p class="tagline">We imagine your space as a character, then build its world.</p>
-      <div class="links"><a class="more" href="approach.html">Learn more</a></div>
-      <div class="art"><div class="chips"><span>Koregaon Park</span><span>Baner</span><span>Viman Nagar</span><span>FC Road</span><span>Camp</span><span>Hinjewadi</span></div></div>
+    <div class="insps rv">
+      <span class="glow g1" aria-hidden="true"></span><span class="glow g2" aria-hidden="true"></span><span class="glow g3" aria-hidden="true"></span>
+      <a class="insp" href="inspiration.html?c=restaurant"><span class="ix">i.</span><h3>Restaurant</h3><p>Dining rooms with a story to tell.</p><span class="go">View inspirations</span></a>
+      <a class="insp" href="inspiration.html?c=cafe"><span class="ix">ii.</span><h3>Café</h3><p>Small rooms, long afternoons.</p><span class="go">View inspirations</span></a>
+      <a class="insp" href="inspiration.html?c=hotel"><span class="ix">iii.</span><h3>Hotel</h3><p>Lobbies, lounges and rooms that feel like arriving.</p><span class="go">View inspirations</span></a>
+      <a class="insp" href="inspiration.html?c=office"><span class="ix">iv.</span><h3>Boutique Offices</h3><p>Workplaces with the warmth of a home.</p><span class="go">View inspirations</span></a>
+      <a class="insp" href="inspiration.html?c=retail"><span class="ix">v.</span><h3>Retail</h3><p>Stores you walk into for the feeling.</p><span class="go">View inspirations</span></a>
+      <a class="insp" href="inspiration.html?c=objects"><span class="ix">vi.</span><h3>Objects</h3><p>Lamps, chairs, glass and the things we touch.</p><span class="go">View inspirations</span></a>
     </div>
   </div>
 </section>
 
-<section>
-  <div class="wrap">
-    <div class="eyebrow">Why Omnaad</div>
-    <h2>Great food gets people in once. <span class="gold">The experience</span> brings them back.</h2>
-    <div class="highlights">
-      <div class="hl"><div class="big">You + us</div><p>You own the food and drinks. We own the ambience, and never take over your kitchen.</p></div>
-      <div class="hl"><div class="big">7 steps</div><p>One team from market study to opening night, accountable at every stage.</p></div>
-      <div class="hl"><div class="big">4 seasons</div><p>Something new every quarter, timed to Pune's festival year.</p></div>
-      <div class="hl"><div class="big">3 crafts</div><p>Strategy and design psychology, architecture and interiors, and a network of collaborators.</p></div>
+<section class="sheet" id="design" aria-labelledby="h-design">
+  <div class="inner">
+    <div class="head rv">
+      <span class="num">IV</span>
+      <h2 id="h-design">Spaces that last. <em>Moments that change.</em></h2>
+      <p class="intro">You bring the food and drinks. We design the world they are served in, from the walls that stay for years to the setups that last a single night.</p>
+    </div>
+    <div class="two rv">
+      <div>
+        <span class="cap">Permanent</span>
+        <p class="lead">The space itself</p>
+        <dl>
+          <div><dt>New spaces</dt><dd>From the first idea to opening night: a clear theme, a design brief every designer follows, and details guests love to photograph.</dd></div>
+          <div><dt>Renovation &amp; relaunch</dt><dd>An honest walk through a running venue, sense by sense, then a refresh that gives regulars a reason to return and new guests a reason to come.</dd></div>
+        </dl>
+      </div>
+      <div>
+        <span class="cap">Ephemeral</span>
+        <p class="lead">The moments in it</p>
+        <dl>
+          <div><dt>Festive &amp; themed</dt><dd>Ganeshotsav, Diwali, Christmas, monsoon: seasonal setups that change what guests see, hear and taste, without touching the permanent space.</dd></div>
+          <div><dt>Events</dt><dd>Launches, live music, brunches and private evenings, set up and taken down cleanly, with something new every quarter.</dd></div>
+        </dl>
+      </div>
+    </div>
+    <p class="for rv">Restaurants<b>·</b>Cafés<b>·</b>Bars<b>·</b>Hotels</p>
+  </div>
+</section>
+
+<section class="sheet" id="process" aria-labelledby="h-process">
+  <div class="inner">
+    <div class="head rv">
+      <span class="num">V</span>
+      <h2 id="h-process">From the first conversation <em>to opening night.</em></h2>
+      <p class="intro">Our consultation is about the experience before it is about the drawings. We think first, then stay with you until the space is built as it was imagined.</p>
+    </div>
+    <div class="phases rv">
+      <div class="ph"><span class="cap">01 · Listen</span><h3>Your story, your space</h3><p>We hear your references and memories, walk the space at different hours, and study who will walk through the door.</p><p class="get">A five senses study of the space</p></div>
+      <div class="ph"><span class="cap">02 · Theme</span><h3>The theme book</h3><p>Two or three directions, one chosen with you, built into a story, a colour and material palette and a moodboard for every zone.</p><p class="get">The design brief everyone follows</p></div>
+      <div class="ph"><span class="cap">03 · Draw</span><h3>Designers &amp; makers</h3><p>We bring in and brief the interior designers, visualisers, artists and makers, and review every plan and 3D view against the theme.</p><p class="get">Drawings true to the idea</p></div>
+      <div class="ph"><span class="cap">04 · Build</span><h3>Through to opening</h3><p>A weekly site visit until the work matches the design, or a turnkey project where the studio takes full charge of the site.</p><p class="get">A space ready to open</p></div>
+    </div>
+    <p class="after rv"><b>After opening,</b> we stay close: festive setups, collaborations and events that keep the place feeling new, season after season.</p>
+  </div>
+</section>
+
+<section class="sheet" id="studio" aria-labelledby="h-studio">
+  <div class="inner">
+    <div class="head rv">
+      <span class="num">VI</span>
+      <h2 id="h-studio">Business sense, design craft <em>and the right people.</em></h2>
+    </div>
+    <div class="three rv">
+      <div><span class="cap">Strategy</span><h3>Design psychology</h3><p>An MBA and a design psychologist. We read your crowd, your numbers and how people feel in a space, and turn that into decisions.</p></div>
+      <div><span class="cap">Craft</span><h3>Architecture &amp; interiors</h3><p>An architect and interior designer who draws, details and oversees the build, so the space is delivered as it was imagined.</p></div>
+      <div><span class="cap">Network</span><h3>Artists &amp; makers</h3><p>Relationships with Pune&rsquo;s artists, makers, brands and performers, brought into your space from the very first day.</p></div>
     </div>
   </div>
 </section>
 
-<section id="contact" class="contact">
-  <div class="wrap">
-    <div class="eyebrow">Let's begin</div>
-    <h2>You bring the food. We'll make it <span class="gold">unforgettable.</span></h2>
-    <p class="lede">It starts with one conversation about your idea, your guest and your space.</p>
-    <div class="actions">
-      <a href="mailto:[EMAIL]?subject=Private%20consultation" class="btn primary">Book a private consultation</a>
-      <a href="https://wa.me/[WHATSAPP_NUMBER]" class="btn ghost">Message us on WhatsApp</a>
-    </div>
-    <div class="channels">
-      <a href="mailto:[EMAIL]">[EMAIL]</a>
-      <a href="tel:[PHONE]">[PHONE]</a>
-      <a href="https://instagram.com/[INSTAGRAM]">@[INSTAGRAM]</a>
-    </div>
+<section class="sheet contact" id="contact" aria-labelledby="h-contact">
+  <div class="inner head rv">
+    <img class="mark" src="symbol.svg" alt="" width="127" height="174">
+    <h2 id="h-contact">Tell us about <em>your space.</em></h2>
+    <p class="intro">Every project begins with one conversation: your idea, your guest and the feeling you want them to leave with.</p>
+    <div class="actions"><a class="btn fill" href="mailto:omnaad.studio@gmail.com?subject=Private%20consultation">Book a private consultation</a></div>
+    <p class="reach"><a href="mailto:omnaad.studio@gmail.com">omnaad.studio@gmail.com</a><br>Pune, Maharashtra</p>
   </div>
 </section>
-
 </main>
-
-<footer>
-  <div class="wrap">
-    <a href="index.html"><img src="logo.svg" alt="Omnaad Studio" width="62" height="28"></a>
-    <span>Ambience design for restaurants, cafés and bars · Pune</span>
-    <span>© 2026 Omnaad Studio</span>
-  </div>
-</footer>
-
+<footer><span>Omnaad Studio</span><span>Experience · Ambience · Design</span><span>© 2026</span></footer>
+<script>
+(function(){var els=document.querySelectorAll('.rv');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('on')});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+els.forEach(function(e){io.observe(e)})})();
+</script>
 </body>
 </html>
