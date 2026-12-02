@@ -146,7 +146,7 @@ footer a{text-decoration:none}
 
   Promise.all(order.map(function(c){
     return fetch('inspiration/'+c.key+'.json').then(function(r){return r.ok ? r.json() : []}).catch(function(){return []})
-      .then(function(list){return (list||[]).map(function(x){return {src:x.src, full:x.full||x.src, title:x.title||'', source:x.source||'', cat:c}})});
+      .then(function(list){return (list||[]).map(function(x){return {src:x.src, full:x.full||x.src, w:x.w, h:x.h, title:x.title||'', source:x.source||'', cat:c}})});
   })).then(function(lists){
     lists.forEach(function(l){queue = queue.concat(l)});
     ready = true;
@@ -175,7 +175,7 @@ footer a{text-decoration:none}
   function pin(it, i){
     var b = document.createElement('button');
     b.className = 'pin'; b.type = 'button'; b.dataset.i = i;
-    b.style.aspectRatio = '4/5';
+    b.style.aspectRatio = (it.w && it.h) ? it.w+'/'+it.h : '4/5';
     var src = host(it.source);
     b.setAttribute('aria-label', (it.title||it.cat.label+' inspiration') + (src?', from '+src:''));
     b.innerHTML = '<img loading="lazy" decoding="async" alt="'+esc(it.title)+'" src="'+esc(it.src)+'">' +
