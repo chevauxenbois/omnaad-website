@@ -184,7 +184,7 @@ footer a{text-decoration:none}
       items.push(it);
       var b = document.createElement('button');
       b.className = 'pin'; b.type = 'button'; b.dataset.i = start+i;
-      if(it.w && it.h) b.style.aspectRatio = it.w+'/'+it.h;
+      b.style.aspectRatio = (it.w && it.h) ? it.w+'/'+it.h : '4/5';
       var src = host(it.source);
       b.setAttribute('aria-label', (it.title||'Inspiration image') + (src?', from '+src:''));
       b.innerHTML = '<img loading="lazy" decoding="async" alt="'+esc(it.title)+'" src="'+esc(it.src)+'">' +
