@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Taampopo, Baner, Pune · Restaurant interior design by Omnaad Studio</title>
 <meta name="description" content="Taampopo is a Pan-Asian noodle house in Baner, Pune, designed by Omnaad Studio: a bare-shell bungalow turned into a lantern-lit night market in 45 days on site. Jade facade, vermilion shop grille, gloss-yellow noodle bar and a mirrored veranda.">
-<meta name="theme-color" content="#FBF8F0">
+<meta name="theme-color" content="#1A4432">
 <link rel="canonical" href="https://omnaadstudio.in/work/taampopo.html">
 <meta property="og:site_name" content="Omnaad Studio">
 <meta property="og:title" content="Taampopo, Baner, Pune · Omnaad Studio">
@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Slackey&family=Barlow:ital,wght@0,400;0,500;0,600;1,500&family=Barlow+Condensed:wght@500;600;700&display=swap">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -57,173 +57,610 @@
 </script>
 <style>
 :root{
-  --paper:#FBF8F0; --ink:#1E1A18; --ink-soft:#2A2522; --muted:#7A6F67; --rule:#CFC6BA; --umber:#8A5A3C; --tile:#EFE9DE;
-  --serif-display:"Cormorant Garamond",Garamond,"Times New Roman",serif;
-  --serif-text:"EB Garamond",Garamond,"Times New Roman",serif;
+  --green:#1A4432; --green-deep:#12301f; --yellow:#F5C55F; --red:#AD312D; --white:#E7DED1; --cream:#F3ECE1; --black:#221F20;
+  --display:"Slackey","Arial Black",Impact,sans-serif;
+  --text:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --label:"Barlow Condensed","Arial Narrow",sans-serif;
+  --pad:clamp(16px,4vw,56px);
   color-scheme:light;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--paper)}
-body{background:var(--paper);color:var(--ink);font-family:var(--serif-text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.32;
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .5  0 0 0 0 .42  0 0 0 .22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+html{background:var(--green);scroll-behavior:smooth}
+body{background:var(--white);color:var(--black);font-family:var(--text);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
-img{display:block;width:100%;height:auto;background:var(--tile)}
+img{display:block;width:100%;height:auto}
+.wrap{max-width:1280px;margin:0 auto;padding:0 var(--pad)}
+section{position:relative}
+.sec{padding:clamp(72px,10vw,132px) 0}
 
-.bar{position:sticky;top:0;z-index:20;background:rgba(251,248,240,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--rule)}
-.bar .in{max-width:1480px;margin:0 auto;padding:0 clamp(16px,3vw,36px);height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--serif-display);font-weight:500;font-size:14px;letter-spacing:.36em}
-.brand img{height:26px;width:auto;background:none}
-.back{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);text-decoration:none}
-.back:hover{color:var(--ink)}
-@media (max-width:520px){.brand span{display:none}}
+/* Type */
+.eyebrow{font-family:var(--label);font-weight:600;font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--red);margin-bottom:18px}
+.on-dark .eyebrow{color:var(--yellow)}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.02;letter-spacing:.005em}
+h2{font-size:clamp(34px,5.4vw,68px);color:var(--green)}
+.on-dark h2{color:var(--white)}
+h3{font-family:var(--label);font-weight:700;font-size:21px;letter-spacing:.01em;line-height:1.2;color:var(--green)}
+.on-dark h3{color:var(--yellow)}
+.lede{font-size:clamp(18px,1.6vw,21px);max-width:620px;margin-top:22px;color:#4a4542}
+.on-dark .lede{color:rgba(231,222,209,.82)}
+.on-dark{color:var(--white)}
+.g{background:var(--green)}
+.k{background:var(--black)}
+.c{background:var(--cream)}
+.r{background:var(--red)}
+.head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:clamp(36px,5vw,56px)}
+.head-row .lede{margin-top:0;max-width:360px}
+@media (max-width:760px){.head-row .lede{text-align:left}}
 
-main{position:relative;z-index:1}
-.head{text-align:center;padding:clamp(56px,8vw,104px) 20px clamp(36px,5vw,56px)}
-.num{font-family:var(--serif-display);font-size:14px;letter-spacing:.3em;padding-left:.3em;color:var(--umber);text-transform:uppercase}
-h1{margin-top:16px;font-family:var(--serif-display);font-weight:400;font-size:clamp(52px,8vw,104px);line-height:1;color:var(--ink)}
-.line{margin:20px auto 0;max-width:48ch;font-size:clamp(17px,1.5vw,20px);line-height:1.6;color:#4A423C;text-wrap:pretty}
+/* Top bar (Omnaad) */
+.bar{position:sticky;top:0;z-index:30;background:rgba(34,31,32,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--white);border-bottom:2px solid var(--red)}
+.bar .in{max-width:1480px;margin:0 auto;padding:0 var(--pad);height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.bar a{text-decoration:none}
+.om{display:flex;align-items:center;gap:10px;font-family:var(--label);font-weight:600;font-size:13px;letter-spacing:.3em;text-transform:uppercase}
+.om img{height:22px;width:auto;filter:invert(1) sepia(.3) brightness(1.4)}
+.om small{font-size:inherit;color:rgba(231,222,209,.55);letter-spacing:.2em}
+.bar nav{display:flex;align-items:center;gap:22px;font-family:var(--label);font-weight:600;font-size:13px;letter-spacing:.18em;text-transform:uppercase}
+.bar nav a{color:rgba(231,222,209,.75)}
+.bar nav a:hover{color:var(--yellow)}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--label);font-weight:700;font-size:14px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;padding:13px 22px;background:var(--yellow);color:var(--black);border:2px solid var(--black);box-shadow:4px 4px 0 var(--red);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--red)}
+.btn.sm{padding:8px 14px;font-size:12px;box-shadow:3px 3px 0 var(--red)}
+.bar .btn.sm{color:var(--black)}
+.btn.ghost{background:transparent;color:var(--white);border-color:var(--yellow);box-shadow:none}
+.btn.ghost:hover{background:rgba(245,197,95,.12);transform:none}
+@media (max-width:640px){.om small,.bar nav .hide-s{display:none}}
 
-.wide{max-width:1280px;margin:0 auto;padding:0 clamp(16px,3vw,36px)}
-.text{max-width:680px;margin:0 auto;padding:0 20px}
-figure{margin:0}
-figcaption{margin-top:12px;font-size:14.5px;font-style:italic;line-height:1.5;color:var(--muted)}
+/* Logo lockup */
+.logo{display:inline-block;text-align:center}
+.logo .stripes{display:block;height:18px;background:linear-gradient(var(--yellow) 0 4px,transparent 4px 7px,var(--red) 7px 11px,transparent 11px 14px,var(--yellow) 14px 18px)}
+.logo .word{display:block;font-family:var(--display);color:var(--yellow);font-size:clamp(42px,12vw,156px);line-height:.95;letter-spacing:.01em;margin:clamp(14px,2vw,24px) 0 0;
+  text-shadow:1px 1px 0 var(--red),2px 2px 0 var(--red),3px 3px 0 var(--red),4px 4px 0 var(--red),5px 5px 0 var(--red),6px 6px 0 var(--red)}
+.logo .sub{display:block;font-family:var(--display);color:var(--yellow);font-size:clamp(24px,4.2vw,56px);line-height:1;margin:6px 0 clamp(16px,2vw,26px);letter-spacing:.06em;
+  text-shadow:1px 1px 0 var(--red),2px 2px 0 var(--red),3px 3px 0 var(--red)}
 
-.facts{max-width:1080px;margin:clamp(48px,6vw,80px) auto 0;padding:0 20px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
-.facts div{padding:22px 20px 24px}
-.facts div+div{border-left:1px solid var(--rule)}
-.facts dt{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--umber)}
-.facts dd{margin-top:8px;font-family:var(--serif-display);font-size:21px;line-height:1.3;color:var(--ink)}
-@media (max-width:820px){.facts{grid-template-columns:1fr 1fr}.facts div:nth-child(3){border-left:0}.facts div:nth-child(n+3){border-top:1px solid var(--rule)}}
+/* Hero */
+.hero{background:var(--green);color:var(--white);overflow:hidden;padding:clamp(56px,8vw,104px) 0 0}
+.hero::before{content:"";position:absolute;inset:0;background:url(taampopo/pattern-wave.jpg) center/640px auto repeat;opacity:.13;mix-blend-mode:screen}
+.hero .wrap{position:relative;text-align:center}
+.hero .kick{font-family:var(--label);font-weight:600;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--yellow);margin-bottom:clamp(28px,4vw,44px)}
+.hero .tag{font-size:clamp(19px,2vw,25px);line-height:1.45;max-width:760px;margin:clamp(28px,4vw,40px) auto 0;color:var(--white)}
+.hero .meta{margin-top:16px;font-family:var(--label);font-weight:600;letter-spacing:.2em;text-transform:uppercase;font-size:13px;color:rgba(231,222,209,.65)}
+.hero .ctas{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.glyph{position:absolute;font-family:"Noto Serif SC","Songti SC",serif;color:var(--yellow);opacity:.1;font-size:clamp(120px,22vw,300px);line-height:1;pointer-events:none;user-select:none}
+.hero .glyph.l{left:-2vw;top:4%}
+.hero .glyph.rt{right:-2vw;top:30%}
+.hero figure{position:relative;max-width:1180px;margin:clamp(48px,7vw,80px) auto 0;padding:0 var(--pad)}
+.hero figure img{aspect-ratio:16/10;object-fit:cover;object-position:50% 46%;border:3px solid var(--black);box-shadow:10px 10px 0 var(--red)}
+.hero figure figcaption{font-family:var(--label);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:rgba(231,222,209,.6);padding:16px 0 0;text-align:left}
+.hero .after{height:clamp(56px,7vw,90px)}
+@media (max-width:700px){.hero figure img{aspect-ratio:4/5}}
 
-.chapter{margin-top:clamp(72px,9vw,120px)}
-.chapter h2{font-family:var(--serif-display);font-weight:400;font-size:clamp(32px,3.8vw,46px);line-height:1.1;color:var(--ink)}
-.chapter h2 em{font-style:italic;color:var(--umber)}
-.chapter .cap{display:block;margin-bottom:14px;font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--umber)}
-.chapter p{margin-top:18px;font-size:clamp(17px,1.45vw,19px);line-height:1.68;color:#3E3732;text-wrap:pretty}
-.chapter figure{margin-top:clamp(36px,4vw,52px)}
+/* Marquee */
+.ticker{background:var(--yellow);color:var(--black);border-top:3px solid var(--black);border-bottom:3px solid var(--black);overflow:hidden;white-space:nowrap}
+.ticker .track{display:inline-flex;animation:tick 38s linear infinite;padding:14px 0}
+.ticker span{font-family:var(--display);font-size:clamp(18px,2vw,24px);padding:0 22px;letter-spacing:.03em}
+.ticker i{font-style:normal;color:var(--red)}
+@keyframes tick{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.ticker .track{animation:none}}
 
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.6vw,22px);align-items:start}
-.split{display:grid;grid-template-columns:5fr 6fr;gap:clamp(28px,4vw,64px);align-items:center}
-.split .text{padding:0;max-width:none}
-.hero{max-width:1080px}
-.hero img{aspect-ratio:5/4;object-fit:cover;object-position:50% 48%}
-@media (max-width:700px){.hero img{aspect-ratio:4/5}}
-@media (max-width:820px){.pair,.split{grid-template-columns:1fr}}
+/* Approach */
+.approach h2{font-size:clamp(38px,6.4vw,86px);max-width:1040px}
+.approach h2 em{font-style:normal;color:var(--red)}
+.approach .lede{max-width:640px}
 
-.motto{margin:clamp(80px,10vw,132px) auto 0;max-width:30ch;text-align:center;font-family:var(--serif-display);font-style:italic;font-size:clamp(26px,3vw,38px);line-height:1.35;color:var(--ink-soft);text-wrap:balance;padding:0 20px}
-.motto small{display:block;margin-top:16px;font-family:var(--serif-text);font-style:normal;font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+/* Brief */
+.brief{display:grid;grid-template-columns:1.6fr 1fr;gap:clamp(32px,5vw,72px);align-items:start;margin-top:clamp(36px,5vw,56px)}
+.brief dl{display:grid;gap:26px}
+.brief dt{font-family:var(--label);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--green);font-size:17px}
+.brief dt.hot{color:var(--red)}
+.brief dd{margin-top:4px;color:#4a4542;max-width:560px}
+.brief dd b{color:var(--black)}
+.stats{background:var(--green);color:var(--white);padding:30px 28px;border:3px solid var(--black);box-shadow:8px 8px 0 var(--red)}
+.stats div{padding:16px 0;border-bottom:2px solid var(--red)}
+.stats div:first-child{padding-top:0}
+.stats div:last-child{border:0;padding-bottom:0}
+.stats b{display:block;font-family:var(--display);font-weight:400;color:var(--yellow);font-size:clamp(40px,4.6vw,58px);line-height:1}
+.stats span{font-size:15px;color:rgba(231,222,209,.85)}
+@media (max-width:860px){.brief{grid-template-columns:1fr}}
 
-.credits{max-width:680px;margin:clamp(72px,9vw,120px) auto 0;padding:28px 20px 0;border-top:1px solid var(--rule);display:grid;grid-template-columns:140px 1fr;gap:10px 20px;font-size:16px;line-height:1.5;color:#3E3732}
-.credits dt{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);padding-top:4px}
-.credits a{text-decoration:none;border-bottom:1px solid var(--rule)}
-.credits a:hover{border-color:var(--umber)}
+/* Feeling */
+.feeling{display:grid;grid-template-columns:1fr 1fr;min-height:clamp(520px,52vw,720px)}
+.feeling .txt{padding:clamp(56px,8vw,110px) var(--pad);display:flex;flex-direction:column;justify-content:center;max-width:680px;margin-left:auto}
+.feeling blockquote{font-family:var(--text);font-style:italic;font-weight:500;font-size:clamp(26px,3vw,40px);line-height:1.25;color:var(--white)}
+.feeling hr{border:0;height:3px;width:110px;background:var(--red);margin:32px 0}
+.feeling p{color:rgba(231,222,209,.82);max-width:440px}
+.feeling .ph{position:relative}.feeling .ph img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:50% 30%}
+@media (max-width:860px){.feeling{grid-template-columns:1fr}.feeling .ph img{position:static;aspect-ratio:4/5;height:auto}.feeling .txt{margin:0}}
 
-.cta{text-align:center;padding:clamp(80px,10vw,132px) 20px clamp(72px,9vw,120px)}
-.cta h2{font-family:var(--serif-display);font-weight:400;font-size:clamp(32px,3.8vw,46px);line-height:1.1}
-.cta h2 em{font-style:italic;color:var(--umber)}
-.cta p{margin:18px auto 0;max-width:46ch;font-size:18px;line-height:1.6;color:#4A423C}
-.btn{display:inline-block;margin-top:32px;padding:15px 30px;border:1px solid var(--ink-soft);background:var(--ink-soft);color:var(--paper);font-family:var(--serif-text);font-size:13px;letter-spacing:.26em;text-transform:uppercase;text-decoration:none;transition:background .3s,border-color .3s}
-.btn:hover{background:var(--umber);border-color:var(--umber)}
-.btn:focus-visible{outline:1px solid var(--umber);outline-offset:4px}
+/* Reference board */
+.refs{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(10px,1.4vw,18px)}
+.refs figure img{aspect-ratio:6/5;object-fit:cover;border-radius:4px}
+.refs figcaption{font-family:var(--label);font-weight:600;font-size:15px;color:var(--yellow);padding-top:8px}
+@media (max-width:860px){.refs{grid-template-columns:repeat(2,1fr)}}
 
-footer{position:relative;z-index:1;border-top:1px solid var(--rule);padding:24px clamp(20px,5vw,40px) calc(24px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
-footer a{text-decoration:none}
-@media (max-width:600px){footer{flex-direction:column;align-items:center}}
+/* Ref -> reality */
+.moves{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.move{display:grid;grid-template-columns:120px 1fr;gap:20px;align-items:center;background:#F6F0E6;padding:16px;border-radius:6px;border-left:4px solid var(--green)}
+.move img{aspect-ratio:1;object-fit:cover;border-radius:3px}
+.move h3 i{font-style:normal;color:var(--red);padding:0 4px}
+.move p{font-size:16px;color:#4a4542;margin-top:4px}
+@media (max-width:860px){.moves{grid-template-columns:1fr}.move{grid-template-columns:88px 1fr;gap:14px}}
+
+/* Tiger / dragon */
+.duo{display:grid;grid-template-columns:1fr 1fr}
+.duo > div{padding:clamp(56px,8vw,104px) var(--pad);position:relative;overflow:hidden}
+.duo .glyph{right:-10px;bottom:-30px;top:auto;opacity:.16}
+.duo .tiger{background:var(--red);color:var(--white)}
+.duo .dragon{background:var(--green);color:var(--white)}
+.duo .dragon::before{content:"";position:absolute;inset:0;background:url(taampopo/pattern-dragon.jpg) center/cover;opacity:.18;mix-blend-mode:screen}
+.duo .inner{position:relative;max-width:520px}
+.duo .who{font-family:var(--label);font-weight:600;font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--yellow)}
+.duo h3{font-family:var(--display);font-weight:400;font-size:clamp(32px,4vw,52px);color:var(--yellow);margin:12px 0 16px;line-height:1.05}
+.duo p{color:rgba(231,222,209,.9)}
+.motto{background:var(--black);color:var(--white);text-align:center;padding:clamp(72px,10vw,128px) var(--pad);position:relative;overflow:hidden}
+.motto .eyebrow{color:var(--yellow)}
+.motto p.big{font-family:var(--display);font-size:clamp(26px,3.6vw,50px);line-height:1.15;color:var(--yellow);max-width:1100px;margin:0 auto}
+.motto p.big span{display:block}
+.motto p.big span:last-child{color:var(--white)}
+.motto small{display:block;margin-top:28px;font-size:16px;color:rgba(231,222,209,.7)}
+@media (max-width:760px){.duo{grid-template-columns:1fr}}
+
+/* Prism */
+.prism{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.prism article{background:var(--white);border:3px solid var(--black);padding:24px 22px 26px;box-shadow:6px 6px 0 var(--green)}
+.prism .n{font-family:var(--display);color:var(--red);font-size:30px;line-height:1}
+.prism h3{margin:14px 0 8px}
+.prism p{font-size:15.5px;color:#4a4542}
+.prism p.space{margin-top:14px;padding-top:12px;border-top:2px dashed var(--rule,#cfc6ba);color:var(--black);font-weight:500}
+.prism p.space b{font-family:var(--label);letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:var(--red);margin-right:6px}
+.src{font-family:var(--label);font-weight:600;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#8a817a;margin-top:26px}
+.on-dark .src{color:rgba(231,222,209,.5)}
+@media (max-width:1000px){.prism{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.prism{grid-template-columns:1fr}}
+
+/* Colours */
+.swatches{display:grid;grid-template-columns:repeat(5,1fr);border:3px solid var(--black)}
+.sw{padding:22px 18px 24px;min-height:300px;display:flex;flex-direction:column}
+.sw .nm{font-family:var(--label);font-weight:700;font-size:20px;line-height:1.05;text-transform:uppercase;letter-spacing:.04em}
+.sw .hex{font-family:var(--label);font-size:14px;letter-spacing:.1em;opacity:.8;margin-top:4px}
+.sw p{margin-top:auto;font-size:15px;line-height:1.45}
+.sw.s1{background:var(--green);color:var(--white)}
+.sw.s2{background:var(--yellow);color:var(--black)}
+.sw.s3{background:var(--red);color:var(--white)}
+.sw.s4{background:var(--white);color:var(--black)}
+.sw.s5{background:var(--black);color:var(--white)}
+.types{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.types div{background:var(--white);border:3px solid var(--black);padding:26px 24px}
+.types .spec{font-size:clamp(28px,3.4vw,44px);line-height:1.1;color:var(--green);margin-bottom:10px}
+.types .spec.s{font-family:var(--display)}
+.types .spec.d{font-family:var(--label);font-weight:600;letter-spacing:.02em}
+.types p{font-size:15.5px;color:#4a4542}
+@media (max-width:900px){.swatches{grid-template-columns:1fr 1fr}.sw{min-height:200px}.sw.s5{grid-column:span 2}.types{grid-template-columns:1fr}}
+
+/* Identity */
+.ident{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ident .tile{border:3px solid var(--black);overflow:hidden;background:var(--green-deep)}
+.ident .tile img{height:100%;object-fit:cover;aspect-ratio:3/2}
+.ident .logo-tile{display:flex;align-items:center;justify-content:center;padding:32px;aspect-ratio:3/2;background:var(--green)}
+.ident .logo-tile .logo .word{font-size:clamp(44px,6.4vw,88px)}
+.ident .logo-tile .logo .sub{font-size:clamp(18px,2.4vw,32px)}
+.ident .pats{display:grid;grid-template-columns:1fr 1fr;aspect-ratio:3/2}
+.ident .pats img{aspect-ratio:auto;height:100%}
+@media (max-width:760px){.ident{grid-template-columns:1fr}}
+
+/* Journey */
+.journey{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;counter-reset:j}
+.journey li{list-style:none;background:var(--cream);border:3px solid var(--black);padding:22px 20px 24px;display:flex;flex-direction:column;position:relative}
+.journey li:not(:last-child)::after{content:"→";position:absolute;right:-14px;top:30px;width:14px;text-align:center;font-family:var(--label);font-weight:700;color:var(--yellow);font-size:18px}
+.journey .n{font-family:var(--display);font-size:40px;line-height:1;color:var(--red)}
+.journey h3{margin:12px 0 8px;color:var(--green)}
+.journey p{font-size:15.5px;color:#4a4542}
+.journey .feel{margin-top:auto;padding-top:16px;font-family:var(--label);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:13px;color:var(--green)}
+.journey .feel b{color:var(--red)}
+@media (max-width:1000px){.journey{grid-template-columns:1fr 1fr}.journey li::after{display:none}.journey li:last-child{grid-column:span 2}}
+@media (max-width:560px){.journey{grid-template-columns:1fr}.journey li:last-child{grid-column:auto}}
+
+/* Moments */
+.moment{display:grid;grid-template-columns:1.15fr 1fr;gap:0;align-items:stretch}
+.moment.flip{grid-template-columns:1fr 1.15fr}
+.moment.flip .ph{order:2}
+.moment .ph{position:relative;min-height:420px}
+.moment .ph img{position:absolute;inset:0;height:100%;object-fit:cover}
+.moment .txt{padding:clamp(56px,7vw,100px) var(--pad);display:flex;flex-direction:column;justify-content:center}
+.moment .txt > *{max-width:520px}
+.moment h2{font-size:clamp(34px,4.6vw,60px)}
+.moment .lede{margin-top:16px;font-style:italic}
+.moment ul{list-style:none;margin-top:28px;display:grid;gap:12px}
+.moment li{padding-left:28px;position:relative;font-size:16.5px}
+.moment li::before{content:"";position:absolute;left:0;top:.55em;width:14px;height:8px;background:linear-gradient(var(--yellow) 0 3px,transparent 3px 5px,var(--red) 5px 8px)}
+.on-dark .moment li,.moment.on-dark li{color:rgba(231,222,209,.9)}
+.moment.g .ph img{object-position:50% 40%}
+@media (max-width:860px){.moment,.moment.flip{grid-template-columns:1fr}.moment.flip .ph{order:0}.moment .ph{min-height:0}.moment .ph img{position:static;aspect-ratio:4/5}.moment .ph.wide img{aspect-ratio:3/2}}
+.daynight{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.daynight figure img{aspect-ratio:5/4;object-fit:cover;border:3px solid var(--black)}
+.daynight figcaption{font-size:15.5px;padding-top:12px;color:rgba(231,222,209,.85)}
+.daynight figcaption b{font-family:var(--label);letter-spacing:.16em;text-transform:uppercase;font-size:13px;color:var(--yellow);margin-right:8px}
+@media (max-width:700px){.daynight{grid-template-columns:1fr}}
+
+/* Light & material */
+.lm{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,56px)}
+.lm h3{font-size:24px;margin-bottom:10px}
+.lm p{color:#4a4542}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chips span{font-family:var(--label);font-weight:600;font-size:14px;letter-spacing:.06em;padding:6px 12px;border:2px solid var(--green);color:var(--green);border-radius:999px;background:var(--white)}
+.chips.hot span{border-color:var(--red);color:var(--red)}
+@media (max-width:760px){.lm{grid-template-columns:1fr}}
+
+/* 45 days */
+.fortyfive{display:grid;grid-template-columns:auto 1fr;gap:clamp(28px,5vw,80px);align-items:center}
+.fortyfive .num{font-family:var(--display);color:var(--yellow);font-size:clamp(150px,24vw,330px);line-height:.85;text-shadow:6px 6px 0 var(--black)}
+.fortyfive .num small{display:block;font-family:var(--label);font-weight:700;font-size:16px;letter-spacing:.24em;text-transform:uppercase;color:var(--white);text-shadow:none;margin-top:18px}
+.fortyfive h2{color:var(--white)}
+.fortyfive p{color:rgba(255,245,235,.9);margin-top:18px;max-width:560px}
+@media (max-width:760px){.fortyfive{grid-template-columns:1fr}}
+
+/* Process */
+.proc{width:100%;border-collapse:collapse;border:3px solid var(--black);background:var(--white)}
+.proc th{font-family:var(--label);font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:13px;text-align:left;background:var(--green);color:var(--yellow);padding:14px 18px}
+.proc td{padding:18px;border-top:2px solid rgba(34,31,32,.12);vertical-align:top;font-size:16px}
+.proc td:first-child{font-family:var(--display);color:var(--red);font-size:22px;white-space:nowrap;line-height:1.2}
+.proc td:first-child b{font-family:var(--label);font-weight:700;font-size:20px;color:var(--green);display:block;margin-top:2px}
+.proc td:last-child{color:var(--green);font-weight:600}
+@media (max-width:760px){
+  .proc thead{display:none}.proc,.proc tbody,.proc tr,.proc td{display:block}
+  .proc tr{border-top:3px solid var(--black)}.proc tr:first-child{border-top:0}
+  .proc td{border:0;padding:8px 18px}.proc td:first-child{padding-top:18px}.proc td:last-child{padding-bottom:18px}
+  .proc td:nth-child(2)::before{content:"What we do together";display:block;font-family:var(--label);font-weight:700;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#8a817a}
+  .proc td:last-child::before{content:"At Taampopo";display:block;font-family:var(--label);font-weight:700;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
+}
+
+/* Close */
+.close{background:var(--green);color:var(--white);text-align:center;overflow:hidden;padding:clamp(80px,11vw,140px) 0}
+.close::before{content:"";position:absolute;inset:0;background:url(taampopo/pattern-wave.jpg) center/640px auto repeat;opacity:.12;mix-blend-mode:screen}
+.close .wrap{position:relative}
+.close .eyebrow{color:var(--yellow)}
+.close h2{font-size:clamp(44px,8vw,110px);color:var(--yellow);text-shadow:2px 2px 0 var(--red),4px 4px 0 var(--red),6px 6px 0 var(--red)}
+.close p{max-width:620px;margin:24px auto 0;color:rgba(231,222,209,.88);font-size:18px}
+.close .ctas{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:40px}
+.close .contact{margin-top:34px;font-family:var(--label);font-weight:600;letter-spacing:.14em;font-size:14px;color:rgba(231,222,209,.7)}
+.close .contact a{text-decoration:none;border-bottom:1px solid rgba(245,197,95,.5)}
+
+.credits{background:var(--black);color:rgba(231,222,209,.72);padding:44px 0 50px;font-size:15px}
+.credits .wrap{display:grid;grid-template-columns:repeat(4,1fr) auto;gap:24px 32px;align-items:start}
+.credits dt{font-family:var(--label);font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:12px;color:var(--yellow);margin-bottom:6px}
+.credits dd{color:var(--white)}
+.credits .fin{font-family:var(--label);font-size:13px;letter-spacing:.14em;text-transform:uppercase;text-align:right}
+.credits .fin a{text-decoration:none;color:var(--white)}
+@media (max-width:900px){.credits .wrap{grid-template-columns:1fr 1fr}.credits .fin{text-align:left;grid-column:span 2}}
 </style>
 </head>
 <body>
+
 <header class="bar">
   <div class="in">
-    <a class="brand" href="../index.html"><img src="../symbol.svg" alt=""><span>OMNAAD STUDIO</span></a>
-    <a class="back" href="../index.html">Back</a>
+    <a class="om" href="../" aria-label="Omnaad Studio home"><img src="../symbol.svg" alt="">Omnaad Studio <small>· Case study</small></a>
+    <nav aria-label="Case study">
+      <a class="hide-s" href="../#contact">Studio</a>
+      <a class="btn sm" href="taampopo/taampopo-case-study.pdf" download>Case study PDF</a>
+    </nav>
   </div>
 </header>
 
 <main>
-  <section class="head">
-    <span class="num">Selected work · Restaurant · Pune</span>
-    <h1>Taampopo</h1>
-    <p class="line">A bare-shell bungalow in a quiet lane of Baner, turned into a Pan-Asian noodle house that feels like a night market after dark.</p>
-  </section>
 
-  <figure class="wide hero">
-    <img src="taampopo/facade.jpg" width="1560" height="2000" alt="Taampopo's entry: a bungalow painted jade green with TAAMPOPO in large yellow letters, red awnings, a clay-tile roof and red gates opening onto a paved forecourt.">
+<section class="hero" aria-labelledby="t">
+  <span class="glyph l" aria-hidden="true">龍</span><span class="glyph rt" aria-hidden="true">虎</span>
+  <div class="wrap">
+    <p class="kick">Omnaad Studio · Experiential design case study</p>
+    <h1 id="t" class="logo"><span class="stripes"></span><span class="word">TAAMPOPO</span><span class="sub">NOODLE BAR</span><span class="stripes"></span></h1>
+    <p class="tag">From a bare-shell bungalow to a lantern-lit Asian night market, and how we designed the feeling, not just the room.</p>
+    <p class="meta">Baner, Pune · Completed July 2026</p>
+    <div class="ctas">
+      <a class="btn" href="#journey">Walk through it</a>
+      <a class="btn ghost" href="taampopo/taampopo-case-study.pdf" target="_blank" rel="noopener">View the PDF</a>
+    </div>
+  </div>
+  <figure>
+    <img src="taampopo/facade.jpg" width="1560" height="2000" alt="Taampopo's jade-green facade at dusk, the name in fat yellow letters with a red drop shadow, red gates open onto the forecourt" fetchpriority="high">
+    <figcaption>The facade at dusk · Photography: Pratik Patil</figcaption>
   </figure>
+  <div class="after"></div>
+</section>
 
-  <dl class="facts">
-    <div><dt>Client</dt><dd>Viren Nair &amp; Ayush Jannawar, SizzleCraft Hospitality</dd></div>
-    <div><dt>Place</dt><dd>Pancard Club Road, Baner, Pune</dd></div>
-    <div><dt>Timeline</dt><dd>5 months to opening, 45 days on site</dd></div>
-    <div><dt>Opened</dt><dd>July 2026</dd></div>
-  </dl>
+<div class="ticker" aria-hidden="true"><div class="track">
+  <span>JADE FACADE <i>✦</i></span><span>VERMILION GRILLE <i>✦</i></span><span>NOODLE BAR <i>✦</i></span><span>MIRRORED VERANDA <i>✦</i></span><span>TIGER &amp; DRAGON <i>✦</i></span><span>45 DAYS ON SITE <i>✦</i></span><span>BANER, PUNE <i>✦</i></span>
+  <span>JADE FACADE <i>✦</i></span><span>VERMILION GRILLE <i>✦</i></span><span>NOODLE BAR <i>✦</i></span><span>MIRRORED VERANDA <i>✦</i></span><span>TIGER &amp; DRAGON <i>✦</i></span><span>45 DAYS ON SITE <i>✦</i></span><span>BANER, PUNE <i>✦</i></span>
+</div></div>
 
-  <section class="chapter text">
-    <span class="cap">The brief</span>
-    <h2>A restaurant on a lane <em>nobody walks down.</em></h2>
-    <p>Taampopo sits among row houses and old trees in a residential part of Baner, where almost no one finds a restaurant by chance. Chef Viren Nair and his partner Ayush Jannawar wanted authentic Pan-Asian food and the feeling of turning off a main road in Hong Kong or Bangkok at midnight into a lane full of steam, light and noise.</p>
-    <p>With so few passers-by, the building itself had to be the invitation.</p>
-  </section>
+<section class="sec c approach">
+  <div class="wrap">
+    <p class="eyebrow">Our approach</p>
+    <h2>We don’t decorate rooms. <em>We design how a place feels.</em></h2>
+    <p class="lede">Experiential design starts with the guest’s first glance from the street and ends with the last bite. Every surface, light and object is chosen to tell one story.</p>
+  </div>
+</section>
 
-  <section class="chapter text">
-    <span class="cap">The facade</span>
-    <h2>Colour does <em>the inviting.</em></h2>
-    <p>We painted the bungalow deep jade from plinth to parapet and spelled the name across the upper storey in fat yellow letters with a red drop shadow, like a hand-painted shop sign. Scalloped red awnings, yellow roof trim and chrome-yellow service pipes turn the whole front into a graphic.</p>
-    <p>Heavy red gates open onto a paved forecourt that works as the restaurant's own alley, with a palm garden lit from below on one side.</p>
-  </section>
-
-  <section class="chapter wide">
-    <div class="pair">
-      <figure><img src="taampopo/threshold-grille.jpg" width="2000" height="1301" alt="A vermilion collapsible steel shop grille hung with Chinese charms, opening onto a lit door frame lettered with the restaurant's motto."><figcaption>The threshold: India's everyday shopfront grille, painted vermilion and hung with good-fortune charms.</figcaption></figure>
-      <figure><img src="taampopo/noodle-bar.jpg" width="1454" height="2000" alt="Through the lit door frame, the noodle bar: gloss-yellow ceiling, jade walls over white tiles, a terracotta and mustard cement-tile floor, black folding chairs."><figcaption>Through the door frame, the noodle bar.</figcaption></figure>
-    </div>
-  </section>
-
-  <section class="chapter text">
-    <span class="cap">Inside</span>
-    <h2>One long room, <em>run like a noodle bar.</em></h2>
-    <p>A gloss chrome-yellow ceiling throws light back onto the tables. Jade walls sit above white square tiles edged in a thin red line, and the cement-tile floor in terracotta, mustard and green recalls both the old Indian bungalow and the Hong Kong cha chaan teng.</p>
-    <p>A mahogany-toned counter runs down one side with a line of black folding chairs, the most ordinary seat in any Asian street eatery. At the back, a red sign in Japanese reads <em>zuru-zuru</em>, the sound of slurping noodles.</p>
-  </section>
-
-  <p class="motto">&ldquo;Mountains belong to the tiger. Clouds belong to the dragon. The table belongs to you.&rdquo;<small>Lettered around the door frame</small></p>
-
-  <section class="chapter wide">
-    <div class="split">
-      <div class="text">
-        <span class="cap">The veranda</span>
-        <h2>A small veranda that <em>multiplies itself.</em></h2>
-        <p>The most photographed space is lined with a grid of convex mirrors, the kind fitted on blind street corners, each rimmed in red. Pastel paper lanterns hang from a yellow ceiling, and every mirror reflects the lanterns, the diners and the other mirrors, so a few tables feel like a crowded market.</p>
-        <p>High stools face the garden at a long timber counter, on a bright yellow floor bordered in red.</p>
+<section class="sec" aria-labelledby="brief">
+  <div class="wrap">
+    <p class="eyebrow">01 · The brief</p>
+    <h2 id="brief">A hidden lane, an empty shell</h2>
+    <div class="brief">
+      <dl>
+        <div><dt>The client</dt><dd>Chef Viren Nair and Ayush Jannawar wanted authentic Pan-Asian food drawn from night markets, hidden noodle bars and back-alley food haunts.</dd></div>
+        <div><dt>The site</dt><dd>A bare-shell bungalow with a garden, on a quiet residential lane in Baner, among row houses and old trees.</dd></div>
+        <div><dt class="hot">The challenge</dt><dd>Almost nobody walks past by accident. <b>The building itself had to be the invitation.</b></dd></div>
+      </dl>
+      <div class="stats">
+        <div><b>5</b><span>months, first concept to opening</span></div>
+        <div><b>45</b><span>days on site, shell to street food</span></div>
+        <div><b>July 2026</b><span>doors open</span></div>
       </div>
-      <figure><img src="taampopo/veranda-mirrors.jpg" width="2000" height="1600" alt="Taampopo's veranda: a jade wall set with a grid of red-rimmed convex mirrors, paper lanterns and strings of small red lanterns, bar stools at a timber counter."></figure>
     </div>
-    <figure><img src="taampopo/veranda-day.jpg" width="2000" height="1600" alt="The veranda by day: black bar stools at a timber counter, a jade column, red picket fencing and the palm garden beyond."><figcaption>The veranda by day, looking out to the red picket fence and the palm garden.</figcaption></figure>
-  </section>
+  </div>
+</section>
 
-  <section class="chapter text">
-    <span class="cap">Forty-five days</span>
-    <h2>The deadline <em>became the method.</em></h2>
-    <p>Five months from first concept to opening, but only 45 days on site. Paint, graphics and light can turn a shell into an atmosphere far faster than custom joinery, so the materials are modest on purpose: paint, cement tile, laminate, off-the-shelf mirrors, paper lanterns and folding chairs. The richness comes from colour, repetition and light: lanterns, backlit signs, the lit door frame and an uplit garden.</p>
-    <p>It also makes the identity easy to repeat. Taampopo is preparing to open beyond Pune with the same visual language first worked out in this bungalow.</p>
-  </section>
+<section class="feeling g on-dark" aria-labelledby="feel">
+  <div class="txt">
+    <p class="eyebrow" id="feel">02 · The feeling</p>
+    <blockquote>“Turning off a main road in Hong Kong or Bangkok at midnight and finding a lane full of steam, light and noise.”</blockquote>
+    <hr>
+    <p>Before a single drawing, we wrote down the one feeling the space had to deliver. Every later decision was tested against it.</p>
+  </div>
+  <div class="ph"><img src="taampopo/chef.jpg" width="1400" height="1758" alt="A cook at a smoking wok in a crowded back-alley kitchen" loading="lazy"></div>
+</section>
 
-  <dl class="credits">
-    <dt>Project</dt><dd>Taampopo, Pan-Asian noodle house</dd>
-    <dt>Location</dt><dd>Pancard Club Road, Baner, Pune</dd>
-    <dt>Client</dt><dd>Viren Nair &amp; Ayush Jannawar, SizzleCraft Hospitality LLP</dd>
-    <dt>Design</dt><dd>Omnaad Studio</dd>
-    <dt>Completed</dt><dd>July 2026</dd>
-    <dt>Photography</dt><dd>Pratik Patil</dd>
-    <dt>Visit</dt><dd><a href="https://taampopo.com" rel="noopener">taampopo.com</a></dd>
-  </dl>
+<section class="sec k on-dark" aria-labelledby="board">
+  <div class="wrap">
+    <div class="head-row">
+      <div><p class="eyebrow">03 · The reference board</p><h2 id="board">Collecting the night market</h2></div>
+      <p class="lede">Ten images, chosen for what they make you feel, not how they look.</p>
+    </div>
+    <div class="refs">
+      <figure><img src="taampopo/ref/grilles.jpg" width="608" height="504" alt="" loading="lazy"><figcaption>Shop grilles &amp; neon</figcaption></figure>
+      <figure><img src="taampopo/ref/signs.jpg" width="608" height="504" alt="" loading="lazy"><figcaption>Hand-painted signs</figcaption></figure>
+      <figure><img src="taampopo/ref/tiled.jpg" width="608" height="504" alt="" loading="lazy"><figcaption>Tiled diners</figcaption></figure>
+      <figure><img src="taampopo/ref/posters.jpg" width="608" height="504" alt="" loading="lazy"><figcaption>Poster maximalism</figcaption></figure>
+      <figure><img src="taampopo/ref/wok.jpg" width="608" height="504" alt="" loading="lazy"><figcaption>Wok-side kitchens</figcaption></figure>
+      <figure><img src="taampopo/ref/mirrors.jpg" width="608" height="504" alt="" loading="lazy"><figcaption>Convex street mirrors</figcaption></figure>
+      <figure><img src="taampopo/ref/food-red.jpg" width="608" height="504" alt="" loading="lazy"><figcaption>Food on red</figcaption></figure>
+      <figure><img src="taampopo/ref/chachaanteng.jpg" width="608" height="504" alt="" loading="lazy"><figcaption>Cha chaan teng</figcaption></figure>
+      <figure><img src="taampopo/ref/lanterns.jpg" width="608" height="504" alt="" loading="lazy"><figcaption>Lantern light</figcaption></figure>
+      <figure><img src="taampopo/ref/jade.jpg" width="608" height="504" alt="" loading="lazy"><figcaption>Jade rooms</figcaption></figure>
+    </div>
+  </div>
+</section>
 
-  <section class="cta">
-    <h2>Planning a restaurant, café <em>or bar?</em></h2>
-    <p>Tell us about your space, your food and the feeling you want guests to leave with.</p>
-    <a class="btn" href="mailto:omnaad.studio@gmail.com?subject=Project%20enquiry">Start a conversation</a>
-  </section>
+<section class="sec c" aria-labelledby="moves">
+  <div class="wrap">
+    <p class="eyebrow">04 · Reference to reality</p>
+    <h2 id="moves" style="margin-bottom:clamp(32px,4vw,48px)">Every image became a design move</h2>
+    <div class="moves">
+      <div class="move"><img src="taampopo/ref/grilles.jpg" alt="" loading="lazy"><div><h3>Shop grille <i>→</i> the front door</h3><p>A vermilion collapsible grille, hung with good-fortune charms.</p></div></div>
+      <div class="move"><img src="taampopo/ref/signs.jpg" alt="" loading="lazy"><div><h3>Signboards <i>→</i> the facade</h3><p>Fat yellow letters with a red drop shadow across the upper storey.</p></div></div>
+      <div class="move"><img src="taampopo/ref/mirrors.jpg" alt="" loading="lazy"><div><h3>Street mirrors <i>→</i> the veranda</h3><p>A grid of red-rimmed convex mirrors that turns a few diners into a crowd.</p></div></div>
+      <div class="move"><img src="taampopo/ref/lanterns.jpg" alt="" loading="lazy"><div><h3>Lanterns <i>→</i> the lighting plan</h3><p>Pastel paper lanterns and strings of red mini lanterns, no harsh overheads.</p></div></div>
+      <div class="move"><img src="taampopo/ref/chachaanteng.jpg" alt="" loading="lazy"><div><h3>Tiled diners <i>→</i> the noodle bar</h3><p>White square-tile wainscot, cement-tile floor and black folding chairs.</p></div></div>
+      <div class="move"><img src="taampopo/ref/jade.jpg" alt="" loading="lazy"><div><h3>Jade rooms <i>→</i> the whole building</h3><p>Deep jade green from plinth to parapet, inside and out.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="story">
+  <div class="duo">
+    <div class="tiger"><span class="glyph" aria-hidden="true">虎</span><div class="inner">
+      <p class="who">05 · The brand story · The tiger</p>
+      <h3 id="story">Chaos. The fiery first bite.</h3>
+      <p>Wok sizzle, chilli oil. In the space: loud colour and spontaneous layering.</p>
+    </div></div>
+    <div class="dragon"><span class="glyph" aria-hidden="true">龍</span><div class="inner">
+      <p class="who">The dragon</p>
+      <h3>Order. Patience.</h3>
+      <p>Long-simmered broth, careful curation. In the space: every element sits on a disciplined grid.</p>
+    </div></div>
+  </div>
+  <div class="motto">
+    <p class="eyebrow">The house motto</p>
+    <p class="big"><span>Mountains belong to the tiger.</span><span>Clouds belong to the dragon.</span><span>The table belongs to you.</span></p>
+    <small>Now lettered around the lit door frame.</small>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="prism">
+  <div class="wrap">
+    <div class="head-row">
+      <div><p class="eyebrow">06 · Brand personality, translated</p><h2 id="prism">From brand strategy to spatial cues</h2></div>
+    </div>
+    <div class="prism">
+      <article><span class="n">01</span><h3>Physique: curated chaos</h3><p>Bright greens, layered yellows, red undertones. Lanterns, neon, hand-painted boards.</p><p class="space"><b>Space</b>a palette loud enough to catch the eye from the lane.</p></article>
+      <article><span class="n">02</span><h3>Relationship: a third place</h3><p>Immersive and unpretentious, without the high horse of formality.</p><p class="space"><b>Space</b>folding chairs, shared counters, modest materials.</p></article>
+      <article><span class="n">03</span><h3>Culture: the night market</h3><p>Speed, community, smoky woks and constant movement.</p><p class="space"><b>Space</b>a long noodle bar and a mirrored veranda that feels crowded.</p></article>
+      <article><span class="n">04</span><h3>Self-image: “I’ve travelled”</h3><p>Guests seek immersion over observation and leave feeling they went somewhere new.</p><p class="space"><b>Space</b>a threshold that makes you forget you’re in Pune.</p></article>
+    </div>
+    <p class="src">Source: Taampopo brand kit, Kapferer’s brand identity prism</p>
+  </div>
+</section>
+
+<section class="sec c" aria-labelledby="colours">
+  <div class="wrap">
+    <p class="eyebrow">07 · Brand kit into space</p>
+    <h2 id="colours" style="margin-bottom:clamp(32px,4vw,48px)">Five colours, each with a job</h2>
+    <div class="swatches">
+      <div class="sw s1"><span class="nm">Sherwood Green</span><span class="hex">#1A4432</span><p>The facade from plinth to parapet; jade walls inside.</p></div>
+      <div class="sw s2"><span class="nm">Cream Can</span><span class="hex">#F5C55F</span><p>Gloss ceilings, chrome-yellow pipes, the veranda floor, signage letters.</p></div>
+      <div class="sw s3"><span class="nm">Tall Poppy</span><span class="hex">#AD312D</span><p>Gates, the shop grille, mirror rims, awnings, railings, the motto.</p></div>
+      <div class="sw s4"><span class="nm">Worn White</span><span class="hex">#E7DED1</span><p>The square-tile wainscot and the menu lightbox.</p></div>
+      <div class="sw s5"><span class="nm">Attractive Black</span><span class="hex">#221F20</span><p>Folding chairs, bar stools and line work.</p></div>
+    </div>
+    <div class="types">
+      <div><p class="spec s">Slackey</p><p>Display type for the facade lettering and big signage.</p></div>
+      <div><p class="spec d">DIN</p><p>Text type for the menu lightbox and wayfinding.</p></div>
+    </div>
+    <p class="src">Source: Taampopo brand kit</p>
+  </div>
+</section>
+
+<section class="sec g on-dark" aria-labelledby="ident">
+  <div class="wrap">
+    <div class="head-row">
+      <div><p class="eyebrow">08 · The identity system</p><h2 id="ident">One language, every touchpoint</h2></div>
+      <p class="lede">Logo, patterns, signage and packaging speak the same language as the walls.</p>
+    </div>
+    <div class="ident">
+      <div class="tile logo-tile"><div class="logo" role="img" aria-label="Taampopo Noodle Bar logo"><span class="stripes"></span><span class="word">TAAMPOPO</span><span class="sub">NOODLE BAR</span><span class="stripes"></span></div></div>
+      <div class="tile pats"><img src="taampopo/pattern-wave.jpg" alt="Gold wave pattern on green" loading="lazy"><img src="taampopo/pattern-dragon.jpg" alt="Gold dragon pattern on green" loading="lazy"></div>
+      <div class="tile"><img src="taampopo/signage.jpg" alt="Green Taampopo blade sign on a brick wall under creepers" loading="lazy"></div>
+      <div class="tile"><img src="taampopo/packaging.jpg" alt="Takeaway box wrapped in the Taampopo wave pattern, with chopsticks" loading="lazy"></div>
+    </div>
+    <p class="src">Source: Taampopo brand kit</p>
+  </div>
+</section>
+
+<section class="sec k on-dark" id="journey" aria-labelledby="jr">
+  <div class="wrap">
+    <p class="eyebrow">09 · The guest journey</p>
+    <h2 id="jr" style="margin-bottom:clamp(32px,4vw,48px)">Five moments, street to seat</h2>
+    <ol class="journey">
+      <li><span class="n">01</span><h3>The street</h3><p>You spot jade, yellow and red through the trees.</p><span class="feel">Feel: <b>curiosity</b></span></li>
+      <li><span class="n">02</span><h3>The forecourt</h3><p>Heavy red gates open onto a paved “alley” and an uplit garden.</p><span class="feel">Feel: <b>discovery</b></span></li>
+      <li><span class="n">03</span><h3>The threshold</h3><p>A vermilion shop grille, a lit motto, “Welcome” underfoot.</p><span class="feel">Feel: <b>transported</b></span></li>
+      <li><span class="n">04</span><h3>The noodle bar</h3><p>A long, glowing room built around the counter and the bowl.</p><span class="feel">Feel: <b>appetite</b></span></li>
+      <li><span class="n">05</span><h3>The veranda</h3><p>Mirrors and lanterns multiply into a crowded market.</p><span class="feel">Feel: <b>energy</b></span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="moment g on-dark" aria-labelledby="m1">
+  <div class="ph"><img src="taampopo/facade.jpg" width="1560" height="2000" alt="Jade facade with yellow lettering, scalloped red awnings and chrome-yellow pipes" loading="lazy"></div>
+  <div class="txt">
+    <p class="eyebrow">Moments 01–02 · Street &amp; forecourt</p>
+    <h2 id="m1">The building is the invitation</h2>
+    <p class="lede">With no footfall to catch, we answered discovery with colour.</p>
+    <ul>
+      <li>Jade green from plinth to parapet</li>
+      <li>The name in fat yellow letters with a red drop shadow, like a hand-painted shop sign</li>
+      <li>Scalloped red awnings; service pipes painted chrome yellow as graphic lines</li>
+      <li>Red gates open onto a forecourt that works as the alley</li>
+    </ul>
+  </div>
+</section>
+
+<section class="moment flip c" aria-labelledby="m3">
+  <div class="ph wide"><img src="taampopo/threshold-grille.jpg" width="2000" height="1301" alt="Vermilion collapsible shop grille hung with good-fortune charms at the entrance" loading="lazy"></div>
+  <div class="txt">
+    <p class="eyebrow">Moment 03 · The threshold</p>
+    <h2 id="m3">One step, somewhere else</h2>
+    <p class="lede">An everyday Indian object, made to feel like Asia’s back alleys.</p>
+    <ul>
+      <li>The collapsible steel shop grille, painted vermilion and hung with good-fortune charms</li>
+      <li>A lit door frame lettered with the house motto</li>
+      <li>The floor greets you: “Welcome to Taampopo”</li>
+    </ul>
+  </div>
+</section>
+
+<section class="moment k on-dark" aria-labelledby="m4">
+  <div class="ph"><img src="taampopo/noodle-bar.jpg" width="1454" height="2000" alt="Noodle bar with gloss-yellow ceiling, jade walls over white tiles and black folding chairs" loading="lazy"></div>
+  <div class="txt">
+    <p class="eyebrow">Moment 04 · The noodle bar</p>
+    <h2 id="m4">A room built around the bowl</h2>
+    <p class="lede">Old Indian bungalow meets Hong Kong cha chaan teng.</p>
+    <ul>
+      <li>Gloss chrome-yellow ceiling bounces light onto the tables</li>
+      <li>Jade walls over white square tiles, edged in a thin red line</li>
+      <li>Octagon-and-star cement tiles in terracotta, mustard and green</li>
+      <li>A counter of black folding chairs, a menu lightbox, and “zuru-zuru”, the sound of slurping, on the back wall</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec r on-dark" aria-labelledby="m5">
+  <div class="wrap">
+    <div class="head-row">
+      <div><p class="eyebrow" style="color:var(--yellow)">Moment 05 · The veranda</p><h2 id="m5">Mirrors make the crowd</h2></div>
+      <p class="lede" style="color:rgba(255,245,235,.9)">The most photographed space, and the smallest.</p>
+    </div>
+    <div class="daynight">
+      <figure><img src="taampopo/veranda-day.jpg" width="2000" height="1600" alt="The veranda by day: high stools, timber counter, red picket fence and palms" loading="lazy"><figcaption><b>Day</b>High stools, timber counter, red picket fence and palms.</figcaption></figure>
+      <figure><img src="taampopo/veranda-mirrors.jpg" width="2000" height="1600" alt="The veranda at dusk: red-rimmed convex mirrors and paper lanterns" loading="lazy"><figcaption><b>Dusk</b>Lanterns light up and the mirrors start multiplying.</figcaption></figure>
+    </div>
+    <div class="moment" style="display:block">
+      <ul style="columns:2;column-gap:40px;max-width:none">
+        <li>A grid of red-rimmed convex mirrors, the kind found on blind street corners</li>
+        <li>Pastel paper lanterns from a yellow ceiling; strings of red mini lanterns along the beams</li>
+        <li>A yellow anti-skid floor bordered in red, with red steel railings</li>
+        <li>High stools at a timber counter facing the uplit garden</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec c" aria-labelledby="lm">
+  <div class="wrap">
+    <p class="eyebrow">10 · Light &amp; material</p>
+    <h2 id="lm" style="margin-bottom:clamp(32px,4vw,48px)">Designed to be seen after dark</h2>
+    <div class="lm">
+      <div><h3>Light does most of the work</h3><p>No single strong overhead source. Instead, ambient and indirect light from many places, so jade, yellow and red glow warm and saturated, like a night market under bare bulbs and neon.</p>
+        <div class="chips hot"><span>Paper lanterns</span><span>Backlit signage</span><span>Lit door frame</span><span>Garden uplighting</span><span>Amber glass pendants</span></div></div>
+      <div><h3>Modest materials, rich composition</h3><p>Street food isn’t precious, so the room isn’t either. The richness comes from colour, repetition and composition, not expensive finishes.</p>
+        <div class="chips"><span>Paint</span><span>Cement tile</span><span>Laminate</span><span>Folding chairs</span><span>Off-the-shelf mirrors</span><span>Paper lanterns</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec r" aria-labelledby="ff">
+  <div class="wrap fortyfive">
+    <p class="num" aria-hidden="true">45<small>Days on site</small></p>
+    <div>
+      <h2 id="ff">The constraint became the method</h2>
+      <p>Five months from first concept to opening, but only 45 days to transform the shell on site. Paint, graphics and lighting create atmosphere far faster than custom joinery or imported finishes.</p>
+      <p>A bonus: the design is easy to repeat. Taampopo plans to carry the same identity to future outlets beyond Pune.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="pr">
+  <div class="wrap">
+    <p class="eyebrow">11 · Our process, for your café</p>
+    <h2 id="pr" style="margin-bottom:clamp(32px,4vw,48px)">Five steps from idea to atmosphere</h2>
+    <table class="proc">
+      <thead><tr><th>Step</th><th>What we do together</th><th>At Taampopo</th></tr></thead>
+      <tbody>
+        <tr><td>01<b>Listen</b></td><td>Your story, menu, site, neighbourhood and guests</td><td>A hidden lane: the building had to invite</td></tr>
+        <tr><td>02<b>Find the feeling</b></td><td>A reference board and one sentence the space must deliver</td><td>A lane in Hong Kong at midnight</td></tr>
+        <tr><td>03<b>Brand into space</b></td><td>Map colours, type and motifs onto surfaces, light and objects</td><td>Jade, chrome yellow, poppy red; tiger and dragon</td></tr>
+        <tr><td>04<b>Choreograph</b></td><td>Sequence every moment from street to seat</td><td>Facade, grille, noodle bar, mirrored veranda</td></tr>
+        <tr><td>05<b>Build smart</b></td><td>Pick materials that deliver mood on time and budget, and can repeat</td><td>Paint, tile, mirrors, lanterns: 45 days on site</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="close" aria-labelledby="cta">
+  <span class="glyph l" aria-hidden="true" style="left:-2vw;top:8%">龍</span>
+  <div class="wrap">
+    <p class="eyebrow">The table belongs to you</p>
+    <h2 id="cta">Let’s design yours.</h2>
+    <p>Planning a restaurant, café, bar or hotel anywhere in India? Tell us about the place and the feeling you want guests to leave with.</p>
+    <div class="ctas">
+      <a class="btn" href="mailto:omnaad.studio@gmail.com?subject=New%20space%20enquiry%20(via%20Taampopo%20case%20study)">Start a project</a>
+      <a class="btn ghost" href="https://wa.me/918265069676" target="_blank" rel="noopener">WhatsApp us</a>
+      <a class="btn ghost" href="taampopo/taampopo-case-study.pdf" download>Download the case study</a>
+    </div>
+    <p class="contact"><a href="mailto:omnaad.studio@gmail.com">omnaad.studio@gmail.com</a> · <a href="tel:+918265069676">+91 82650 69676</a> · <a href="../">omnaadstudio.in</a></p>
+  </div>
+</section>
+
 </main>
-<footer><a href="../index.html">Omnaad Studio</a><span>Experience · Ambience · Design</span><span>© 2026</span></footer>
+
+<footer class="credits">
+  <dl class="wrap">
+    <div><dt>Client</dt><dd>Chef Viren Nair &amp; Ayush Jannawar, SizzleCraft Hospitality LLP</dd></div>
+    <div><dt>Place</dt><dd>Pancard Club Road, Baner, Pune</dd></div>
+    <div><dt>Design</dt><dd>Omnaad Studio</dd></div>
+    <div><dt>Photography</dt><dd>Pratik Patil</dd></div>
+    <div class="fin"><a href="https://taampopo.com" target="_blank" rel="noopener">Visit Taampopo ↗</a><br><br><a href="../">← Omnaad Studio</a></div>
+  </dl>
+</footer>
+
 </body>
 </html>
