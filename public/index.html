@@ -164,6 +164,9 @@ h1{position:absolute;top:clamp(26px,4.5vh,44px);left:0;right:0;font-family:var(-
 @media (max-width:760px){.two{grid-template-columns:1fr}.two>div{padding:34px 0}.two>div+div{border-left:0;border-top:1px solid var(--rule);padding-left:0}}
 .for{margin-top:34px;text-align:center;font-size:12px;letter-spacing:.32em;padding-left:.32em;text-transform:uppercase;color:var(--muted)}
 .for b{font-weight:400;color:var(--umber);margin:0 .5em}
+.for.work{margin-top:clamp(40px,5vw,56px)}
+.for.work a{text-decoration:none;color:var(--ink-soft);border-bottom:1px solid var(--rule);padding-bottom:6px;transition:border-color .3s,color .3s}
+.for.work a:hover{color:var(--umber);border-color:var(--umber)}
 
 /* how we work: the phase line from the one-pagers */
 .phases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(64px,8vw,96px)}
@@ -291,6 +294,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--rule);padding:28px
       <a class="insp" href="inspiration.html?c=retail"><span class="ix">v.</span><h3>Retail</h3><p>Stores you walk into for the feeling.</p><span class="go">View inspirations</span></a>
       <a class="insp" href="inspiration.html?c=objects"><span class="ix">vi.</span><h3>Objects</h3><p>Lamps, chairs, glass and the things we touch.</p><span class="go">View inspirations</span></a>
     </div>
+    <p class="for work rv"><a href="work/taampopo.html">Selected work<b>&middot;</b>Taampopo, Baner, Pune &rarr;</a></p>
   </div>
 </section>
 
