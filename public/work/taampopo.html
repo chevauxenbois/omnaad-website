@@ -642,7 +642,7 @@ h3{font-family:var(--label);font-weight:700;font-size:21px;letter-spacing:.01em;
     <h2 id="cta">Let’s design yours.</h2>
     <p>Planning a restaurant, café, bar or hotel anywhere in India? Tell us about the place and the feeling you want guests to leave with.</p>
     <div class="ctas">
-      <a class="btn" href="mailto:omnaad.studio@gmail.com?subject=New%20space%20enquiry%20(via%20Taampopo%20case%20study)">Start a project</a>
+      <a class="btn" href="mailto:omnaad.studio@gmail.com?subject=Book%20a%20private%20consultation%20(via%20Taampopo%20case%20study)">Book a private consultation</a>
       <a class="btn ghost" href="https://wa.me/918265069676" target="_blank" rel="noopener">WhatsApp us</a>
       <a class="btn ghost" href="taampopo/taampopo-case-study.pdf" download>Download the case study</a>
     </div>
@@ -662,5 +662,19 @@ h3{font-family:var(--label);font-weight:700;font-size:21px;letter-spacing:.01em;
   </dl>
 </footer>
 
+<script>
+/* One bell strike on the visitor's first tap, click or key press (browsers block sound before that). Once per visit. */
+(function(){
+  try{ if(sessionStorage.getItem('tp-bell')) return; }catch(e){}
+  var a=new Audio('taampopo/bell.mp3'); a.preload='auto'; a.volume=0.55;
+  var ev=['pointerdown','keydown','touchend'];
+  function ring(){
+    ev.forEach(function(n){ window.removeEventListener(n,ring,true); });
+    try{ sessionStorage.setItem('tp-bell','1'); }catch(e){}
+    var p=a.play(); if(p&&p.catch) p.catch(function(){});
+  }
+  ev.forEach(function(n){ window.addEventListener(n,ring,{capture:true,passive:true}); });
+})();
+</script>
 </body>
 </html>
