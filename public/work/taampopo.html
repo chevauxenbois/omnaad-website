@@ -97,7 +97,8 @@ h3{font-family:var(--label);font-weight:700;font-size:21px;letter-spacing:.01em;
 .bar .in{max-width:1480px;margin:0 auto;padding:0 var(--pad);height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .bar a{text-decoration:none}
 .om{display:flex;align-items:center;gap:10px;font-family:var(--label);font-weight:600;font-size:13px;letter-spacing:.3em;text-transform:uppercase}
-.om img{height:22px;width:auto;filter:invert(1) sepia(.3) brightness(1.4)}
+.om svg{height:24px;width:auto;flex:none}
+.om{color:var(--yellow)}
 .om small{font-size:inherit;color:rgba(231,222,209,.55);letter-spacing:.2em}
 .bar nav{display:flex;align-items:center;gap:22px;font-family:var(--label);font-weight:600;font-size:13px;letter-spacing:.18em;text-transform:uppercase}
 .bar nav a{color:rgba(231,222,209,.75)}
@@ -338,7 +339,7 @@ h3{font-family:var(--label);font-weight:700;font-size:21px;letter-spacing:.01em;
 
 <header class="bar">
   <div class="in">
-    <a class="om" href="../" aria-label="Omnaad Studio home"><img src="../symbol.svg" alt="">Omnaad Studio <small>· Case study</small></a>
+    <a class="om" href="../" aria-label="Omnaad Studio home"><svg viewBox="109 334 127 174" aria-hidden="true"><path fill="#F5C55F" d="M 234.234375 335.84375 L 111.179688 335.84375 L 111.179688 505.769531 L 116.691406 505.769531 L 116.691406 399.898438 C 116.691406 368.960938 141.769531 343.882812 172.710938 343.882812 C 203.644531 343.882812 228.722656 368.960938 228.722656 399.898438 L 228.722656 505.769531 L 234.234375 505.769531 Z M 234.234375 335.84375 "/><path fill="#AD312D" d="M 193.472656 400.183594 C 193.472656 411.335938 184.433594 420.378906 173.277344 420.378906 C 162.125 420.378906 153.085938 411.335938 153.085938 400.183594 C 153.085938 389.03125 162.125 379.988281 173.277344 379.988281 C 184.433594 379.988281 193.472656 389.03125 193.472656 400.183594 "/></svg>Omnaad Studio <small>· Case study</small></a>
     <nav aria-label="Case study">
       <a class="hide-s" href="../#contact">Studio</a>
       <a class="btn sm" href="taampopo/taampopo-case-study.pdf" download>Case study PDF</a>
@@ -642,11 +643,8 @@ h3{font-family:var(--label);font-weight:700;font-size:21px;letter-spacing:.01em;
     <h2 id="cta">Let’s design yours.</h2>
     <p>Planning a restaurant, café, bar or hotel anywhere in India? Tell us about the place and the feeling you want guests to leave with.</p>
     <div class="ctas">
-      <a class="btn" href="mailto:omnaad.studio@gmail.com?subject=New%20space%20enquiry%20(via%20Taampopo%20case%20study)">Start a project</a>
-      <a class="btn ghost" href="https://wa.me/918265069676" target="_blank" rel="noopener">WhatsApp us</a>
-      <a class="btn ghost" href="taampopo/taampopo-case-study.pdf" download>Download the case study</a>
+      <a class="btn" href="mailto:omnaad.studio@gmail.com?subject=Book%20a%20private%20consultation%20(via%20Taampopo%20case%20study)">Book private consultation</a>
     </div>
-    <p class="contact"><a href="mailto:omnaad.studio@gmail.com">omnaad.studio@gmail.com</a> · <a href="tel:+918265069676">+91 82650 69676</a> · <a href="../">omnaadstudio.in</a></p>
   </div>
 </section>
 
@@ -662,5 +660,19 @@ h3{font-family:var(--label);font-weight:700;font-size:21px;letter-spacing:.01em;
   </dl>
 </footer>
 
+<script>
+/* One bell strike on the visitor's first tap, click or key press (browsers block sound before that). Once per visit. */
+(function(){
+  try{ if(sessionStorage.getItem('tp-bell')) return; }catch(e){}
+  var a=new Audio('taampopo/bell.mp3'); a.preload='auto'; a.volume=0.55;
+  var ev=['pointerdown','keydown','touchend'];
+  function ring(){
+    ev.forEach(function(n){ window.removeEventListener(n,ring,true); });
+    try{ sessionStorage.setItem('tp-bell','1'); }catch(e){}
+    var p=a.play(); if(p&&p.catch) p.catch(function(){});
+  }
+  ev.forEach(function(n){ window.addEventListener(n,ring,{capture:true,passive:true}); });
+})();
+</script>
 </body>
 </html>
