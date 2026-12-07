@@ -133,6 +133,20 @@ h3{font-family:var(--label);font-weight:700;font-size:21px;letter-spacing:.01em;
 .hero figure{position:relative;max-width:1180px;margin:clamp(48px,7vw,80px) auto 0;padding:0 var(--pad)}
 .hero figure img{aspect-ratio:16/10;object-fit:cover;object-position:50% 46%;border:3px solid var(--black);box-shadow:10px 10px 0 var(--red)}
 .hero figure figcaption{font-family:var(--label);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:rgba(231,222,209,.6);padding:16px 0 0;text-align:left}
+.hero figure.car{position:relative}
+.car-frame{position:relative;border:3px solid var(--black);box-shadow:10px 10px 0 var(--red);overflow:hidden}
+.car-track{display:flex;margin:0;padding:0;list-style:none;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.car-track::-webkit-scrollbar{display:none}
+.car-track li{flex:0 0 100%;scroll-snap-align:center}
+.hero .car-track img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border:0;box-shadow:none}
+.car-n{position:absolute;top:14px;right:14px;font-family:var(--label);font-weight:600;font-size:13px;letter-spacing:.12em;color:#fff;background:rgba(20,20,20,.6);padding:5px 11px;border-radius:999px}
+.car-a{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:2px solid var(--black);background:var(--yellow);color:var(--black);font-size:20px;font-weight:700;cursor:pointer;box-shadow:3px 3px 0 var(--black)}
+.car-a.l{left:14px}.car-a.r{right:14px}.car-a[disabled]{opacity:0;pointer-events:none}
+.car-dots{display:flex;justify-content:center;gap:8px;margin-top:22px}
+.car-dots button{width:9px;height:9px;padding:0;border-radius:50%;border:0;background:rgba(231,222,209,.35);cursor:pointer;transition:all .25s}
+.car-dots button[aria-current=true]{background:var(--yellow);width:24px;border-radius:5px}
+@media (hover:none){.car-a{display:none}}
+@media (max-width:700px){.hero .car-track img{aspect-ratio:4/5}}
 .hero .after{height:clamp(56px,7vw,90px)}
 @media (max-width:700px){.hero figure img{aspect-ratio:4/5}}
 
@@ -361,9 +375,14 @@ h3{font-family:var(--label);font-weight:700;font-size:21px;letter-spacing:.01em;
       <a class="btn ghost" href="taampopo/taampopo-case-study.pdf" target="_blank" rel="noopener">View the PDF</a>
     </div>
   </div>
-  <figure>
-    <img src="taampopo/facade.jpg" width="1560" height="2000" alt="Taampopo's jade-green facade at dusk, the name in fat yellow letters with a red drop shadow, red gates open onto the forecourt" fetchpriority="high">
-    <figcaption>The facade at dusk · Photography: Pratik Patil</figcaption>
+  <figure class="car" aria-roledescription="carousel" aria-label="Taampopo photos">
+    <div class="car-frame">
+      <ul class="car-track" tabindex="0"><li><img src="taampopo/facade.jpg" alt="Taampopo's jade-green facade at dusk, the name in fat yellow letters with a red drop shadow, red gates open onto the forecourt" style="object-position:50% 46%" fetchpriority="high" data-cap="The facade at dusk"></li><li><img src="taampopo/threshold-grille.jpg" alt="Vermilion collapsible shop grille hung with good-fortune charms at the entrance" style="object-position:50% 50%" loading="lazy" data-cap="The vermilion shop-grille threshold"></li><li><img src="taampopo/noodle-bar.jpg" alt="Noodle bar with gloss-yellow ceiling, jade walls over white tiles and black folding chairs" style="object-position:50% 40%" loading="lazy" data-cap="The noodle bar"></li><li><img src="taampopo/veranda-mirrors.jpg" alt="The veranda at dusk: red-rimmed convex mirrors and paper lanterns" style="object-position:50% 50%" loading="lazy" data-cap="The veranda at dusk"></li><li><img src="taampopo/veranda-day.jpg" alt="The veranda by day: high stools, timber counter, red picket fence and palms" style="object-position:50% 50%" loading="lazy" data-cap="The veranda by day"></li><li><img src="taampopo/signage.jpg" alt="Green Taampopo blade sign on a brick wall under creepers" style="object-position:50% 50%" loading="lazy" data-cap="The blade sign"></li><li><img src="taampopo/packaging.jpg" alt="Takeaway box wrapped in the Taampopo wave pattern, with chopsticks" style="object-position:50% 50%" loading="lazy" data-cap="Takeaway packaging"></li></ul>
+      <span class="car-n" aria-hidden="true">1 / 7</span>
+      <button type="button" class="car-a l" aria-label="Previous photo">&larr;</button><button type="button" class="car-a r" aria-label="Next photo">&rarr;</button>
+    </div>
+    <div class="car-dots"><button type="button" aria-label="Photo 1"></button><button type="button" aria-label="Photo 2"></button><button type="button" aria-label="Photo 3"></button><button type="button" aria-label="Photo 4"></button><button type="button" aria-label="Photo 5"></button><button type="button" aria-label="Photo 6"></button><button type="button" aria-label="Photo 7"></button></div>
+    <figcaption><span class="car-cap">The facade at dusk</span> · Photography: Pratik Patil</figcaption>
   </figure>
   <div class="after"></div>
 </section>
@@ -673,6 +692,16 @@ h3{font-family:var(--label);font-weight:700;font-size:21px;letter-spacing:.01em;
   }
   ev.forEach(function(n){ window.addEventListener(n,ring,{capture:true,passive:true}); });
 })();
+</script>
+<script>
+(function(){var c=document.querySelector('.car');if(!c)return;var t=c.querySelector('.car-track'),sl=[].slice.call(t.children),d=[].slice.call(c.querySelectorAll('.car-dots button')),n=c.querySelector('.car-n'),cap=c.querySelector('.car-cap'),L=c.querySelector('.car-a.l'),R=c.querySelector('.car-a.r');
+function cur(){return Math.round(t.scrollLeft/t.clientWidth)}
+function go(i){i=Math.max(0,Math.min(sl.length-1,i));t.scrollTo({left:i*t.clientWidth,behavior:'smooth'})}
+function upd(){var i=cur();n.textContent=(i+1)+' / '+sl.length;cap.textContent=sl[i].querySelector('img').dataset.cap;d.forEach(function(b,j){b.setAttribute('aria-current',j===i)});L.disabled=i===0;R.disabled=i===sl.length-1}
+t.addEventListener('scroll',function(){requestAnimationFrame(upd)},{passive:true});
+L.onclick=function(){go(cur()-1)};R.onclick=function(){go(cur()+1)};d.forEach(function(b,j){b.onclick=function(){go(j)}});
+t.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){e.preventDefault();go(cur()-1)}if(e.key==='ArrowRight'){e.preventDefault();go(cur()+1)}});
+upd()})();
 </script>
 </body>
 </html>
