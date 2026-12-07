@@ -701,7 +701,16 @@ function upd(){var i=cur();n.textContent=(i+1)+' / '+sl.length;cap.textContent=s
 t.addEventListener('scroll',function(){requestAnimationFrame(upd)},{passive:true});
 L.onclick=function(){go(cur()-1)};R.onclick=function(){go(cur()+1)};d.forEach(function(b,j){b.onclick=function(){go(j)}});
 t.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){e.preventDefault();go(cur()-1)}if(e.key==='ArrowRight'){e.preventDefault();go(cur()+1)}});
-upd()})();
+upd();
+var tm=null,vis=false,stop=false,rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function tick(){if(stop||!vis)return;var i=cur();t.scrollTo({left:(i+1>=sl.length?0:i+1)*t.clientWidth,behavior:'smooth'})}
+function run(){clearInterval(tm);if(!stop&&vis&&!rm)tm=setInterval(tick,3500)}
+function halt(){stop=true;clearInterval(tm)}
+if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting;run()},{threshold:.35}).observe(t);
+['pointerdown','touchstart','wheel','keydown'].forEach(function(ev){c.addEventListener(ev,halt,{passive:true})});
+c.addEventListener('mouseenter',function(){clearInterval(tm)});c.addEventListener('mouseleave',run);
+document.addEventListener('visibilitychange',function(){document.hidden?clearInterval(tm):run()});
+})();
 </script>
 </body>
 </html>
