@@ -326,7 +326,7 @@ document.querySelector('.vn-hero figure').onclick=()=>openRoom('living');
 
 // ---------- viewer ----------
 const vw=document.getElementById('vw'),cv=document.getElementById('cv'),pinsEl=document.getElementById('pins'),card=document.getElementById('card'),side=document.getElementById('side'),hint=document.getElementById('hint');
-const gl=cv.getContext('webgl',{antialias:true,alpha:false})||cv.getContext('experimental-webgl');
+const gl=cv.getContext('webgl2',{antialias:true,alpha:false})||cv.getContext('webgl',{antialias:true,alpha:false})||cv.getContext('experimental-webgl');const GL2=typeof WebGL2RenderingContext!=='undefined'&&gl instanceof WebGL2RenderingContext;
 const VS='attribute vec2 p;varying vec2 n;void main(){n=p;gl_Position=vec4(p,0.,1.);}';
 const FS=`precision highp float;varying vec2 n;uniform sampler2D t;uniform float yaw,pitch,tx,ty,span,asp,fade;
 void main(){vec3 d=vec3(n.x*tx,n.y*ty,1.);float cp=cos(pitch),sp=sin(pitch);vec3 a=vec3(d.x,d.y*cp+d.z*sp,-d.y*sp+d.z*cp);
@@ -378,8 +378,8 @@ async function setView(i,dir){if(S.busy)return;S.busy=true;closeCard();const v=S
  const img=await load(IMG+v.img+'.jpg');
  if(S.img&&dir){const y0=S.yaw;await anim(320,k=>{S.fade=1-ease(k);S.yaw=y0+dir*.5*ease(k)})}
  S.vi=i;S.img=img;S.span=spanFor(img);S.asp=img.naturalHeight/img.naturalWidth;
- gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img);
- S.zoom=1.12;S.pitch=0;S.vy=S.vp=0;
+ gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img);if(GL2){gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)}
+ S.zoom=1.0;S.pitch=0;S.vy=S.vp=0;
  pinsEl.innerHTML='';v.pins.forEach((p,j)=>{const b=document.createElement('button');b.className='pin';b.setAttribute('aria-label',p[2]);b.innerHTML='<span class="lb">'+p[2]+'</span>';b.onclick=e=>{e.stopPropagation();openCard(j)};pinsEl.appendChild(b)});
  [...document.querySelectorAll('#views button')].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
  const ymax=clamp();const start=dir?-dir*Math.min(ymax,.5):-ymax;S.yaw=start;
@@ -419,14 +419,14 @@ cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pts.set(
  drag=true;lx=e.clientX;ly=e.clientY;moved=0;S.vy=S.vp=0;hint.classList.add('gone')});
 let edge=0;
 cv.addEventListener('pointermove',e=>{if(!drag||S.busy)return;pts.set(e.pointerId,[e.clientX,e.clientY]);
- if(pts.size===2){const [a,b]=[...pts.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);S.zoom=Math.max(1,Math.min(3.2,z0*d/pd0));clamp();return}
+ if(pts.size===2){const [a,b]=[...pts.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);S.zoom=Math.max(1,Math.min(2.2,z0*d/pd0));clamp();return}
  const k=radPerPx(),dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;moved+=Math.abs(dx)+Math.abs(dy);
  const before=S.yaw;S.yaw-=dx*k;S.pitch+=dy*k;const ymax=clamp();S.vy=-dx*k*.9;S.vp=dy*k*.9;
  // keep dragging at the edge to turn to the next view
  if(S.room.views.length>1&&ymax>0&&Math.abs(S.yaw)>=ymax-1e-4&&(-dx)*S.yaw>0){edge+=Math.abs(dx);if(edge>140){edge=0;drag=false;turn(S.yaw>0?1:-1)}}else edge=0});
 ['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,e=>{pts.delete(e.pointerId);if(pts.size===0){drag=false;edge=0}if(moved<6&&S.sel>=0)closeCard()}));
-cv.addEventListener('wheel',e=>{e.preventDefault();S.zoom=Math.max(1,Math.min(3.2,S.zoom*Math.exp(-e.deltaY*.0015)));clamp()},{passive:false});
-document.getElementById('zi').onclick=()=>{S.zoom=Math.min(3.2,S.zoom*1.25);clamp()};
+cv.addEventListener('wheel',e=>{e.preventDefault();S.zoom=Math.max(1,Math.min(2.2,S.zoom*Math.exp(-e.deltaY*.0015)));clamp()},{passive:false});
+document.getElementById('zi').onclick=()=>{S.zoom=Math.min(2.2,S.zoom*1.25);clamp()};
 document.getElementById('zo').onclick=()=>{S.zoom=Math.max(1,S.zoom/1.25);clamp()};
 document.getElementById('tl').onclick=()=>turn(-1);document.getElementById('tr').onclick=()=>turn(1);
 document.getElementById('vw-x').onclick=closeRoom;card.querySelector('.cx').onclick=closeCard;
