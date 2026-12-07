@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" class="js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Commercial · Omnaad Studio</title>
+<meta name="description" content="Commercial interior design by Omnaad Studio, Pune: boutique offices and retail stores designed through all five senses.">
+<link rel="canonical" href="https://omnaadstudio.in/commercial.html">
+<meta name="theme-color" content="#FBF8F0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=EB+Garamond:wght@400;500&display=swap">
+<link rel="stylesheet" href="paths.css">
+</head>
+<body>
+<header class="bar"><div class="row">
+  <a class="brand" href="index.html"><img src="symbol.svg" alt=""><span>OMNAAD STUDIO</span></a>
+  <nav class="ways" aria-label="Explore"><a href="residential.html">Residential</a><a href="commercial.html" aria-current="page">Commercial</a><a href="hospitality.html">Hospitality</a></nav>
+  <a class="back" href="index.html#explore">&larr; All paths</a>
+</div></header>
+<main>
+<section class="sheet top" aria-labelledby="h-top">
+  <div class="inner">
+    <div class="head rv">
+      <span class="orb-mini" aria-hidden="true"><i></i></span>
+      <span class="num">COMMERCIAL</span>
+      <h2 id="h-top">Workplaces and stores <em>with a feeling.</em></h2>
+      <p class="intro">Boutique offices with the warmth of a home, and stores people walk into for the feeling as much as for what is on the shelf.</p>
+    </div>
+    <div class="sub rv"><span class="cap">Design inspiration</span><h3>What we keep returning to</h3></div>
+<div class="insps n2 rv"><span class="glow g1" aria-hidden="true"></span><span class="glow g2" aria-hidden="true"></span><span class="glow g3" aria-hidden="true"></span><a class="insp" href="inspiration.html?c=office"><span class="bg" style="background-image:url(inspiration/covers/office.jpg)" aria-hidden="true"></span><span class="sharp" style="background-image:url(inspiration/covers/office.jpg)" aria-hidden="true"></span><span class="ix">i.</span><h3>Boutique Offices</h3><p>Workplaces with the warmth of a home.</p><span class="go">View inspirations</span></a><a class="insp" href="inspiration.html?c=retail"><span class="bg" style="background-image:url(inspiration/covers/retail.jpg)" aria-hidden="true"></span><span class="sharp" style="background-image:url(inspiration/covers/retail.jpg)" aria-hidden="true"></span><span class="ix">ii.</span><h3>Retail</h3><p>Stores you walk into for the feeling.</p><span class="go">View inspirations</span></a></div>
+<p class="soon rv">Selected commercial work will appear here soon.</p>
+  </div>
+</section>
+<section class="sheet contact" id="contact" aria-labelledby="h-contact">
+  <div class="inner head rv">
+    <img class="mark" src="symbol.svg" alt="" width="127" height="174">
+    <h2 id="h-contact">Tell us about <em>your space.</em></h2>
+    <p class="intro">Every project begins with one conversation: your idea, the people who will use the space and the feeling you want them to leave with.</p>
+    <div class="actions"><a class="btn fill" href="mailto:omnaad.studio@gmail.com?subject=Private%20consultation%20(Commercial)">Book a private consultation</a></div>
+    <p class="reach"><a href="mailto:omnaad.studio@gmail.com">omnaad.studio@gmail.com</a><br>Pune, Maharashtra</p>
+  </div>
+</section>
+</main>
+<footer><span>Omnaad Studio</span><span>Experience · Ambience · Design</span><span>© 2026</span></footer>
+<script>
+(function(){var els=document.querySelectorAll('.rv');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('on')});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+els.forEach(function(e){io.observe(e)})})();
+</script>
+<script>
+/* Inspiration tiles: the sharp image follows the cursor (desktop only). */
+(function(){
+  if(!window.matchMedia||!matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+  document.querySelectorAll('.insp').forEach(function(t){
+    t.addEventListener('pointermove',function(e){
+      var r=t.getBoundingClientRect();
+      t.style.setProperty('--x',(e.clientX-r.left)+'px');
+      t.style.setProperty('--y',(e.clientY-r.top)+'px');
+    });
+  });
+})();
+</script>
+</body>
+</html>
