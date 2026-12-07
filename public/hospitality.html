@@ -281,6 +281,15 @@ footer{position:relative;z-index:1;border-top:1px solid var(--rule);padding:28px
 .soon{margin:clamp(28px,3vw,40px) auto 0;max-width:52ch;text-align:center;font-family:var(--serif-display);font-style:italic;font-size:20px;color:var(--muted)}
 
 .sheet.first{padding-top:clamp(72px,10vw,128px)}
+.tp{position:relative;display:block;margin-top:clamp(28px,4vw,48px);text-decoration:none;color:#FBF8F0;overflow:hidden;border-radius:18px;box-shadow:0 30px 60px -30px rgba(42,37,34,.5)}
+.tp-img{display:block;aspect-ratio:16/8;overflow:hidden}.tp-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.tp:hover .tp-img img{transform:scale(1.035)}
+.tp-t{position:absolute;inset:auto 0 0 0;padding:clamp(22px,4vw,48px);background:linear-gradient(rgba(22,18,15,0),rgba(22,18,15,.55) 35%,rgba(22,18,15,.88));display:flex;flex-direction:column;gap:10px;text-align:left}
+.tp-c{font-size:12px;letter-spacing:.22em;text-transform:uppercase;opacity:.85}
+.tp b{font:400 clamp(44px,6vw,84px)/1 'Cormorant Garamond',serif}
+.tp-d{font-size:clamp(16px,1.6vw,19px);line-height:1.5;max-width:52ch;opacity:.92}
+.tp-g{font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin-top:6px}
+@media(max-width:700px){.tp-img{aspect-ratio:4/5}}
 </style>
 </head>
 <body>
@@ -307,20 +316,16 @@ footer{position:relative;z-index:1;border-top:1px solid var(--rule);padding:28px
   </div>
 </section>
 
-<section class="sheet" id="inspiration" aria-labelledby="h-insp">
+<section class="sheet" id="work" aria-labelledby="h-work">
   <div class="inner">
     <div class="head rv">
       <span class="num">III</span>
-      <h2 id="h-insp">Design <em>inspiration.</em></h2>
-      <p class="intro">The rooms, objects and details we keep returning to. A curated wall for each kind of space, to help you see what we see.</p>
+      <h2 id="h-work">Selected <em>work.</em></h2>
     </div>
-    <div class="insps rv">
-      <span class="glow g1" aria-hidden="true"></span><span class="glow g2" aria-hidden="true"></span><span class="glow g3" aria-hidden="true"></span>
-      <a class="insp" href="inspiration.html?c=restaurant"><span class="bg" style="background-image:url(inspiration/covers/restaurant.jpg)" aria-hidden="true"></span><span class="sharp" style="background-image:url(inspiration/covers/restaurant.jpg)" aria-hidden="true"></span><span class="ix">i.</span><h3>Restaurant</h3><p>Dining rooms with a story to tell.</p><span class="go">View inspirations</span></a>
-      <a class="insp" href="inspiration.html?c=cafe"><span class="bg" style="background-image:url(inspiration/covers/cafe.jpg)" aria-hidden="true"></span><span class="sharp" style="background-image:url(inspiration/covers/cafe.jpg)" aria-hidden="true"></span><span class="ix">ii.</span><h3>Café</h3><p>Small rooms, long afternoons.</p><span class="go">View inspirations</span></a>
-      <a class="insp" href="inspiration.html?c=hotel"><span class="bg" style="background-image:url(inspiration/covers/hotel.jpg)" aria-hidden="true"></span><span class="sharp" style="background-image:url(inspiration/covers/hotel.jpg)" aria-hidden="true"></span><span class="ix">iii.</span><h3>Hotel</h3><p>Lobbies, lounges and rooms that feel like arriving.</p><span class="go">View inspirations</span></a>
-    </div>
-    <p class="for work rv"><a href="work/taampopo.html">Selected work<b>&middot;</b>Taampopo, Baner, Pune &rarr;</a></p>
+    <a class="tp rv" href="work/taampopo.html">
+      <span class="tp-img"><img src="work/taampopo/noodle-bar.jpg" alt="The noodle bar at Taampopo, Baner: gloss-yellow ceiling, jade walls and cement-tile floor" loading="lazy"></span>
+      <span class="tp-t"><span class="tp-c">Pan-Asian noodle house · Baner, Pune · 2026</span><b>Taampopo</b><span class="tp-d">A bare-shell bungalow turned into a jade and vermilion noodle house, from concept to opening in five months.</span><span class="tp-g">View the project &rarr;</span></span>
+    </a>
   </div>
 </section>
 
@@ -380,6 +385,22 @@ footer{position:relative;z-index:1;border-top:1px solid var(--rule);padding:28px
       <div><span class="cap">Strategy</span><h3>Design psychology</h3><p>An MBA and a design psychologist. We read your crowd, your numbers and how people feel in a space, and turn that into decisions.</p></div>
       <div><span class="cap">Craft</span><h3>Architecture &amp; interiors</h3><p>An architect and interior designer who draws, details and oversees the build, so the space is delivered as it was imagined.</p></div>
       <div><span class="cap">Network</span><h3>Artists &amp; makers</h3><p>Relationships with Pune&rsquo;s artists, makers, brands and performers, brought into your space from the very first day.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sheet" id="inspiration" aria-labelledby="h-insp">
+  <div class="inner">
+    <div class="head rv">
+      <span class="num">VII</span>
+      <h2 id="h-insp">Design <em>inspiration.</em></h2>
+      <p class="intro">The rooms, objects and details we keep returning to. A curated wall for each kind of space, to help you see what we see.</p>
+    </div>
+    <div class="insps rv">
+      <span class="glow g1" aria-hidden="true"></span><span class="glow g2" aria-hidden="true"></span><span class="glow g3" aria-hidden="true"></span>
+      <a class="insp" href="inspiration.html?c=restaurant"><span class="bg" style="background-image:url(inspiration/covers/restaurant.jpg)" aria-hidden="true"></span><span class="sharp" style="background-image:url(inspiration/covers/restaurant.jpg)" aria-hidden="true"></span><span class="ix">i.</span><h3>Restaurant</h3><p>Dining rooms with a story to tell.</p><span class="go">View inspirations</span></a>
+      <a class="insp" href="inspiration.html?c=cafe"><span class="bg" style="background-image:url(inspiration/covers/cafe.jpg)" aria-hidden="true"></span><span class="sharp" style="background-image:url(inspiration/covers/cafe.jpg)" aria-hidden="true"></span><span class="ix">ii.</span><h3>Café</h3><p>Small rooms, long afternoons.</p><span class="go">View inspirations</span></a>
+      <a class="insp" href="inspiration.html?c=hotel"><span class="bg" style="background-image:url(inspiration/covers/hotel.jpg)" aria-hidden="true"></span><span class="sharp" style="background-image:url(inspiration/covers/hotel.jpg)" aria-hidden="true"></span><span class="ix">iii.</span><h3>Hotel</h3><p>Lobbies, lounges and rooms that feel like arriving.</p><span class="go">View inspirations</span></a>
     </div>
   </div>
 </section>
