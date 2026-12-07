@@ -29,11 +29,11 @@
       <h2 id="h-top">Homes, felt through <em>five senses.</em></h2>
       <p class="intro">Living rooms, bedrooms, puja rooms and studies, designed around the family who lives in them. A selection of homes we have completed in Pune.</p>
     </div>
-    <a class="feat rv" href="viman-nagar.html"><span class="fi"><img src="residential/viman-nagar/living-t.jpg" alt="Living room of the Viman Nagar 3BHK" loading="lazy"></span><span class="ft"><span class="cap">Selected home · Interactive</span><b>A 3BHK in Viman Nagar</b><span class="fd">Tap a room on the plan, look around, and see the materials and details we chose.</span><span class="fg">Step inside &rarr;</span></span></a>
+    <div class="sub rv"><span class="cap">Walkthrough</span><h3>A quiet, Japandi home</h3><p class="t walk-story">Pale oak, soft greige and light linen. Oak grid screens divide the rooms without closing them off, fluted glass and arched niches catch the daylight, and hand-painted mountain murals bring calm to the bedrooms and the study. Everything is kept low and quiet, so light and texture do the work.</p><p class="t walk-note">Press play, sound on.</p></div>
+<figure class="walk rv"><video controls playsinline preload="metadata" poster="residential/walkthrough/walkthrough-poster.jpg"><source src="residential/walkthrough/walkthrough.mp4" type="video/mp4">Your browser can't play this video.</video></figure>
+<a class="feat rv" href="viman-nagar.html"><span class="fi"><img src="residential/viman-nagar/living-t.jpg" alt="Living room of the Viman Nagar 3BHK" loading="lazy"></span><span class="ft"><span class="cap">Selected home · Interactive</span><b>A 3BHK in Viman Nagar</b><span class="fd">Tap a room on the plan, look around, and see the materials and details we chose.</span><span class="fg">Step inside &rarr;</span></span></a>
 <div class="sub rv"><span class="cap">Completed homes</span><h3>Selected rooms</h3></div>
 <div class="works rv"><figure><img loading="lazy" decoding="async" src="residential/01-living-room-tv-wall.jpg" alt="Living room tv wall, an Omnaad Studio home in Pune"><figcaption>living room tv wall</figcaption></figure><figure><img loading="lazy" decoding="async" src="residential/02-puja-room.jpg" alt="Puja room, an Omnaad Studio home in Pune"><figcaption>puja room</figcaption></figure><figure><img loading="lazy" decoding="async" src="residential/03-living-room-sofa.jpg" alt="Living room sofa, an Omnaad Studio home in Pune"><figcaption>living room sofa</figcaption></figure><figure><img loading="lazy" decoding="async" src="residential/04-bedroom-fluted-wall.jpg" alt="Bedroom fluted wall, an Omnaad Studio home in Pune"><figcaption>bedroom fluted wall</figcaption></figure><figure><img loading="lazy" decoding="async" src="residential/05-bedroom-wardrobe-study.jpg" alt="Bedroom wardrobe study, an Omnaad Studio home in Pune"><figcaption>bedroom wardrobe study</figcaption></figure><figure><img loading="lazy" decoding="async" src="residential/06-bedroom-tv-wall.jpg" alt="Bedroom tv wall, an Omnaad Studio home in Pune"><figcaption>bedroom tv wall</figcaption></figure><figure><img loading="lazy" decoding="async" src="residential/07-bedroom-upholstered-headboard.jpg" alt="Bedroom upholstered headboard, an Omnaad Studio home in Pune"><figcaption>bedroom upholstered headboard</figcaption></figure><figure><img loading="lazy" decoding="async" src="residential/08-bedroom-wardrobe-white.jpg" alt="Bedroom wardrobe white, an Omnaad Studio home in Pune"><figcaption>bedroom wardrobe white</figcaption></figure><figure><img loading="lazy" decoding="async" src="residential/09-bedroom-sliding-wardrobe.jpg" alt="Bedroom sliding wardrobe, an Omnaad Studio home in Pune"><figcaption>bedroom sliding wardrobe</figcaption></figure><figure><img loading="lazy" decoding="async" src="residential/10-bedroom-backlit-mirror.jpg" alt="Bedroom backlit mirror, an Omnaad Studio home in Pune"><figcaption>bedroom backlit mirror</figcaption></figure><figure><img loading="lazy" decoding="async" src="residential/11-bedroom-black-headboard.jpg" alt="Bedroom black headboard, an Omnaad Studio home in Pune"><figcaption>bedroom black headboard</figcaption></figure><figure><img loading="lazy" decoding="async" src="residential/12-bedroom-grey-wardrobe.jpg" alt="Bedroom grey wardrobe, an Omnaad Studio home in Pune"><figcaption>bedroom grey wardrobe</figcaption></figure></div>
-<div class="sub rv"><span class="cap">Walkthrough</span><h3>A walk through another home</h3><p class="t walk-note">A separate project from the rooms above. Press play, sound on.</p></div>
-<figure class="walk rv"><video controls playsinline preload="metadata" poster="residential/walkthrough/walkthrough-poster.jpg"><source src="residential/walkthrough/walkthrough.mp4" type="video/mp4">Your browser can't play this video.</video></figure>
 <div class="sub rv"><span class="cap">Design inspiration</span><h3>The things we touch</h3></div>
 <div class="insps n1 rv"><span class="glow g1" aria-hidden="true"></span><span class="glow g2" aria-hidden="true"></span><span class="glow g3" aria-hidden="true"></span><a class="insp" href="inspiration.html?c=objects"><span class="bg" style="background-image:url(inspiration/covers/objects.jpg)" aria-hidden="true"></span><span class="sharp" style="background-image:url(inspiration/covers/objects.jpg)" aria-hidden="true"></span><span class="ix">i.</span><h3>Objects</h3><p>Lamps, chairs, glass and the things we touch.</p><span class="go">View inspirations</span></a></div>
   </div>
@@ -65,6 +65,35 @@ els.forEach(function(e){io.observe(e)})})();
       t.style.setProperty('--y',(e.clientY-r.top)+'px');
     });
   });
+})();
+</script>
+<div class="lbx" id="lbx" role="dialog" aria-modal="true" aria-label="Selected rooms" hidden>
+  <div class="lbx-track" id="lbx-track"></div>
+  <button class="lbx-x" aria-label="Close">&times;</button>
+  <button class="lbx-a l" aria-label="Previous image">&larr;</button><button class="lbx-a r" aria-label="Next image">&rarr;</button>
+  <div class="lbx-c" id="lbx-c"></div>
+</div>
+<script>
+(function(){
+  var figs=[].slice.call(document.querySelectorAll('.works figure'));if(!figs.length)return;
+  var lb=document.getElementById('lbx'),tr=document.getElementById('lbx-track'),c=document.getElementById('lbx-c'),last=null;
+  figs.forEach(function(f,i){var im=f.querySelector('img'),s=document.createElement('figure');
+    s.innerHTML='<img alt="" decoding="async"><figcaption></figcaption>';s.querySelector('img').dataset.src=im.getAttribute('src');s.querySelector('img').alt=im.alt;
+    s.querySelector('figcaption').textContent=f.querySelector('figcaption').textContent;tr.appendChild(s);
+    f.tabIndex=0;f.setAttribute('role','button');f.style.cursor='zoom-in';
+    f.addEventListener('click',function(){open(i)});f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(i)}})});
+  var slides=[].slice.call(tr.children);
+  function load(i){[i-1,i,i+1].forEach(function(j){var s=slides[j];if(s){var im=s.querySelector('img');if(!im.src)im.src=im.dataset.src}})}
+  function cur(){return Math.round(tr.scrollLeft/tr.clientWidth)}
+  function upd(){var i=cur();c.textContent=(i+1)+' / '+slides.length;load(i)}
+  function open(i){last=document.activeElement;lb.hidden=false;document.body.style.overflow='hidden';load(i);tr.scrollLeft=i*tr.clientWidth;upd();lb.querySelector('.lbx-x').focus()}
+  function close(){lb.hidden=true;document.body.style.overflow='';if(last)last.focus()}
+  function go(d){var i=Math.max(0,Math.min(slides.length-1,cur()+d));tr.scrollTo({left:i*tr.clientWidth,behavior:'smooth'})}
+  tr.addEventListener('scroll',function(){window.requestAnimationFrame(upd)},{passive:true});
+  lb.querySelector('.lbx-x').onclick=close;lb.querySelector('.l').onclick=function(){go(-1)};lb.querySelector('.r').onclick=function(){go(1)};
+  tr.addEventListener('click',function(e){if(e.target.tagName!=='IMG')close()});
+  document.addEventListener('keydown',function(e){if(lb.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});
+  window.addEventListener('resize',function(){if(!lb.hidden)tr.scrollLeft=cur()*tr.clientWidth});
 })();
 </script>
 </body>

@@ -50,6 +50,7 @@
 .kn{font:400 13px/1.5 'Jost',sans-serif;color:var(--muted);margin:14px 0 0}
 .vkp{position:absolute;right:20px;top:84px;width:210px;background:rgba(251,248,240,.94);padding:6px;z-index:5;pointer-events:none}
 ..kp img{width:100%;height:auto!important;aspect-ratio:1400/1070;display:block;mix-blend-mode:multiply;opacity:.75}
+.vkp img{width:100%;height:auto;aspect-ratio:1400/1070;display:block;mix-blend-mode:multiply;opacity:.75}
 .vkp .kpins{inset:6px}
 .vkp .kd:not(.hi){opacity:.35}
 .vw.sideon .vkp{right:360px}
@@ -77,12 +78,12 @@
 /* viewer */
 .vw{position:fixed;inset:0;z-index:100;background:#16120F;color:#F4EFE6;display:none}
 .vw.on{display:block}
-.vw canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
-.vw canvas:active{cursor:grabbing}
+.vw .stage{position:absolute;inset:0;touch-action:pan-y}
+.vw #vimg{position:absolute;left:16px;right:16px;top:80px;bottom:84px;width:calc(100% - 32px);height:calc(100% - 164px);object-fit:contain;transition:opacity .18s;user-select:none;-webkit-user-drag:none}
 .vw .top{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:18px 20px;background:linear-gradient(rgba(22,18,15,.85),rgba(22,18,15,.45) 60%,rgba(22,18,15,0));pointer-events:none}
 .vw .top>*{pointer-events:auto}
 .vw .top{z-index:6}
-@media (min-width:861px){.vw.sideon canvas,.vw.sideon .pins{width:calc(100% - 340px)}.vw.sideon .top{right:340px}.vw.sideon .turn.r{right:356px}.vw.sideon .zm{right:360px}.vw.sideon .views{left:calc(50% - 170px)}.side .sx{display:none}}
+@media (min-width:861px){.vw.sideon .stage{right:340px}.vw.sideon .top{right:340px}.vw.sideon .turn.r{right:356px}.vw.sideon .zm{right:360px}.vw.sideon .views{left:calc(50% - 170px)}.side .sx{display:none}}
 .vw.sideon .mat{display:none}
 @media (min-width:861px){.vw.sideon .mat{display:block;left:20px}}
 .vw .ttl .c{font:500 10.5px/1 'Jost',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#D9B99A}
@@ -148,7 +149,7 @@
     <div>
       <span class="cap">Residential · Selected home</span>
       <h1>A 3BHK in <em>Viman Nagar.</em></h1>
-      <p class="lede">Walnut, greige and soft cream, with brass where the light should catch. Step into each room, look around, and tap a point to see what it is made of.</p>
+      <p class="lede">Walnut, greige and soft cream, with brass where the light should catch. Step into each room and tap a point to see what it is made of.</p>
       <dl>
         <div><dt>Location</dt><dd>Viman Nagar, Pune</dd></div>
         <div><dt>Home</dt><dd>3BHK with gaming room, home theatre and devghar</dd></div>
@@ -162,7 +163,7 @@
 
 <section class="sec" aria-labelledby="h-plan">
   <div class="inner">
-    <div class="hd"><div><span class="cap2">The plan</span><h2 id="h-plan">Tap a room to <em>step inside.</em></h2></div><p>Each room opens in a view you can drag to look around. On a phone, swipe. Red points mark the materials and details we chose.</p></div>
+    <div class="hd"><div><span class="cap2">The plan</span><h2 id="h-plan">Tap a room to <em>step inside.</em></h2></div><p>Each room opens full size. Red points mark the materials and details we chose; swipe or use the arrows to see the other side of the room.</p></div>
     <div class="kp-wrap">
       <div class="kp"><img src="residential/viman-nagar/plan.png" alt="Key plan of the 3BHK in Viman Nagar" width="1400" height="1070"><div class="kpins" id="kpins"></div></div>
       <div><span class="cap2">Key plan</span><ol class="kl" id="kl"></ol><p class="kn">Kitchen, dining and home theatre: views coming soon.</p></div>
@@ -192,17 +193,15 @@
 <footer><span>Omnaad Studio</span><span>Experience · Ambience · Design</span><span>© 2026</span></footer>
 
 <div class="vw" id="vw" role="dialog" aria-modal="true" aria-labelledby="vw-t">
-  <canvas id="cv" aria-label="Room view. Drag to look around."></canvas>
-  <div class="pins" id="pins"></div>
+  <div class="stage" id="stage"><img id="vimg" alt=""><div class="pins" id="pins"></div></div>
   <div class="card" id="card" role="status"><button class="cx" aria-label="Close detail">&times;</button><span class="k" id="card-k"></span><h4 id="card-t"></h4><p id="card-p"></p></div>
   <div class="top"><div class="ttl"><span class="c">Viman Nagar · 3BHK</span><h2 id="vw-t"></h2><div class="dm" id="vw-d"></div></div><button class="x" id="vw-x" aria-label="Close room view">&times;</button></div>
   <button class="turn l" id="tl" aria-label="Turn to the previous view">&larr;</button>
   <button class="turn r" id="tr" aria-label="Turn to the next view">&rarr;</button>
   <div class="views" id="views" role="group" aria-label="Views in this room"></div>
-  <div class="zm"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">&minus;</button></div>
-  <button class="mat" id="mat">Materials &amp; details</button>
+    <button class="mat" id="mat">Materials &amp; details</button>
   <div class="vkp" aria-hidden="true"><img src="residential/viman-nagar/plan.png" alt=""><div class="kpins" id="vkpins"></div></div>
-  <div class="hint" id="hint">Drag to look around</div>
+  <div class="hint" id="hint">Tap a point to see the detail</div>
   <aside class="side" id="side" aria-label="Materials and details"><button class="sx" id="sx" aria-label="Close list">&times;</button><span class="cap2">Materials &amp; details</span><h3 id="side-t"></h3><p class="sm" id="side-s"></p><ol id="side-l"></ol></aside>
 </div>
 
@@ -321,120 +320,50 @@ function hl(id){kp.querySelectorAll('.kd').forEach(e=>e.classList.toggle('hi',e.
 const rg=document.getElementById('rooms');
 ROOMS.forEach(r=>{const b=document.createElement('button');b.className='room';b.onclick=()=>openRoom(r.id);
  const n=r.views.reduce((a,v)=>a+v.pins.length,0);
- b.innerHTML=`<div class="im"><img loading="lazy" src="${IMG}${r.views[0].img}-t.jpg" alt=""><span class="go">Look around &rarr;</span></div><h3>${r.name}</h3><div class="dm">${r.dm} · ${n} details</div><p class="tg">${r.tag}</p>`;rg.appendChild(b)});
+ b.innerHTML=`<div class="im"><img loading="lazy" src="${IMG}${r.views[0].img}-t.jpg" alt=""><span class="go">View room &rarr;</span></div><h3>${r.name}</h3><div class="dm">${r.dm} · ${n} details</div><p class="tg">${r.tag}</p>`;rg.appendChild(b)});
 document.querySelector('.vn-hero figure').onclick=()=>openRoom('living');
 
-// ---------- viewer ----------
-const vw=document.getElementById('vw'),cv=document.getElementById('cv'),pinsEl=document.getElementById('pins'),card=document.getElementById('card'),side=document.getElementById('side'),hint=document.getElementById('hint');
-const gl=cv.getContext('webgl2',{antialias:true,alpha:false})||cv.getContext('webgl',{antialias:true,alpha:false})||cv.getContext('experimental-webgl');const GL2=typeof WebGL2RenderingContext!=='undefined'&&gl instanceof WebGL2RenderingContext;
-const VS='attribute vec2 p;varying vec2 n;void main(){n=p;gl_Position=vec4(p,0.,1.);}';
-const FS=`precision highp float;varying vec2 n;uniform sampler2D t;uniform float yaw,pitch,tx,ty,span,asp,fade;
-void main(){vec3 d=vec3(n.x*tx,n.y*ty,1.);float cp=cos(pitch),sp=sin(pitch);vec3 a=vec3(d.x,d.y*cp+d.z*sp,-d.y*sp+d.z*cp);
-float cy=cos(yaw),sy=sin(yaw);vec3 b=vec3(a.x*cy+a.z*sy,a.y,-a.x*sy+a.z*cy);
-float th=atan(b.x,b.z);float h=b.y/length(b.xz);vec2 uv=vec2(.5+th/span,.5-h/(span*asp));
-vec3 bg=vec3(.086,.071,.059);vec3 c=bg;
-if(uv.x>=0.&&uv.x<=1.&&uv.y>=0.&&uv.y<=1.)c=texture2D(t,uv).rgb;
-gl_FragColor=vec4(mix(bg,c,fade),1.);}`;
-function sh(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);return s}
-const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
-const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
-const ap=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(ap);gl.vertexAttribPointer(ap,2,gl.FLOAT,false,0,0);
-const U={};['yaw','pitch','tx','ty','span','asp','fade'].forEach(k=>U[k]=gl.getUniformLocation(pr,k));
-const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);
-[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(w=>gl.texParameteri(gl.TEXTURE_2D,w,gl.CLAMP_TO_EDGE));
-gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
-
-const S={room:null,vi:0,img:null,span:1.35,asp:.6,yaw:0,pitch:0,zoom:1.3,fade:0,vy:0,vp:0,busy:false,sel:-1};
-const cache={};
-function load(src){return cache[src]||(cache[src]=new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.src=src}))}
-function spanFor(img){const a=img.naturalHeight/img.naturalWidth;return a>0.9?1.25:1.4}
-function fov(){ // returns half-tangents for current zoom, keeping the view inside the image
- const W=cv.clientWidth,H=cv.clientHeight,ar=W/H;const hmax=S.span*S.asp/2*.985;
- let ty=hmax/S.zoom,tx=ty*ar;const xmax=Math.tan(S.span/2)*.97;
- if(tx>xmax){tx=xmax;ty=tx/ar}
- return [tx,ty]}
-function clamp(){const [tx,ty]=fov();const ymax=Math.max(0,S.span/2-Math.atan(tx));S.yaw=Math.max(-ymax,Math.min(ymax,S.yaw));
- const hh=Math.atan(S.span*S.asp/2);const pmax=Math.max(0,hh-Math.atan(ty)-.01);S.pitch=Math.max(-pmax,Math.min(pmax,S.pitch));return ymax}
-function resize(){const d=Math.min(devicePixelRatio||1,2);cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d;gl.viewport(0,0,cv.width,cv.height)}
-function project(x,y){ // image % to screen px
- const th=(x/100-.5)*S.span,h=(.5-y/100)*S.span*S.asp;let X=Math.sin(th),Y=h,Z=Math.cos(th);
- const cy=Math.cos(S.yaw),sy=Math.sin(S.yaw);const x1=X*cy-Z*sy,z1=X*sy+Z*cy;
- const cp=Math.cos(S.pitch),sp=Math.sin(S.pitch);const y2=Y*cp-z1*sp,z2=Y*sp+z1*cp;
- if(z2<=0)return null;const [tx,ty]=fov();
- return [(x1/(z2*tx)+1)/2*cv.clientWidth,(1-y2/(z2*ty))/2*cv.clientHeight]}
-function draw(){if(!S.img)return;const [tx,ty]=fov();
- gl.uniform1f(U.yaw,S.yaw);gl.uniform1f(U.pitch,S.pitch);gl.uniform1f(U.tx,tx);gl.uniform1f(U.ty,ty);gl.uniform1f(U.span,S.span);gl.uniform1f(U.asp,S.asp);gl.uniform1f(U.fade,S.fade);
- gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
- const pins=S.room.views[S.vi].pins;[...pinsEl.children].forEach((el,i)=>{const p=project(pins[i][0],pins[i][1]);
-  if(!p||p[0]<-20||p[0]>cv.clientWidth+20||S.fade<.6){el.style.display='none'}else{el.style.display='block';el.style.left=p[0]+'px';el.style.top=p[1]+'px'}});
- if(S.sel>=0)placeCard()}
-let raf=0;function loop(){raf=requestAnimationFrame(loop);
- if(!drag&&(Math.abs(S.vy)>1e-5||Math.abs(S.vp)>1e-5)){S.yaw+=S.vy;S.pitch+=S.vp;S.vy*=.92;S.vp*=.92;clamp()}
- draw()}
-function anim(dur,fn){return new Promise(res=>{const t0=performance.now();(function st(t){const k=Math.min(1,(t-t0)/dur);fn(k);k<1?requestAnimationFrame(st):res()})(t0)})}
-const ease=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
-
-async function setView(i,dir){if(S.busy)return;S.busy=true;closeCard();const v=S.room.views[i];
- const img=await load(IMG+v.img+'.jpg');
- if(S.img&&dir){const y0=S.yaw;await anim(320,k=>{S.fade=1-ease(k);S.yaw=y0+dir*.5*ease(k)})}
- S.vi=i;S.img=img;S.span=spanFor(img);S.asp=img.naturalHeight/img.naturalWidth;
- gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img);if(GL2){gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)}
- S.zoom=1.0;S.pitch=0;S.vy=S.vp=0;
- pinsEl.innerHTML='';v.pins.forEach((p,j)=>{const b=document.createElement('button');b.className='pin';b.setAttribute('aria-label',p[2]);b.innerHTML='<span class="lb">'+p[2]+'</span>';b.onclick=e=>{e.stopPropagation();openCard(j)};pinsEl.appendChild(b)});
- [...document.querySelectorAll('#views button')].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
- const ymax=clamp();const start=dir?-dir*Math.min(ymax,.5):-ymax;S.yaw=start;
- await anim(dir?420:200,k=>{S.fade=ease(k)});
- // gentle look-around to show it moves
- const tgt=dir?0:Math.min(ymax,.25);const ys=S.yaw;await anim(dir?600:1600,k=>{S.yaw=ys+(tgt-ys)*ease(k)});
- S.busy=false}
-
-function openRoom(id){const r=ROOMS.find(x=>x.id===id);vk.querySelectorAll('.kd').forEach(e=>e.classList.toggle('hi',e.dataset.id===id));S.room=r;S.img=null;S.fade=0;
+// ---------- viewer (flat image with detail points) ----------
+const vw=document.getElementById('vw'),vimg=document.getElementById('vimg'),pinsEl=document.getElementById('pins'),card=document.getElementById('card'),side=document.getElementById('side'),hint=document.getElementById('hint');
+const S={room:null,vi:0,sel:-1,busy:false};
+function box(){ // displayed image rect inside the stage (object-fit: contain)
+ const W=vimg.clientWidth,H=vimg.clientHeight,iw=vimg.naturalWidth||1,ih=vimg.naturalHeight||1,k=Math.min(W/iw,H/ih);
+ return {x:vimg.offsetLeft+(W-iw*k)/2,y:vimg.offsetTop+(H-ih*k)/2,w:iw*k,h:ih*k}}
+function place(){const b=box(),pins=S.room.views[S.vi].pins;[...pinsEl.children].forEach((el,i)=>{el.style.left=(b.x+pins[i][0]/100*b.w)+'px';el.style.top=(b.y+pins[i][1]/100*b.h)+'px'});if(S.sel>=0)placeCard()}
+function setView(i){if(S.busy)return;S.busy=true;closeCard();S.vi=i;const v=S.room.views[i];
+ vimg.style.opacity=0;setTimeout(()=>{vimg.onload=()=>{pinsEl.innerHTML='';v.pins.forEach((p,j)=>{const b=document.createElement('button');b.className='pin';b.setAttribute('aria-label',p[2]);b.innerHTML='<span class="lb">'+p[2]+'</span>';b.onclick=e=>{e.stopPropagation();openCard(j)};pinsEl.appendChild(b)});
+  place();vimg.style.opacity=1;S.busy=false};vimg.alt=S.room.name+', '+v.label;vimg.src=IMG+v.img+'.jpg'},S.room&&vimg.src?180:0);
+ [...document.querySelectorAll('#views button')].forEach((b,j)=>b.setAttribute('aria-pressed',j===i))}
+function openRoom(id){const r=ROOMS.find(x=>x.id===id);S.room=r;vk.querySelectorAll('.kd').forEach(e=>e.classList.toggle('hi',e.dataset.id===id));
  document.getElementById('vw-t').textContent=r.name;document.getElementById('vw-d').textContent=r.dm;
- const vs=document.getElementById('views');vs.innerHTML='';r.views.forEach((v,i)=>{const b=document.createElement('button');b.textContent=v.label;b.onclick=()=>{if(i!==S.vi)setView(i,i>S.vi?1:-1)};vs.appendChild(b)});
+ const vs=document.getElementById('views');vs.innerHTML='';r.views.forEach((v,i)=>{const b=document.createElement('button');b.textContent=v.label;b.onclick=()=>{if(i!==S.vi)setView(i)};vs.appendChild(b)});
  vs.style.display=r.views.length>1?'flex':'none';vw.classList.toggle('multi',r.views.length>1);
- // side list
  document.getElementById('side-t').textContent=r.name;document.getElementById('side-s').textContent=r.sum;
  const ol=document.getElementById('side-l');ol.innerHTML='';r.views.forEach((v,i)=>v.pins.forEach((p,j)=>{const li=document.createElement('li');
   li.innerHTML=`<button>${r.views.length>1?'<span class="vlabel">'+v.label+'</span>':''}<b>${p[2]}</b><span>${p[3]}</span></button>`;
-  li.querySelector('button').onclick=async()=>{if(matchMedia('(max-width:860px)').matches)setSide(false);if(i!==S.vi)await setView(i,i>S.vi?1:-1);focusPin(j)};ol.appendChild(li)}));
- setSide(matchMedia('(min-width:1100px)').matches);
- vw.classList.add('on');document.body.style.overflow='hidden';resize();hint.classList.remove('gone');setTimeout(()=>hint.classList.add('gone'),2600);
- S.vi=0;setView(0,0);cancelAnimationFrame(raf);loop();history.replaceState(null,'','#'+id);document.getElementById('vw-x').focus()}
-function closeRoom(){vw.classList.remove('on');document.body.style.overflow='';cancelAnimationFrame(raf);closeCard();history.replaceState(null,'',location.pathname)}
+  li.querySelector('button').onclick=()=>{if(matchMedia('(max-width:860px)').matches)setSide(false);if(i!==S.vi){setView(i);setTimeout(()=>openCard(j),450)}else openCard(j)};ol.appendChild(li)}));
+ vimg.removeAttribute('src');vw.classList.add('on');document.body.style.overflow='hidden';setSide(matchMedia('(min-width:1100px)').matches);
+ hint.classList.remove('gone');setTimeout(()=>hint.classList.add('gone'),2600);
+ S.vi=0;setView(0);history.replaceState(null,'','#'+id);document.getElementById('vw-x').focus()}
+function closeRoom(){vw.classList.remove('on');document.body.style.overflow='';closeCard();history.replaceState(null,'',location.pathname)}
 function openCard(j){S.sel=j;const p=S.room.views[S.vi].pins[j];document.getElementById('card-k').textContent=S.room.views.length>1?S.room.views[S.vi].label:S.room.name;
  document.getElementById('card-t').textContent=p[2];document.getElementById('card-p').textContent=p[3];card.classList.add('on');
  [...pinsEl.children].forEach((e,i)=>e.classList.toggle('sel',i===j));placeCard()}
-function placeCard(){const el=pinsEl.children[S.sel];if(!el||el.style.display==='none'){card.style.visibility='hidden';return}card.style.visibility='visible';
- const x=parseFloat(el.style.left),y=parseFloat(el.style.top),W=cv.clientWidth,H=cv.clientHeight,cw=card.offsetWidth,ch=card.offsetHeight;
+function placeCard(){const el=pinsEl.children[S.sel];if(!el)return;const st=document.getElementById('stage');
+ const x=parseFloat(el.style.left),y=parseFloat(el.style.top),W=st.clientWidth,H=vw.clientHeight,cw=card.offsetWidth,ch=card.offsetHeight;
  let L=x+24,T=y-ch/2;if(L+cw>W-12)L=x-24-cw;if(L<12)L=Math.max(12,(W-cw)/2);T=Math.max(80,Math.min(H-ch-90,T));card.style.left=L+'px';card.style.top=T+'px'}
 function closeCard(){S.sel=-1;card.classList.remove('on');[...pinsEl.children].forEach(e=>e.classList.remove('sel'))}
-async function focusPin(j){const p=S.room.views[S.vi].pins[j];const ty=(p[0]/100-.5)*S.span,tp=(.5-p[1]/100)*S.span*S.asp*.8;
- const y0=S.yaw,p0=S.pitch;await anim(500,k=>{S.yaw=y0+(ty-y0)*ease(k);S.pitch=p0+(Math.atan(tp)-p0)*ease(k);clamp()});openCard(j)}
-function turn(d){const n=S.room.views.length;if(n<2)return;setView((S.vi+d+n)%n,d)}
-
-// input
-let drag=false,lx=0,ly=0,moved=0;const pts=new Map();let pd0=0,z0=1;
-function radPerPx(){const [tx]=fov();return 2*Math.atan(tx)/cv.clientWidth}
-cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===2){const [a,b]=[...pts.values()];pd0=Math.hypot(a[0]-b[0],a[1]-b[1]);z0=S.zoom}
- drag=true;lx=e.clientX;ly=e.clientY;moved=0;S.vy=S.vp=0;hint.classList.add('gone')});
-let edge=0;
-cv.addEventListener('pointermove',e=>{if(!drag||S.busy)return;pts.set(e.pointerId,[e.clientX,e.clientY]);
- if(pts.size===2){const [a,b]=[...pts.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);S.zoom=Math.max(1,Math.min(2.2,z0*d/pd0));clamp();return}
- const k=radPerPx(),dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;moved+=Math.abs(dx)+Math.abs(dy);
- const before=S.yaw;S.yaw-=dx*k;S.pitch+=dy*k;const ymax=clamp();S.vy=-dx*k*.9;S.vp=dy*k*.9;
- // keep dragging at the edge to turn to the next view
- if(S.room.views.length>1&&ymax>0&&Math.abs(S.yaw)>=ymax-1e-4&&(-dx)*S.yaw>0){edge+=Math.abs(dx);if(edge>140){edge=0;drag=false;turn(S.yaw>0?1:-1)}}else edge=0});
-['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,e=>{pts.delete(e.pointerId);if(pts.size===0){drag=false;edge=0}if(moved<6&&S.sel>=0)closeCard()}));
-cv.addEventListener('wheel',e=>{e.preventDefault();S.zoom=Math.max(1,Math.min(2.2,S.zoom*Math.exp(-e.deltaY*.0015)));clamp()},{passive:false});
-document.getElementById('zi').onclick=()=>{S.zoom=Math.min(2.2,S.zoom*1.25);clamp()};
-document.getElementById('zo').onclick=()=>{S.zoom=Math.max(1,S.zoom/1.25);clamp()};
+function turn(d){const n=S.room.views.length;if(n<2)return;setView((S.vi+d+n)%n)}
+function setSide(o){side.classList.toggle('on',o);vw.classList.toggle('sideon',o);if(vw.classList.contains('on'))requestAnimationFrame(place)}
+// swipe between views
+let sx=null;const stage=document.getElementById('stage');
+stage.addEventListener('pointerdown',e=>{sx=e.clientX});
+stage.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>50)turn(dx<0?1:-1);else if(e.target===vimg||e.target===stage)closeCard()});
 document.getElementById('tl').onclick=()=>turn(-1);document.getElementById('tr').onclick=()=>turn(1);
 document.getElementById('vw-x').onclick=closeRoom;card.querySelector('.cx').onclick=closeCard;
-function setSide(o){side.classList.toggle('on',o);vw.classList.toggle('sideon',o);if(vw.classList.contains('on')){resize();clamp()}}
 document.getElementById('mat').onclick=()=>setSide(!side.classList.contains('on'));document.getElementById('sx').onclick=()=>setSide(false);
-addEventListener('keydown',e=>{if(!vw.classList.contains('on'))return;if(e.key==='Escape'){S.sel>=0?closeCard():closeRoom()}
- if(e.key==='ArrowLeft'){S.yaw-=.08;clamp()}if(e.key==='ArrowRight'){S.yaw+=.08;clamp()}if(e.key==='ArrowUp'){S.pitch+=.06;clamp()}if(e.key==='ArrowDown'){S.pitch-=.06;clamp()}});
-addEventListener('resize',()=>{if(vw.classList.contains('on')){resize();clamp()}});
+addEventListener('keydown',e=>{if(!vw.classList.contains('on'))return;if(e.key==='Escape'){S.sel>=0?closeCard():closeRoom()}if(e.key==='ArrowLeft')turn(-1);if(e.key==='ArrowRight')turn(1)});
+addEventListener('resize',()=>{if(vw.classList.contains('on'))place()});
 if(location.hash){const id=location.hash.slice(1);if(ROOMS.some(r=>r.id===id))openRoom(id)}
 </script>
 </body>
