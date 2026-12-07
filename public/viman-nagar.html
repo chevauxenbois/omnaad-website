@@ -33,28 +33,27 @@
 .sec .hd h2 em{font-style:italic;color:#8A5A3C}
 .sec .hd p{font:400 17px/1.55 'EB Garamond',serif;color:#3A332E;max-width:44ch;margin:0}
 .cap2{font:500 11px/1 'Jost',sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#8A5A3C}
-.plan{position:relative;border:1px solid var(--line);background:#FBF8F0;padding:clamp(14px,3vw,40px)}
-#plansvg{width:100%;height:auto;display:block;overflow:visible}
-#plansvg .rm rect{fill:#F4EEE3;stroke:#1E1A18;stroke-width:3}
-#plansvg .rm.svc rect{fill:#FBF8F0;stroke-width:2}
-#plansvg .rm.go{cursor:pointer}
-#plansvg .rm.go rect{fill:#EFE3D3;transition:fill .25s}
-#plansvg .rm.go:hover rect,#plansvg .rm.go:focus-visible rect{fill:#E2CDB3}
-#plansvg .rm:focus{outline:none}
-#plansvg text{font-family:'Jost',sans-serif;fill:#1E1A18;pointer-events:none}
-#plansvg .nm{font-size:17px;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
-#plansvg .svc .nm{font-size:12px;fill:#9A8F85;font-weight:400;letter-spacing:.12em}
-#plansvg .rm.soon rect{fill:#FBF8F0;stroke-width:2}
-#plansvg .soon .nm{fill:#6B625B}
-#plansvg .sh{display:none}
-@media (max-width:640px){#plansvg .nm{font-size:30px}#plansvg .dm,#plansvg .svc text{display:none}#plansvg .lgx{display:none}#plansvg .sh{display:inline}#plansvg .dot{r:10px}}
-#plansvg .dm{font-size:13px;fill:#6B625B}
-#plansvg .dot{fill:#B11D23}
-#plansvg .ring{fill:none;stroke:#B11D23;stroke-width:1.5;transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-out infinite}
-.legend{display:flex;gap:22px;align-items:center;margin-top:14px;font:400 13px/1 'Jost',sans-serif;color:var(--muted)}
-.legend .lg{display:inline-block;width:14px;height:14px;border:1.5px solid #1E1A18;background:#F4EEE3;vertical-align:-2px;margin-right:8px}
-.legend .lg.on{background:#EFE3D3;box-shadow:inset 0 0 0 4px #EFE3D3,inset 0 0 0 9px #B11D23}
-.legend .n{margin-left:auto;letter-spacing:.2em}
+.kp-wrap{display:grid;grid-template-columns:minmax(0,440px) 1fr;gap:clamp(24px,4vw,56px);align-items:start}
+.kp{position:relative;border:1px solid var(--line);background:#FBF8F0;padding:10px}
+.kp img{width:100%;height:auto!important;aspect-ratio:1400/1070;display:block;mix-blend-mode:multiply;opacity:.8}
+.kpins{position:absolute;inset:10px}
+.kd{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:0;padding:0;background:none;cursor:pointer}
+.kd:before{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px rgba(177,29,35,.18)}
+.kd .t{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);white-space:nowrap;font:500 11px/1 'Jost',sans-serif;background:#1E1A18;color:#FBF8F0;padding:6px 8px;opacity:0;transition:opacity .2s;pointer-events:none;margin-bottom:4px}
+.kd:hover .t,.kd:focus-visible .t,.kd.hi .t{opacity:1}
+.kd.hi:before{inset:3px;box-shadow:0 0 0 5px rgba(177,29,35,.25)}
+.kl{list-style:none;margin:14px 0 0;padding:0;counter-reset:k}
+.kl li{border-top:1px solid var(--line)}
+.kl button{all:unset;cursor:pointer;display:flex;justify-content:space-between;gap:16px;width:100%;padding:13px 0;font:400 22px/1.1 'Cormorant Garamond',serif;color:#1E1A18}
+.kl button span{font:400 12.5px/1 'Jost',sans-serif;color:var(--muted);align-self:center}
+.kl button:hover,.kl button:focus-visible{color:#8A5A3C}
+.kn{font:400 13px/1.5 'Jost',sans-serif;color:var(--muted);margin:14px 0 0}
+.vkp{position:absolute;right:20px;top:84px;width:210px;background:rgba(251,248,240,.94);padding:6px;z-index:5;pointer-events:none}
+..kp img{width:100%;height:auto!important;aspect-ratio:1400/1070;display:block;mix-blend-mode:multiply;opacity:.75}
+.vkp .kpins{inset:6px}
+.vkp .kd:not(.hi){opacity:.35}
+.vw.sideon .vkp{right:360px}
+@media (max-width:860px){.kp-wrap{grid-template-columns:1fr}.vkp{display:none}}
 .plan .pw{position:relative}
 .plan img{width:100%;display:block;mix-blend-mode:multiply;opacity:.85}
 .rp{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;background:none;border:0;padding:6px;cursor:pointer;font:500 12.5px/1 'Jost',sans-serif;letter-spacing:.04em;color:#1E1A18}
@@ -164,8 +163,10 @@
 <section class="sec" aria-labelledby="h-plan">
   <div class="inner">
     <div class="hd"><div><span class="cap2">The plan</span><h2 id="h-plan">Tap a room to <em>step inside.</em></h2></div><p>Each room opens in a view you can drag to look around. On a phone, swipe. Red points mark the materials and details we chose.</p></div>
-    <div class="plan"><svg id="plansvg" viewBox="0 0 1000 780" role="img" aria-label="Plan of the 3BHK in Viman Nagar. Tap a room to step inside."></svg></div>
-    <div class="legend"><span><i class="lg on"></i>Tap to step inside</span><span><i class="lg"></i>Coming soon</span><span class="n">N &uarr;</span></div>
+    <div class="kp-wrap">
+      <div class="kp"><img src="residential/viman-nagar/plan.png" alt="Key plan of the 3BHK in Viman Nagar" width="1400" height="1070"><div class="kpins" id="kpins"></div></div>
+      <div><span class="cap2">Key plan</span><ol class="kl" id="kl"></ol><p class="kn">Kitchen, dining and home theatre: views coming soon.</p></div>
+    </div>
     
   </div>
 </section>
@@ -200,6 +201,7 @@
   <div class="views" id="views" role="group" aria-label="Views in this room"></div>
   <div class="zm"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">&minus;</button></div>
   <button class="mat" id="mat">Materials &amp; details</button>
+  <div class="vkp" aria-hidden="true"><img src="residential/viman-nagar/plan.png" alt=""><div class="kpins" id="vkpins"></div></div>
   <div class="hint" id="hint">Drag to look around</div>
   <aside class="side" id="side" aria-label="Materials and details"><button class="sx" id="sx" aria-label="Close list">&times;</button><span class="cap2">Materials &amp; details</span><h3 id="side-t"></h3><p class="sm" id="side-s"></p><ol id="side-l"></ol></aside>
 </div>
@@ -309,26 +311,13 @@ const ROOMS=[
 ];
 
 // ---------- plan pins and room cards ----------
-// simplified plan, in % of a 1000 x 780 drawing: [label, x1,y1,x2,y2, roomId|null, dims, service?]
-const PLAN=[
- ['Store',2,17,20,30,null,'',1],['Entrance',20,10,26,30,'entrance',''],['Gaming',26,9,40,27,'gaming',"8'6\" × 6'7\""],['Toilet',31,1,43,9,null,'',1],
- ['Puja room',26,27,40,38,'puja',"4'11\" × 7'6\""],['Kitchen',40,13,58,38,null,"10'10\" × 11'"],['Dry balcony',58,9,66,33,null,'',1],
- ['Bedroom 1',2,30,19,60,'bed1',"14' × 11'"],['Toilet',2,60,10,80,null,'',1],['Balcony',10,60,19,82,null,'',1],
- ['Living',19,38,40,82,'living',"21' × 12'6\""],['Balcony',10,82,40,96,null,'',1],['Dining',40,38,58,64,null,"10'10\" × 11'7\""],
- ['Toilet',58,33,66,58,null,'',1],['Toilet',80,24,96,38,null,'',1],['Master bedroom',66,38,96,64,'master',"12'5\" × 17'11\""],
- ['Home theatre',40,64,58,94,null,"14' × 11'"],['Toilet',58,64,66,90,null,'',1],['Bedroom 3',66,64,88,94,'bed3',"14' × 12'"]];
-const NS='http://www.w3.org/2000/svg',svg=document.getElementById('plansvg');
-const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
-PLAN.forEach(([n,x1,y1,x2,y2,id,dm,svc])=>{const X=x1*10,Y=y1*7.8,W=(x2-x1)*10,H=(y2-y1)*7.8;
- const g=el('g',{class:'rm'+(svc?' svc':'')+(id?' go':'')+(!svc&&!id?' soon':'')});g.appendChild(el('rect',{x:X,y:Y,width:W,height:H}));
- const cx=X+W/2,cy=Y+H/2;const room=id&&ROOMS.find(r=>r.id===id);const label=room?room.name.replace(' · Devghar',''):n;
- const vert=H>W*1.6&&W<90;const SH={'Entrance':'Entry','Bedroom 1':'Bed 1','Bedroom 3':'Bed 3','Master bedroom':'Master','Home theatre':'Theatre','Puja room':'Puja'};
- const ty=cy+(dm&&!vert?-4:5)+(vert&&id?12:0);[[n,'nm lgx'],[SH[n]||n,'nm sh']].forEach(([tx,c])=>{if(c.includes('sh')&&!SH[n])return;const t=el('text',{x:cx,y:ty,'text-anchor':'middle','dominant-baseline':'middle',class:SH[n]?c:'nm'});t.textContent=tx;if(vert)t.setAttribute('transform',`rotate(-90 ${cx} ${ty})`);g.appendChild(t)});
- if(dm&&!vert){const d=el('text',{x:cx,y:cy+16,'text-anchor':'middle',class:'dm'});d.textContent=dm;g.appendChild(d)}
- if(id){const dy=vert?-H/2+18:-(dm?36:28);g.appendChild(el('circle',{cx,cy:cy+dy,r:7,class:'dot'}));g.appendChild(el('circle',{cx,cy:cy+dy,r:12,class:'ring'}));
-  g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label','Step into the '+label);
-  g.addEventListener('click',()=>openRoom(id));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openRoom(id)}})}
- svg.appendChild(g)});
+// key plan
+const kp=document.getElementById('kpins'),vk=document.getElementById('vkpins'),kl=document.getElementById('kl');
+ROOMS.forEach(r=>{const b=document.createElement('button');b.className='kd';b.style.left=r.plan[0]+'%';b.style.top=r.plan[1]+'%';b.dataset.id=r.id;b.setAttribute('aria-label','Step into the '+r.name);b.innerHTML='<span class="t">'+r.name+'</span>';b.onclick=()=>openRoom(r.id);
+ b.onmouseenter=()=>hl(r.id);b.onmouseleave=()=>hl(null);kp.appendChild(b);
+ const d=document.createElement('span');d.className='kd';d.style.left=r.plan[0]+'%';d.style.top=r.plan[1]+'%';d.dataset.id=r.id;d.innerHTML='<span class="t">'+r.name+'</span>';vk.appendChild(d);
+ const li=document.createElement('li');li.innerHTML=`<button>${r.name}<span>${r.dm}</span></button>`;const lb=li.querySelector('button');lb.onclick=()=>openRoom(r.id);lb.onmouseenter=()=>hl(r.id);lb.onmouseleave=()=>hl(null);kl.appendChild(li)});
+function hl(id){kp.querySelectorAll('.kd').forEach(e=>e.classList.toggle('hi',e.dataset.id===id))}
 const rg=document.getElementById('rooms');
 ROOMS.forEach(r=>{const b=document.createElement('button');b.className='room';b.onclick=()=>openRoom(r.id);
  const n=r.views.reduce((a,v)=>a+v.pins.length,0);
@@ -399,7 +388,7 @@ async function setView(i,dir){if(S.busy)return;S.busy=true;closeCard();const v=S
  const tgt=dir?0:Math.min(ymax,.25);const ys=S.yaw;await anim(dir?600:1600,k=>{S.yaw=ys+(tgt-ys)*ease(k)});
  S.busy=false}
 
-function openRoom(id){const r=ROOMS.find(x=>x.id===id);S.room=r;S.img=null;S.fade=0;
+function openRoom(id){const r=ROOMS.find(x=>x.id===id);vk.querySelectorAll('.kd').forEach(e=>e.classList.toggle('hi',e.dataset.id===id));S.room=r;S.img=null;S.fade=0;
  document.getElementById('vw-t').textContent=r.name;document.getElementById('vw-d').textContent=r.dm;
  const vs=document.getElementById('views');vs.innerHTML='';r.views.forEach((v,i)=>{const b=document.createElement('button');b.textContent=v.label;b.onclick=()=>{if(i!==S.vi)setView(i,i>S.vi?1:-1)};vs.appendChild(b)});
  vs.style.display=r.views.length>1?'flex':'none';vw.classList.toggle('multi',r.views.length>1);
