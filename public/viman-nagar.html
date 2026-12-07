@@ -33,7 +33,28 @@
 .sec .hd h2 em{font-style:italic;color:#8A5A3C}
 .sec .hd p{font:400 17px/1.55 'EB Garamond',serif;color:#3A332E;max-width:44ch;margin:0}
 .cap2{font:500 11px/1 'Jost',sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#8A5A3C}
-.plan{position:relative;border:1px solid var(--line);background:#FBF8F0;padding:clamp(8px,2vw,22px)}
+.plan{position:relative;border:1px solid var(--line);background:#FBF8F0;padding:clamp(14px,3vw,40px)}
+#plansvg{width:100%;height:auto;display:block;overflow:visible}
+#plansvg .rm rect{fill:#F4EEE3;stroke:#1E1A18;stroke-width:3}
+#plansvg .rm.svc rect{fill:#FBF8F0;stroke-width:2}
+#plansvg .rm.go{cursor:pointer}
+#plansvg .rm.go rect{fill:#EFE3D3;transition:fill .25s}
+#plansvg .rm.go:hover rect,#plansvg .rm.go:focus-visible rect{fill:#E2CDB3}
+#plansvg .rm:focus{outline:none}
+#plansvg text{font-family:'Jost',sans-serif;fill:#1E1A18;pointer-events:none}
+#plansvg .nm{font-size:17px;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+#plansvg .svc .nm{font-size:12px;fill:#9A8F85;font-weight:400;letter-spacing:.12em}
+#plansvg .rm.soon rect{fill:#FBF8F0;stroke-width:2}
+#plansvg .soon .nm{fill:#6B625B}
+#plansvg .sh{display:none}
+@media (max-width:640px){#plansvg .nm{font-size:30px}#plansvg .dm,#plansvg .svc text{display:none}#plansvg .lgx{display:none}#plansvg .sh{display:inline}#plansvg .dot{r:10px}}
+#plansvg .dm{font-size:13px;fill:#6B625B}
+#plansvg .dot{fill:#B11D23}
+#plansvg .ring{fill:none;stroke:#B11D23;stroke-width:1.5;transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-out infinite}
+.legend{display:flex;gap:22px;align-items:center;margin-top:14px;font:400 13px/1 'Jost',sans-serif;color:var(--muted)}
+.legend .lg{display:inline-block;width:14px;height:14px;border:1.5px solid #1E1A18;background:#F4EEE3;vertical-align:-2px;margin-right:8px}
+.legend .lg.on{background:#EFE3D3;box-shadow:inset 0 0 0 4px #EFE3D3,inset 0 0 0 9px #B11D23}
+.legend .n{margin-left:auto;letter-spacing:.2em}
 .plan .pw{position:relative}
 .plan img{width:100%;display:block;mix-blend-mode:multiply;opacity:.85}
 .rp{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;background:none;border:0;padding:6px;cursor:pointer;font:500 12.5px/1 'Jost',sans-serif;letter-spacing:.04em;color:#1E1A18}
@@ -143,11 +164,9 @@
 <section class="sec" aria-labelledby="h-plan">
   <div class="inner">
     <div class="hd"><div><span class="cap2">The plan</span><h2 id="h-plan">Tap a room to <em>step inside.</em></h2></div><p>Each room opens in a view you can drag to look around. On a phone, swipe. Red points mark the materials and details we chose.</p></div>
-    <div class="plan"><div class="pw">
-      <img src="residential/viman-nagar/plan.png" alt="Furniture plan of the 3BHK in Viman Nagar" width="2420" height="1850">
-      <div id="planpins"></div>
-    </div></div>
-    <p class="plan-note">Kitchen, dining and home theatre are part of the plan; views of those rooms are coming soon.</p>
+    <div class="plan"><svg id="plansvg" viewBox="0 0 1000 780" role="img" aria-label="Plan of the 3BHK in Viman Nagar. Tap a room to step inside."></svg></div>
+    <div class="legend"><span><i class="lg on"></i>Tap to step inside</span><span><i class="lg"></i>Coming soon</span><span class="n">N &uarr;</span></div>
+    
   </div>
 </section>
 
@@ -290,9 +309,26 @@ const ROOMS=[
 ];
 
 // ---------- plan pins and room cards ----------
-const pp=document.getElementById('planpins');
-ROOMS.forEach(r=>{const b=document.createElement('button');b.className='rp';b.style.left=r.plan[0]+'%';b.style.top=r.plan[1]+'%';b.innerHTML='<i></i><span>'+r.name+'</span>';b.onclick=()=>openRoom(r.id);b.setAttribute('aria-label','Step into the '+r.name);pp.appendChild(b)});
-[['Kitchen',50,27],['Dining',50,46],['Home theatre',49,84]].forEach(([n,x,y])=>{const s=document.createElement('span');s.className='rp off';s.style.left=x+'%';s.style.top=y+'%';s.innerHTML='<i></i><span>'+n+'</span>';pp.appendChild(s)});
+// simplified plan, in % of a 1000 x 780 drawing: [label, x1,y1,x2,y2, roomId|null, dims, service?]
+const PLAN=[
+ ['Store',2,17,20,30,null,'',1],['Entrance',20,10,26,30,'entrance',''],['Gaming',26,9,40,27,'gaming',"8'6\" × 6'7\""],['Toilet',31,1,43,9,null,'',1],
+ ['Puja room',26,27,40,38,'puja',"4'11\" × 7'6\""],['Kitchen',40,13,58,38,null,"10'10\" × 11'"],['Dry balcony',58,9,66,33,null,'',1],
+ ['Bedroom 1',2,30,19,60,'bed1',"14' × 11'"],['Toilet',2,60,10,80,null,'',1],['Balcony',10,60,19,82,null,'',1],
+ ['Living',19,38,40,82,'living',"21' × 12'6\""],['Balcony',10,82,40,96,null,'',1],['Dining',40,38,58,64,null,"10'10\" × 11'7\""],
+ ['Toilet',58,33,66,58,null,'',1],['Toilet',80,24,96,38,null,'',1],['Master bedroom',66,38,96,64,'master',"12'5\" × 17'11\""],
+ ['Home theatre',40,64,58,94,null,"14' × 11'"],['Toilet',58,64,66,90,null,'',1],['Bedroom 3',66,64,88,94,'bed3',"14' × 12'"]];
+const NS='http://www.w3.org/2000/svg',svg=document.getElementById('plansvg');
+const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+PLAN.forEach(([n,x1,y1,x2,y2,id,dm,svc])=>{const X=x1*10,Y=y1*7.8,W=(x2-x1)*10,H=(y2-y1)*7.8;
+ const g=el('g',{class:'rm'+(svc?' svc':'')+(id?' go':'')+(!svc&&!id?' soon':'')});g.appendChild(el('rect',{x:X,y:Y,width:W,height:H}));
+ const cx=X+W/2,cy=Y+H/2;const room=id&&ROOMS.find(r=>r.id===id);const label=room?room.name.replace(' · Devghar',''):n;
+ const vert=H>W*1.6&&W<90;const SH={'Entrance':'Entry','Bedroom 1':'Bed 1','Bedroom 3':'Bed 3','Master bedroom':'Master','Home theatre':'Theatre','Puja room':'Puja'};
+ const ty=cy+(dm&&!vert?-4:5)+(vert&&id?12:0);[[n,'nm lgx'],[SH[n]||n,'nm sh']].forEach(([tx,c])=>{if(c.includes('sh')&&!SH[n])return;const t=el('text',{x:cx,y:ty,'text-anchor':'middle','dominant-baseline':'middle',class:SH[n]?c:'nm'});t.textContent=tx;if(vert)t.setAttribute('transform',`rotate(-90 ${cx} ${ty})`);g.appendChild(t)});
+ if(dm&&!vert){const d=el('text',{x:cx,y:cy+16,'text-anchor':'middle',class:'dm'});d.textContent=dm;g.appendChild(d)}
+ if(id){const dy=vert?-H/2+18:-(dm?36:28);g.appendChild(el('circle',{cx,cy:cy+dy,r:7,class:'dot'}));g.appendChild(el('circle',{cx,cy:cy+dy,r:12,class:'ring'}));
+  g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label','Step into the '+label);
+  g.addEventListener('click',()=>openRoom(id));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openRoom(id)}})}
+ svg.appendChild(g)});
 const rg=document.getElementById('rooms');
 ROOMS.forEach(r=>{const b=document.createElement('button');b.className='room';b.onclick=()=>openRoom(r.id);
  const n=r.views.reduce((a,v)=>a+v.pins.length,0);
