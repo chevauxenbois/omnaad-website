@@ -132,15 +132,15 @@ table.mx{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:1
     <div class="pks"><article class="pk rv" id="pk-studio">
   <span class="cap">500 – 1,000 sq ft</span>
   <h3>Studio</h3>
-  <p class="price">₹8 – 10 lakh</p>
-  <p class="meta">about ₹1,000 – 1,600 / sq ft · 8 – 15 seats · 4 – 6 weeks</p>
+  <p class="price">₹7.5 – 18 lakh</p>
+  <p class="meta">₹1,500 – 1,800 / sq ft · 8 – 15 seats · 4 – 6 weeks</p>
   <ul><li>Layout plan and 3D views</li><li>One cabin or meeting room in glass</li><li>Grid or gypsum ceiling, LED lighting</li><li>Carpet tile or vinyl flooring, paint</li><li>Electrical, power and data points</li><li>Modular workstations and task chairs</li><li>Storage and a pantry counter</li></ul>
   <p class="addon"><b>Add-on:</b> Split or cassette AC, branding wall</p>
 </article><article class="pk rv" id="pk-team">
   <span class="cap">1,000 – 3,000 sq ft</span>
   <h3>Team</h3>
-  <p class="price">₹13 – 48 lakh</p>
-  <p class="meta">₹1,300 – 1,600 / sq ft · 15 – 45 seats · 6 – 9 weeks</p>
+  <p class="price">₹14 – 51 lakh</p>
+  <p class="meta">₹1,400 – 1,700 / sq ft · 15 – 45 seats · 6 – 9 weeks</p>
   <ul><li>Everything in Studio</li><li>2 – 4 cabins and a conference room</li><li>Reception desk and waiting</li><li>Glass partitions and acoustic panels</li><li>Pantry with sink and storage</li><li>Passive data cabling and rack side work</li><li>Director&#x27;s cabin furniture</li></ul>
   <p class="addon"><b>Add-on:</b> VRV air conditioning (₹380 – 450 / sq ft)</p>
 </article><article class="pk rv" id="pk-floor">
@@ -158,7 +158,7 @@ table.mx{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:1
   <ul><li>Everything in Floor</li><li>Full MEP design and coordination</li><li>Town hall, training and breakout spaces</li><li>Feature ceilings and custom joinery</li><li>Executive cabins and VIP lounge</li><li>UPS, lighting controls, AV-ready rooms</li><li>Weekly reports, snag list and handover file</li></ul>
   <p class="addon"><b>Add-on:</b> Quoted to your brief after a site visit</p>
 </article></div>
-    <p class="fine rv">Rates are built from tendered office fit-out quotes for a 57,000 sq ft Pune headquarters (2023) and a 20,700 sq ft floor (2020), brought to 2026 prices at about 6 – 7% a year. They exclude GST (18%), IT and server equipment, white goods, building approvals and landlord works.</p>
+    <p class="fine rv">Rates are built from tendered office fit-out quotes for a 57,000 sq ft Pune headquarters (2023) and a 20,700 sq ft floor (2020), brought to 2026 prices at about 6 – 7% a year. Smaller offices cost more per sq ft because fixed items (reception, pantry, cabins, design) are spread over fewer square feet. They exclude GST (18%), IT and server equipment, white goods, building approvals and landlord works.</p>
   </div>
 </section>
 
@@ -278,8 +278,8 @@ const area=document.getElementById('area'),v=document.getElementById('est-v'),pp
 let f=1;
 const fmt=n=>n>=1e7?'₹'+(n/1e7).toFixed(2).replace(/\.?0+$/,'')+' crore':'₹'+Math.round(n/1e5)+' lakh';
 function band(a){
-  if(a<=1000) return ['Studio',800000*Math.max(1,a/1000)**0, 1000000, a];
-  if(a<=3000) return ['Team',a*1300,a*1600];
+  if(a<=1000) return ['Studio',a*1500,a*1800];
+  if(a<=3000) return ['Team',a*1400,a*1700];
   if(a<=5000) return ['Floor',a*1900,a*2200];
   return ['Headquarters',a*2100,a*2500];
 }
@@ -287,7 +287,6 @@ function calc(){
   const a=+area.value;
   if(!a||a<300){v.textContent='—';pp.textContent='Enter at least 300 sq ft';return}
   let [n,lo,hi]=band(a);
-  if(n==='Studio'){lo=Math.max(800000,a*1000);hi=Math.max(1000000,a*1250);if(a<500){lo=a*1400;hi=a*1800}}
   lo*=f;hi*=f;
   v.textContent=fmt(lo)+' – '+fmt(hi);
   pp.textContent=n+' package · before GST · '+Math.round(lo/a).toLocaleString('en-IN')+' – '+Math.round(hi/a).toLocaleString('en-IN')+' ₹/sq ft';
