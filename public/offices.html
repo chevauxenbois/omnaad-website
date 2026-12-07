@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en" class="js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Office Interio by OMNAAD Studio · Office interior design and fit-out packages, Pune</title>
+<meta name="description" content="Office Interio by OMNAAD Studio designs and builds offices in Pune and across India. Fixed-scope fit-out packages by size, from 500 sq ft studios to headquarters, with completed and ongoing projects.">
+<link rel="canonical" href="https://omnaadstudio.in/offices.html">
+<meta name="theme-color" content="#FBF8F0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=EB+Garamond:wght@400;500&family=Jost:wght@400;500&display=swap">
+<link rel="stylesheet" href="paths.css">
+<style>
+/* Office Interio by OMNAAD Studio: the Omnaad paper and serif, with Jost (the Office Interio face) for numbers and specs */
+:root{--sans:"Jost",system-ui,sans-serif;--oak:#9A7249}
+.oi-hero{position:relative;z-index:1;padding:clamp(56px,8vw,112px) clamp(20px,5vw,40px) clamp(48px,6vw,80px);border-bottom:1px solid var(--rule)}
+.oi-hero .inner{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,4vw,64px);align-items:center}
+.lock{display:flex;align-items:center;gap:16px}
+.lock img{width:54px;height:54px}
+.lock b{display:block;font-family:var(--sans);font-weight:500;font-size:24px;letter-spacing:.01em;color:var(--ink)}
+.lock span{display:block;margin-top:2px;font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--umber)}
+.oi-hero h1{position:static;letter-spacing:-.005em;padding:0;margin-top:34px;font-family:var(--serif-display);font-weight:400;font-size:clamp(40px,5.2vw,66px);line-height:1.04;color:var(--ink);text-wrap:balance}
+.oi-hero h1 em{color:var(--umber)}
+.oi-hero p.lead{margin-top:20px;font-size:clamp(17px,1.5vw,19.5px);line-height:1.6;color:#4A423C;max-width:48ch}
+.stats{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px 34px;font-family:var(--sans)}
+.stats div{border-top:1px solid var(--ink-soft);padding-top:10px;min-width:120px}
+.stats b{display:block;font-weight:500;font-size:26px;color:var(--ink)}
+.stats span{font-size:13px;color:var(--muted)}
+.oi-hero .actions{justify-content:flex-start;margin-top:34px}
+.hero-pic{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:2px;box-shadow:0 30px 60px -34px rgba(42,37,34,.55)}
+.hero-pic img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-pic figcaption{position:absolute;left:14px;bottom:12px;font-family:var(--sans);font-size:12px;letter-spacing:.08em;color:#FBF8F0;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+@media (max-width:860px){.oi-hero .inner{grid-template-columns:1fr}.hero-pic{aspect-ratio:4/3}}
+/* packages */
+.pks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.4vw,20px);margin-top:clamp(48px,6vw,72px);text-align:left}
+.pk{display:flex;flex-direction:column;border:1px solid var(--rule);background:rgba(255,253,248,.6);padding:clamp(22px,2.2vw,30px)}
+.pk:nth-child(2){border-color:var(--ink-soft)}
+.pk h3{margin-top:10px;font-size:clamp(28px,2.6vw,34px);font-weight:400}
+.pk .price{margin-top:14px;font-family:var(--sans);font-weight:500;font-size:clamp(21px,1.9vw,25px);color:var(--ink);white-space:nowrap}
+.pk .meta{margin-top:6px;font-family:var(--sans);font-size:13.5px;line-height:1.5;color:var(--muted)}
+.pk ul{margin:20px 0 0;padding:16px 0 0;border-top:1px solid var(--rule);list-style:none;display:grid;gap:9px}
+.pk li{font-size:15.5px;line-height:1.4;color:#4A423C;padding-left:18px;position:relative}
+.pk li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:50%;border:1px solid var(--umber)}
+.pk .addon{margin-top:auto;padding-top:18px;font-size:14.5px;color:var(--muted)}
+.pk .addon b{font-weight:500;color:var(--umber)}
+@media (max-width:1060px){.pks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.pks{grid-template-columns:1fr}}
+.fine{margin:26px auto 0;max-width:70ch;text-align:center;font-size:14.5px;line-height:1.6;color:var(--muted)}
+/* estimator */
+.est{margin:clamp(48px,6vw,72px) auto 0;max-width:860px;border:1px solid var(--ink-soft);padding:clamp(22px,3vw,36px);display:grid;grid-template-columns:1fr 1fr;gap:24px 36px;text-align:left;background:rgba(255,253,248,.7)}
+.est label{display:block;font-size:11.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--umber)}
+.est input[type=number]{margin-top:10px;width:100%;font:500 28px var(--sans);color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--ink-soft);padding:6px 0;min-height:44px}
+.est input:focus-visible,.seg button:focus-visible{outline:1px solid var(--umber);outline-offset:4px}
+.seg{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px}
+.seg button{font:400 15px var(--sans);padding:10px 16px;min-height:44px;border:1px solid var(--rule);background:transparent;color:var(--ink-soft);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink-soft);border-color:var(--ink-soft);color:var(--paper)}
+.est .out{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:20px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px}
+.est .out b{font:500 clamp(28px,3.4vw,40px) var(--sans);color:var(--ink);white-space:nowrap}
+.est .out span{font:400 15px var(--sans);color:var(--muted)}
+@media (max-width:640px){.est{grid-template-columns:1fr}}
+/* matrix */
+.scroll{overflow-x:auto;margin-top:clamp(36px,4vw,52px)}
+table.mx{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:15px;min-width:600px}
+.mx th,.mx td{padding:12px 10px;border-bottom:1px solid var(--rule);text-align:center;color:#4A423C;white-space:nowrap}
+.mx th{font-weight:500;color:var(--ink);border-bottom-color:var(--ink-soft)}
+.mx td:first-child,.mx th:first-child{text-align:left;white-space:normal}
+.mx td:first-child{color:var(--ink-soft)}
+/* projects */
+.proj{margin-top:clamp(48px,6vw,80px);text-align:left}
+.ph-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 40px;align-items:flex-end;border-top:1px solid var(--ink-soft);padding-top:22px}
+.ph-head h3{font-size:clamp(28px,2.8vw,38px);font-weight:400}
+.where{margin-top:6px;font-family:var(--sans);font-size:14px;color:var(--muted)}
+.tag{display:inline-block;margin-top:10px;font-family:var(--sans);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--umber);border:1px solid var(--umber);padding:4px 10px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 28px;font-family:var(--sans)}
+.facts dt{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.facts dd{margin-top:3px;font-size:15.5px;color:var(--ink)}
+.pline{margin-top:16px;max-width:64ch;font-size:17px;line-height:1.6;color:#4A423C}
+.gal{margin-top:22px;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.gal .sh{flex:none;height:clamp(220px,30vw,380px);padding:0;border:0;background:#EFE8DC;cursor:zoom-in;scroll-snap-align:start}
+.gal img{height:100%;width:auto;display:block}
+.gal .sh:focus-visible{outline:1px solid var(--umber);outline-offset:3px}
+.ongoing-band{background:rgba(42,37,34,.035)}
+/* process */
+.steps{margin-top:clamp(48px,6vw,72px);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;text-align:left;font-family:var(--sans)}
+.st{border-top:1px solid var(--ink-soft);padding:18px 16px 0 0}
+.st b{display:block;font-weight:500;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--umber)}
+.st h4{margin-top:8px;font-family:var(--serif-display);font-weight:500;font-size:22px;color:var(--ink)}
+.st p{margin-top:8px;font-family:var(--serif-text);font-size:15.5px;line-height:1.5;color:#4A423C}
+@media (max-width:980px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}}
+.terms{margin-top:clamp(40px,5vw,60px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);text-align:left}
+.terms div{border-top:1px solid var(--rule);padding-top:16px}
+.terms h4{font-family:var(--serif-display);font-weight:500;font-size:22px;color:var(--ink)}
+.terms p{margin-top:8px;font-size:15.5px;line-height:1.55;color:#4A423C}
+@media (max-width:820px){.terms{grid-template-columns:1fr}}
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:60;background:rgba(20,17,15,.92);display:none;align-items:center;justify-content:center;padding:24px}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:100%;object-fit:contain}
+.lb button{position:absolute;top:14px;right:16px;min-width:44px;min-height:44px;font:400 28px var(--sans);color:#FBF8F0;background:transparent;border:0;cursor:pointer}
+</style>
+</head>
+<body>
+<header class="bar"><div class="row">
+  <a class="brand" href="index.html"><img src="symbol.svg" alt=""><span>OMNAAD STUDIO</span></a>
+  <nav class="ways" aria-label="Explore"><a href="residential.html">Residential</a><a href="offices.html" aria-current="page">Offices</a><a href="hospitality.html">Hospitality</a></nav>
+  <a class="back" href="index.html#explore">&larr; All paths</a>
+</div></header>
+<main>
+<section class="oi-hero">
+  <div class="inner">
+    <div class="rv">
+      <div class="lock"><img src="offices/office-interio-mark.svg" alt=""><div><b>Office Interio</b><span>by OMNAAD Studio</span></div></div>
+      <h1>Offices that work, <em>planned, built and handed over.</em></h1>
+      <p class="lead">We design and build office interiors: layout, interior design and turnkey fit-out, delivered by one team from the first sketch to handover. Pick a package by the size of your space, and we fix the scope before we start.</p>
+      <div class="actions"><a class="btn fill" href="#packages">See packages</a><a class="btn" href="#estimate">Estimate your office</a></div>
+    </div>
+    <figure class="hero-pic rv"><img src="offices/vlms-global/06.jpg" alt="Phone booths in cobalt and orange at VLMS Global, Viman Nagar"><figcaption>VLMS Global · Viman Nagar, Pune</figcaption></figure>
+  </div>
+</section>
+
+<section class="sheet" id="packages" aria-labelledby="h-pk">
+  <div class="inner">
+    <div class="head rv">
+      <span class="num">PACKAGES</span>
+      <h2 id="h-pk">One price band <em>for each size of office.</em></h2>
+      <p class="intro">Each package is a full fit-out: design, civil and interior work, electrical, furniture and handover. Prices are indicative for Pune in 2026, before GST, and are confirmed after a site visit.</p>
+    </div>
+    <div class="pks"><article class="pk rv" id="pk-studio">
+  <span class="cap">500 – 1,000 sq ft</span>
+  <h3>Studio</h3>
+  <p class="price">₹7.5 – 18 lakh</p>
+  <p class="meta">₹1,500 – 1,800 / sq ft · 8 – 15 seats · 4 – 6 weeks</p>
+  <ul><li>Layout plan and 3D views</li><li>One cabin or meeting room in glass</li><li>Grid or gypsum ceiling, LED lighting</li><li>Carpet tile or vinyl flooring, paint</li><li>Electrical: power points and lighting</li><li>Modular workstations and task chairs</li><li>Storage and a pantry counter</li></ul>
+  <p class="addon"><b>Add-on:</b> Branding wall</p>
+</article><article class="pk rv" id="pk-team">
+  <span class="cap">1,000 – 3,000 sq ft</span>
+  <h3>Team</h3>
+  <p class="price">₹14 – 51 lakh</p>
+  <p class="meta">₹1,400 – 1,700 / sq ft · 15 – 45 seats · 6 – 9 weeks</p>
+  <ul><li>Everything in Studio</li><li>2 – 4 cabins and a conference room</li><li>Reception desk and waiting</li><li>Glass partitions and acoustic panels</li><li>Pantry with sink and storage</li><li>Branding wall and signage</li><li>Director&#x27;s cabin furniture</li></ul>
+  <p class="addon"><b>Add-on:</b> Feature ceiling or custom joinery</p>
+</article><article class="pk rv" id="pk-floor">
+  <span class="cap">3,000 – 5,000 sq ft</span>
+  <h3>Floor</h3>
+  <p class="price">₹41 – 83 lakh</p>
+  <p class="meta">₹1,350 – 1,650 / sq ft · 45 – 75 seats · 8 – 12 weeks</p>
+  <ul><li>Everything in Team</li><li>Meeting rooms, phone booths, collaboration zone</li><li>Café with loose furniture</li><li>Acoustic treatment in meeting rooms</li><li>Wayfinding and branding</li><li>Project manager on site</li></ul>
+  <p class="addon"><b>Add-on:</b> Feature ceilings and custom joinery</p>
+</article><article class="pk rv" id="pk-hq">
+  <span class="cap">Above 5,000 sq ft</span>
+  <h3>Headquarters</h3>
+  <p class="price">From ₹1,500 / sq ft</p>
+  <p class="meta">₹1,500 – 1,900 / sq ft · 75+ seats · 10 – 16 weeks</p>
+  <ul><li>Everything in Floor</li><li>Site coordination with your AC, IT and fire vendors</li><li>Town hall, training and breakout spaces</li><li>Feature ceilings and custom joinery</li><li>Executive cabins and VIP lounge</li><li>Lighting controls and scene settings</li><li>Weekly reports, snag list and handover file</li></ul>
+  <p class="addon"><b>Add-on:</b> Quoted to your brief after a site visit</p>
+</article></div>
+    <p class="fine rv">Rates are built from tendered office fit-out quotes for a 57,000 sq ft Pune headquarters (2023) and a 20,700 sq ft floor (2020), brought to 2026 prices at about 6 – 7% a year. Smaller offices cost more per sq ft because fixed items (reception, pantry, cabins, design) are spread over fewer square feet. They exclude GST (18%) and building services: HVAC, IT and server cabling, CCTV, fire systems and audio-visual. Your own vendors handle those, and we plan around them on site. Also excluded: IT and server equipment, white goods, building approvals and landlord works.</p>
+  </div>
+</section>
+
+<section class="sheet" id="estimate" aria-labelledby="h-est">
+  <div class="inner">
+    <div class="head rv">
+      <span class="num">ESTIMATE</span>
+      <h2 id="h-est">What will <em>your office cost?</em></h2>
+      <p class="intro">Enter your carpet area and choose a finish. You will see the package and a working budget before GST.</p>
+    </div>
+    <form class="est rv" id="estf" novalidate>
+      <div><label for="area">Carpet area (sq ft)</label><input id="area" type="number" inputmode="numeric" min="300" step="50" value="2000"></div>
+      <div><label id="fin-l">Finish</label><div class="seg" role="group" aria-labelledby="fin-l"><button type="button" data-f="0.9">Essential</button><button type="button" data-f="1" aria-pressed="true">Standard</button><button type="button" data-f="1.2">Premium</button></div></div>
+      <div class="out" aria-live="polite"><b id="est-v">—</b><span id="est-p">—</span></div>
+    </form>
+  </div>
+</section>
+
+<section class="sheet" id="scope" aria-labelledby="h-scope">
+  <div class="inner">
+    <div class="head rv">
+      <span class="num">SCOPE</span>
+      <h2 id="h-scope">What each package <em>includes.</em></h2>
+    </div>
+    <div class="rv"><div class="scroll"><table class="mx"><thead><tr><th>What is included</th><th>Studio</th><th>Team</th><th>Floor</th><th>HQ</th></tr></thead><tbody><tr><td>Layout plan, 3D views, material board</td><td>●</td><td>●</td><td>●</td><td>●</td></tr><tr><td>Civil work, partitions, glass</td><td>●</td><td>●</td><td>●</td><td>●</td></tr><tr><td>Ceiling, lighting, flooring, paint</td><td>●</td><td>●</td><td>●</td><td>●</td></tr><tr><td>Electrical: power points and lighting</td><td>●</td><td>●</td><td>●</td><td>●</td></tr><tr><td>Workstations, chairs, storage</td><td>●</td><td>●</td><td>●</td><td>●</td></tr><tr><td>Cabins, conference, reception</td><td>1</td><td>2 – 4</td><td>●</td><td>●</td></tr><tr><td>Pantry or café</td><td>Counter</td><td>Pantry</td><td>Café</td><td>Café</td></tr><tr><td>HVAC, IT and server cabling, CCTV, fire systems, AV</td><td>Not included</td><td>Not included</td><td>Not included</td><td>Not included</td></tr><tr><td>Project manager on site</td><td>Weekly visit</td><td>Weekly visit</td><td>●</td><td>●</td></tr></tbody></table></div></div>
+  </div>
+</section>
+
+<section class="sheet" id="work" aria-labelledby="h-work">
+  <div class="inner">
+    <div class="head rv">
+      <span class="num">COMPLETED</span>
+      <h2 id="h-work">Offices <em>we have delivered.</em></h2>
+    </div>
+    <article class="proj rv">
+  <header class="ph-head"><div><h3>SH Development Academy</h3><p class="where">Tathawade, Pune</p></div><dl class="facts"><div><dt>Area</dt><dd>300 sq ft</dd></div><div><dt>Year</dt><dd>2025</dd></div><div><dt>Type</dt><dd>Head office · education</dd></div><div><dt>Scope</dt><dd>Full interior fit-out</dd></div></dl></header>
+  <p class="pline">A 300 sq ft head office for a children&#x27;s development practice. Reception, a back-office cabin and a director&#x27;s cabin, held together by one backlit arch.</p>
+  <div class="gal" tabindex="0" aria-label="SH Development Academy photos"><button class="sh" data-full="offices/sh-development-academy/01.jpg" aria-label="Open image 1 of 9"><img loading="lazy" decoding="async" src="offices/sh-development-academy/01.jpg" width="1067" height="1600" alt="SH Development Academy, image 1"></button><button class="sh" data-full="offices/sh-development-academy/02.jpg" aria-label="Open image 2 of 9"><img loading="lazy" decoding="async" src="offices/sh-development-academy/02.jpg" width="1172" height="1600" alt="SH Development Academy, image 2"></button><button class="sh" data-full="offices/sh-development-academy/03.jpg" aria-label="Open image 3 of 9"><img loading="lazy" decoding="async" src="offices/sh-development-academy/03.jpg" width="1067" height="1600" alt="SH Development Academy, image 3"></button><button class="sh" data-full="offices/sh-development-academy/04.jpg" aria-label="Open image 4 of 9"><img loading="lazy" decoding="async" src="offices/sh-development-academy/04.jpg" width="1067" height="1600" alt="SH Development Academy, image 4"></button><button class="sh" data-full="offices/sh-development-academy/05.jpg" aria-label="Open image 5 of 9"><img loading="lazy" decoding="async" src="offices/sh-development-academy/05.jpg" width="1600" height="1067" alt="SH Development Academy, image 5"></button><button class="sh" data-full="offices/sh-development-academy/06.jpg" aria-label="Open image 6 of 9"><img loading="lazy" decoding="async" src="offices/sh-development-academy/06.jpg" width="1067" height="1600" alt="SH Development Academy, image 6"></button><button class="sh" data-full="offices/sh-development-academy/07.jpg" aria-label="Open image 7 of 9"><img loading="lazy" decoding="async" src="offices/sh-development-academy/07.jpg" width="1143" height="1600" alt="SH Development Academy, image 7"></button><button class="sh" data-full="offices/sh-development-academy/08.jpg" aria-label="Open image 8 of 9"><img loading="lazy" decoding="async" src="offices/sh-development-academy/08.jpg" width="1600" height="1280" alt="SH Development Academy, image 8"></button><button class="sh" data-full="offices/sh-development-academy/09.jpg" aria-label="Open image 9 of 9"><img loading="lazy" decoding="async" src="offices/sh-development-academy/09.jpg" width="1600" height="1067" alt="SH Development Academy, image 9"></button></div>
+</article><article class="proj rv">
+  <header class="ph-head"><div><h3>VLMS Global</h3><p class="where">Giga Space, Viman Nagar, Pune</p></div><dl class="facts"><div><dt>Zones</dt><dd>6</dd></div><div><dt>Type</dt><dd>Corporate office</dd></div><div><dt>Scope</dt><dd>Full interior fit-out</dd></div></dl></header>
+  <p class="pline">Open, daylit benching on a white, beige and maple base, with cobalt at arrival and orange in the phone booths and pantry.</p>
+  <div class="gal" tabindex="0" aria-label="VLMS Global photos"><button class="sh" data-full="offices/vlms-global/01.jpg" aria-label="Open image 1 of 10"><img loading="lazy" decoding="async" src="offices/vlms-global/01.jpg" width="1600" height="1065" alt="VLMS Global, image 1"></button><button class="sh" data-full="offices/vlms-global/02.jpg" aria-label="Open image 2 of 10"><img loading="lazy" decoding="async" src="offices/vlms-global/02.jpg" width="1600" height="1065" alt="VLMS Global, image 2"></button><button class="sh" data-full="offices/vlms-global/03.jpg" aria-label="Open image 3 of 10"><img loading="lazy" decoding="async" src="offices/vlms-global/03.jpg" width="1600" height="1065" alt="VLMS Global, image 3"></button><button class="sh" data-full="offices/vlms-global/04.jpg" aria-label="Open image 4 of 10"><img loading="lazy" decoding="async" src="offices/vlms-global/04.jpg" width="1600" height="1065" alt="VLMS Global, image 4"></button><button class="sh" data-full="offices/vlms-global/05.jpg" aria-label="Open image 5 of 10"><img loading="lazy" decoding="async" src="offices/vlms-global/05.jpg" width="1065" height="1600" alt="VLMS Global, image 5"></button><button class="sh" data-full="offices/vlms-global/06.jpg" aria-label="Open image 6 of 10"><img loading="lazy" decoding="async" src="offices/vlms-global/06.jpg" width="1600" height="1065" alt="VLMS Global, image 6"></button><button class="sh" data-full="offices/vlms-global/07.jpg" aria-label="Open image 7 of 10"><img loading="lazy" decoding="async" src="offices/vlms-global/07.jpg" width="1600" height="1392" alt="VLMS Global, image 7"></button><button class="sh" data-full="offices/vlms-global/08.jpg" aria-label="Open image 8 of 10"><img loading="lazy" decoding="async" src="offices/vlms-global/08.jpg" width="1600" height="1028" alt="VLMS Global, image 8"></button><button class="sh" data-full="offices/vlms-global/09.jpg" aria-label="Open image 9 of 10"><img loading="lazy" decoding="async" src="offices/vlms-global/09.jpg" width="1600" height="1012" alt="VLMS Global, image 9"></button><button class="sh" data-full="offices/vlms-global/10.jpg" aria-label="Open image 10 of 10"><img loading="lazy" decoding="async" src="offices/vlms-global/10.jpg" width="1600" height="717" alt="VLMS Global, image 10"></button></div>
+</article><article class="proj rv">
+  <header class="ph-head"><div><h3>Adventum Global</h3><p class="where">Marathon Futurex, Lower Parel, Mumbai</p></div><dl class="facts"><div><dt>Zones</dt><dd>5</dd></div><div><dt>Type</dt><dd>Corporate office</dd></div><div><dt>Ceiling</dt><dd>Exposed services</dd></div><div><dt>Scope</dt><dd>Full interior fit-out</dd></div></dl></header>
+  <p class="pline">An exposed-services floor kept honest, then warmed with a timber reception, a sage lounge and colour-coded team desks.</p>
+  <div class="gal" tabindex="0" aria-label="Adventum Global photos"><button class="sh" data-full="offices/adventum-global/01.jpg" aria-label="Open image 1 of 11"><img loading="lazy" decoding="async" src="offices/adventum-global/01.jpg" width="1600" height="1064" alt="Adventum Global, image 1"></button><button class="sh" data-full="offices/adventum-global/02.jpg" aria-label="Open image 2 of 11"><img loading="lazy" decoding="async" src="offices/adventum-global/02.jpg" width="1600" height="1064" alt="Adventum Global, image 2"></button><button class="sh" data-full="offices/adventum-global/03.jpg" aria-label="Open image 3 of 11"><img loading="lazy" decoding="async" src="offices/adventum-global/03.jpg" width="1600" height="1064" alt="Adventum Global, image 3"></button><button class="sh" data-full="offices/adventum-global/04.jpg" aria-label="Open image 4 of 11"><img loading="lazy" decoding="async" src="offices/adventum-global/04.jpg" width="1600" height="1064" alt="Adventum Global, image 4"></button><button class="sh" data-full="offices/adventum-global/05.jpg" aria-label="Open image 5 of 11"><img loading="lazy" decoding="async" src="offices/adventum-global/05.jpg" width="1600" height="1064" alt="Adventum Global, image 5"></button><button class="sh" data-full="offices/adventum-global/06.jpg" aria-label="Open image 6 of 11"><img loading="lazy" decoding="async" src="offices/adventum-global/06.jpg" width="1600" height="1064" alt="Adventum Global, image 6"></button><button class="sh" data-full="offices/adventum-global/07.jpg" aria-label="Open image 7 of 11"><img loading="lazy" decoding="async" src="offices/adventum-global/07.jpg" width="1064" height="1600" alt="Adventum Global, image 7"></button><button class="sh" data-full="offices/adventum-global/08.jpg" aria-label="Open image 8 of 11"><img loading="lazy" decoding="async" src="offices/adventum-global/08.jpg" width="1600" height="1064" alt="Adventum Global, image 8"></button><button class="sh" data-full="offices/adventum-global/09.jpg" aria-label="Open image 9 of 11"><img loading="lazy" decoding="async" src="offices/adventum-global/09.jpg" width="1600" height="1064" alt="Adventum Global, image 9"></button><button class="sh" data-full="offices/adventum-global/10.jpg" aria-label="Open image 10 of 11"><img loading="lazy" decoding="async" src="offices/adventum-global/10.jpg" width="1600" height="1064" alt="Adventum Global, image 10"></button><button class="sh" data-full="offices/adventum-global/11.jpg" aria-label="Open image 11 of 11"><img loading="lazy" decoding="async" src="offices/adventum-global/11.jpg" width="1600" height="1064" alt="Adventum Global, image 11"></button></div>
+</article><article class="proj rv">
+  <header class="ph-head"><div><h3>Techila</h3><p class="where">Pune</p></div><dl class="facts"><div><dt>Year</dt><dd>2025</dd></div><div><dt>Seats</dt><dd>About 200</dd></div><div><dt>Cabins</dt><dd>3 manager · 1 director · 1 founder</dd></div><div><dt>Scope</dt><dd>Full interior fit-out</dd></div></dl></header>
+  <p class="pline">A planted reception, long open benching, glass cabins and boardrooms in green, cobalt and orange.</p>
+  <div class="gal" tabindex="0" aria-label="Techila photos"><button class="sh" data-full="offices/techila/01.jpg" aria-label="Open image 1 of 12"><img loading="lazy" decoding="async" src="offices/techila/01.jpg" width="1174" height="728" alt="Techila, image 1"></button><button class="sh" data-full="offices/techila/02.jpg" aria-label="Open image 2 of 12"><img loading="lazy" decoding="async" src="offices/techila/02.jpg" width="1072" height="725" alt="Techila, image 2"></button><button class="sh" data-full="offices/techila/03.jpg" aria-label="Open image 3 of 12"><img loading="lazy" decoding="async" src="offices/techila/03.jpg" width="1073" height="724" alt="Techila, image 3"></button><button class="sh" data-full="offices/techila/04.jpg" aria-label="Open image 4 of 12"><img loading="lazy" decoding="async" src="offices/techila/04.jpg" width="484" height="725" alt="Techila, image 4"></button><button class="sh" data-full="offices/techila/05.jpg" aria-label="Open image 5 of 12"><img loading="lazy" decoding="async" src="offices/techila/05.jpg" width="1600" height="1064" alt="Techila, image 5"></button><button class="sh" data-full="offices/techila/06.jpg" aria-label="Open image 6 of 12"><img loading="lazy" decoding="async" src="offices/techila/06.jpg" width="1600" height="1064" alt="Techila, image 6"></button><button class="sh" data-full="offices/techila/07.jpg" aria-label="Open image 7 of 12"><img loading="lazy" decoding="async" src="offices/techila/07.jpg" width="1600" height="1064" alt="Techila, image 7"></button><button class="sh" data-full="offices/techila/08.jpg" aria-label="Open image 8 of 12"><img loading="lazy" decoding="async" src="offices/techila/08.jpg" width="1600" height="1064" alt="Techila, image 8"></button><button class="sh" data-full="offices/techila/09.jpg" aria-label="Open image 9 of 12"><img loading="lazy" decoding="async" src="offices/techila/09.jpg" width="1600" height="1064" alt="Techila, image 9"></button><button class="sh" data-full="offices/techila/10.jpg" aria-label="Open image 10 of 12"><img loading="lazy" decoding="async" src="offices/techila/10.jpg" width="1064" height="1600" alt="Techila, image 10"></button><button class="sh" data-full="offices/techila/11.jpg" aria-label="Open image 11 of 12"><img loading="lazy" decoding="async" src="offices/techila/11.jpg" width="1600" height="1064" alt="Techila, image 11"></button><button class="sh" data-full="offices/techila/12.jpg" aria-label="Open image 12 of 12"><img loading="lazy" decoding="async" src="offices/techila/12.jpg" width="1600" height="1064" alt="Techila, image 12"></button></div>
+</article><article class="proj rv">
+  <header class="ph-head"><div><h3>Alfa</h3><p class="where">Pune</p></div><dl class="facts"><div><dt>Year</dt><dd>2025</dd></div><div><dt>Seats</dt><dd>650</dd></div><div><dt>Type</dt><dd>Corporate office</dd></div><div><dt>Scope</dt><dd>Full interior fit-out</dd></div></dl></header>
+  <p class="pline">High-density open floor with red and yellow screens by team, a glass meeting room and a timber cafeteria.</p>
+  <div class="gal" tabindex="0" aria-label="Alfa photos"><button class="sh" data-full="offices/alfa/01.jpg" aria-label="Open image 1 of 7"><img loading="lazy" decoding="async" src="offices/alfa/01.jpg" width="1600" height="1065" alt="Alfa, image 1"></button><button class="sh" data-full="offices/alfa/02.jpg" aria-label="Open image 2 of 7"><img loading="lazy" decoding="async" src="offices/alfa/02.jpg" width="1600" height="1065" alt="Alfa, image 2"></button><button class="sh" data-full="offices/alfa/03.jpg" aria-label="Open image 3 of 7"><img loading="lazy" decoding="async" src="offices/alfa/03.jpg" width="1600" height="1065" alt="Alfa, image 3"></button><button class="sh" data-full="offices/alfa/04.jpg" aria-label="Open image 4 of 7"><img loading="lazy" decoding="async" src="offices/alfa/04.jpg" width="1600" height="1065" alt="Alfa, image 4"></button><button class="sh" data-full="offices/alfa/05.jpg" aria-label="Open image 5 of 7"><img loading="lazy" decoding="async" src="offices/alfa/05.jpg" width="1065" height="1600" alt="Alfa, image 5"></button><button class="sh" data-full="offices/alfa/06.jpg" aria-label="Open image 6 of 7"><img loading="lazy" decoding="async" src="offices/alfa/06.jpg" width="1600" height="1065" alt="Alfa, image 6"></button><button class="sh" data-full="offices/alfa/07.jpg" aria-label="Open image 7 of 7"><img loading="lazy" decoding="async" src="offices/alfa/07.jpg" width="1600" height="1065" alt="Alfa, image 7"></button></div>
+</article>
+  </div>
+</section>
+
+<section class="sheet ongoing-band" id="ongoing" aria-labelledby="h-on">
+  <div class="inner">
+    <div class="head rv">
+      <span class="num">ONGOING</span>
+      <h2 id="h-on">On the drawing board.</h2>
+      <p class="intro">Projects in design. These are renders, not photographs.</p>
+    </div>
+    <article class="proj rv">
+  <header class="ph-head"><div><h3>Flytbase</h3><p class="where">Balewadi, Pune</p><span class="tag">Ongoing · design stage</span></div><dl class="facts"><div><dt>Area</dt><dd>About 7,500 sq ft</dd></div><div><dt>Stage</dt><dd>Design · renders</dd></div><div><dt>Type</dt><dd>Drone-autonomy software HQ</dd></div><div><dt>Amphitheatre</dt><dd>70 seats</dd></div></dl></header>
+  <p class="pline">Terracotta, travertine and exposed services: an amphitheatre step, a coffee counter, discussion zones and long workbenches facing the skyline.</p>
+  <div class="gal" tabindex="0" aria-label="Flytbase photos"><button class="sh" data-full="offices/flytbase/01.jpg" aria-label="Open image 1 of 11"><img loading="lazy" decoding="async" src="offices/flytbase/01.jpg" width="1600" height="1039" alt="Flytbase, image 1"></button><button class="sh" data-full="offices/flytbase/02.jpg" aria-label="Open image 2 of 11"><img loading="lazy" decoding="async" src="offices/flytbase/02.jpg" width="1600" height="935" alt="Flytbase, image 2"></button><button class="sh" data-full="offices/flytbase/03.jpg" aria-label="Open image 3 of 11"><img loading="lazy" decoding="async" src="offices/flytbase/03.jpg" width="1600" height="935" alt="Flytbase, image 3"></button><button class="sh" data-full="offices/flytbase/04.jpg" aria-label="Open image 4 of 11"><img loading="lazy" decoding="async" src="offices/flytbase/04.jpg" width="1600" height="1200" alt="Flytbase, image 4"></button><button class="sh" data-full="offices/flytbase/05.jpg" aria-label="Open image 5 of 11"><img loading="lazy" decoding="async" src="offices/flytbase/05.jpg" width="1600" height="935" alt="Flytbase, image 5"></button><button class="sh" data-full="offices/flytbase/06.jpg" aria-label="Open image 6 of 11"><img loading="lazy" decoding="async" src="offices/flytbase/06.jpg" width="1600" height="902" alt="Flytbase, image 6"></button><button class="sh" data-full="offices/flytbase/07.jpg" aria-label="Open image 7 of 11"><img loading="lazy" decoding="async" src="offices/flytbase/07.jpg" width="1600" height="884" alt="Flytbase, image 7"></button><button class="sh" data-full="offices/flytbase/08.jpg" aria-label="Open image 8 of 11"><img loading="lazy" decoding="async" src="offices/flytbase/08.jpg" width="1024" height="600" alt="Flytbase, image 8"></button><button class="sh" data-full="offices/flytbase/09.jpg" aria-label="Open image 9 of 11"><img loading="lazy" decoding="async" src="offices/flytbase/09.jpg" width="1600" height="936" alt="Flytbase, image 9"></button><button class="sh" data-full="offices/flytbase/10.jpg" aria-label="Open image 10 of 11"><img loading="lazy" decoding="async" src="offices/flytbase/10.jpg" width="1600" height="1048" alt="Flytbase, image 10"></button><button class="sh" data-full="offices/flytbase/11.jpg" aria-label="Open image 11 of 11"><img loading="lazy" decoding="async" src="offices/flytbase/11.jpg" width="1600" height="1074" alt="Flytbase, image 11"></button></div>
+</article><article class="proj rv">
+  <header class="ph-head"><div><h3>Indusha Clinic</h3><p class="where">Pune</p><span class="tag">Ongoing · design stage</span></div><dl class="facts"><div><dt>Area</dt><dd>About 600 sq ft</dd></div><div><dt>Stage</dt><dd>Design · renders</dd></div><div><dt>Type</dt><dd>Holistic care centre</dd></div></dl></header>
+  <p class="pline">A homeopathy and naturopathy practice run by Dr Komal. Warm oak, lime plaster and a soft terracotta wall: a calm reception, two doctor&#x27;s cabins and a kitchenette.</p>
+  <div class="gal" tabindex="0" aria-label="Indusha Clinic photos"><button class="sh" data-full="offices/indusha-clinic/01.jpg" aria-label="Open image 1 of 10"><img loading="lazy" decoding="async" src="offices/indusha-clinic/01.jpg" width="1030" height="1024" alt="Indusha Clinic, image 1"></button><button class="sh" data-full="offices/indusha-clinic/02.jpg" aria-label="Open image 2 of 10"><img loading="lazy" decoding="async" src="offices/indusha-clinic/02.jpg" width="1365" height="768" alt="Indusha Clinic, image 2"></button><button class="sh" data-full="offices/indusha-clinic/03.jpg" aria-label="Open image 3 of 10"><img loading="lazy" decoding="async" src="offices/indusha-clinic/03.jpg" width="1365" height="768" alt="Indusha Clinic, image 3"></button><button class="sh" data-full="offices/indusha-clinic/04.jpg" aria-label="Open image 4 of 10"><img loading="lazy" decoding="async" src="offices/indusha-clinic/04.jpg" width="1365" height="768" alt="Indusha Clinic, image 4"></button><button class="sh" data-full="offices/indusha-clinic/05.jpg" aria-label="Open image 5 of 10"><img loading="lazy" decoding="async" src="offices/indusha-clinic/05.jpg" width="1365" height="768" alt="Indusha Clinic, image 5"></button><button class="sh" data-full="offices/indusha-clinic/06.jpg" aria-label="Open image 6 of 10"><img loading="lazy" decoding="async" src="offices/indusha-clinic/06.jpg" width="1568" height="686" alt="Indusha Clinic, image 6"></button><button class="sh" data-full="offices/indusha-clinic/07.jpg" aria-label="Open image 7 of 10"><img loading="lazy" decoding="async" src="offices/indusha-clinic/07.jpg" width="1292" height="832" alt="Indusha Clinic, image 7"></button><button class="sh" data-full="offices/indusha-clinic/08.jpg" aria-label="Open image 8 of 10"><img loading="lazy" decoding="async" src="offices/indusha-clinic/08.jpg" width="1409" height="752" alt="Indusha Clinic, image 8"></button><button class="sh" data-full="offices/indusha-clinic/09.jpg" aria-label="Open image 9 of 10"><img loading="lazy" decoding="async" src="offices/indusha-clinic/09.jpg" width="768" height="1388" alt="Indusha Clinic, image 9"></button><button class="sh" data-full="offices/indusha-clinic/10.jpg" aria-label="Open image 10 of 10"><img loading="lazy" decoding="async" src="offices/indusha-clinic/10.jpg" width="736" height="1453" alt="Indusha Clinic, image 10"></button></div>
+</article>
+  </div>
+</section>
+
+<section class="sheet" id="process" aria-labelledby="h-proc">
+  <div class="inner">
+    <div class="head rv">
+      <span class="num">PROCESS</span>
+      <h2 id="h-proc">From site visit <em>to handover.</em></h2>
+    </div>
+    <div class="steps rv">
+      <div class="st"><b>Week 0</b><h4>Site visit</h4><p>We walk the space, measure it and note what the building already gives you.</p></div>
+      <div class="st"><b>Week 1</b><h4>Layout</h4><p>Seat count, cabins and meeting rooms, planned from the windows inward.</p></div>
+      <div class="st"><b>Week 2</b><h4>Design &amp; 3D</h4><p>Materials, furniture and 3D views of the main spaces.</p></div>
+      <div class="st"><b>Week 3</b><h4>Fixed quote</h4><p>A line-by-line BOQ with makes named, signed before work starts.</p></div>
+      <div class="st"><b>Weeks 4 – 14</b><h4>Build</h4><p>Civil, ceiling, electrical and furniture, with weekly progress reports.</p></div>
+      <div class="st"><b>Handover</b><h4>Move in</h4><p>Snag list closed, as-built drawings and warranties in one file.</p></div>
+    </div>
+    <div class="terms rv">
+      <div><h4>Payment</h4><p>40% with the order, 30% when ceiling, wiring and partitions are done, 25% on furniture delivery, 5% at handover.</p></div>
+      <div><h4>Warranty</h4><p>One year on workmanship. Furniture and equipment carry their makers&rsquo; warranties, handed over with the invoices.</p></div>
+      <div><h4>Not included</h4><p>GST; HVAC and air conditioning; IT, server and data cabling; CCTV, fire alarm and sprinklers; audio-visual; IT and server hardware, white goods, building and municipal approvals, and work in the landlord&rsquo;s scope.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sheet contact" id="contact" aria-labelledby="h-contact">
+  <div class="inner head rv">
+    <img class="mark" src="offices/office-interio-mark.svg" alt="" width="64" height="64" style="height:64px">
+    <h2 id="h-contact">Book a site visit. <em>We&rsquo;ll walk the space with you.</em></h2>
+    <p class="intro">Tell us your carpet area, team size and move-in date. We reply within a working day.</p>
+    <div class="actions"><a class="btn fill" href="https://wa.me/918265069676?text=Hi%2C%20I%27d%20like%20an%20Office%20Interio%20package%20for%20my%20office.">WhatsApp us</a><a class="btn" href="mailto:omnaad.studio@gmail.com?subject=Office%20Interio%20enquiry">Email us</a></div>
+    <p class="reach">+91 82650 69676 · omnaad.studio@gmail.com<br>Senapati Bapat Road, Pune</p>
+  </div>
+</section>
+</main>
+<footer><span>Office Interio by OMNAAD Studio</span><span>Offices that work</span><span>© 2026</span></footer>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image"><button type="button" aria-label="Close">&times;</button><img alt=""></div>
+<script>
+{
+const io=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'}):null;
+document.querySelectorAll('.rv').forEach(e=>io?io.observe(e):e.classList.add('on'));
+const area=document.getElementById('area'),v=document.getElementById('est-v'),pp=document.getElementById('est-p');
+let f=1;
+const fmt=n=>n>=1e7?'₹'+(n/1e7).toFixed(2).replace(/\.?0+$/,'')+' crore':'₹'+Math.round(n/1e5)+' lakh';
+function band(a){
+  if(a<=1000) return ['Studio',a*1500,a*1800];
+  if(a<=3000) return ['Team',a*1400,a*1700];
+  if(a<=5000) return ['Floor',a*1350,a*1650];
+  return ['Headquarters',a*1500,a*1900];
+}
+function calc(){
+  const a=+area.value;
+  if(!a||a<300){v.textContent='—';pp.textContent='Enter at least 300 sq ft';return}
+  let [n,lo,hi]=band(a);
+  lo*=f;hi*=f;
+  v.textContent=fmt(lo)+' – '+fmt(hi);
+  pp.textContent=n+' package · before GST · '+Math.round(lo/a).toLocaleString('en-IN')+' – '+Math.round(hi/a).toLocaleString('en-IN')+' ₹/sq ft';
+}
+area.addEventListener('input',calc);
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');f=+b.dataset.f;calc()}));
+document.getElementById('estf').addEventListener('submit',e=>e.preventDefault());
+calc();
+const lb=document.getElementById('lb'),li=lb.querySelector('img');
+document.querySelectorAll('.gal .sh').forEach(b=>b.addEventListener('click',()=>{li.src=b.dataset.full;li.alt=b.querySelector('img').alt;lb.classList.add('on');lb.querySelector('button').focus()}));
+const close=()=>lb.classList.remove('on');
+lb.addEventListener('click',e=>{if(e.target!==li)close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+}
+</script>
+</body>
+</html>
